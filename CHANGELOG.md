@@ -1,0 +1,24 @@
+# Changelog
+
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
+
+## [0.1.0] - 2026-12-06
+
+Première version.
+
+### Ajouté
+- Connexion au compte FLO (PKCE via PingOne Canada) avec réauthentification guidée.
+- Capteurs : statut, connexion, puissance, courant, courant offert, tension, énergie, coût et durée de la session, énergie et coût sur 31 jours.
+- Boutons pour démarrer et arrêter la charge.
+- Icône FLO de l'intégration.
+- Test unitaire du renouvellement de jeton.
+- Documentation générée dans `openwiki/`, README et captures d'écran.
+
+### Corrigé
+- Un seul renouvellement de jeton à la fois : un sondage et un appui de bouton simultanés ne font plus rejeter le refresh token.
+- Le statut vient de l'état de la session, car l'état brut de la borne peut rester sur « Charging » après la fin de la charge.
+- Les réponses non JSON (page HTML 502, maintenance) deviennent une erreur propre au lieu d'un plantage.
+- Les coûts sont des capteurs monétaires en CAD.
+- La session HTTP de connexion est fermée après usage.
+
+[0.1.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.1.0
