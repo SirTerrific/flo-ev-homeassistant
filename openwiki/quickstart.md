@@ -4,7 +4,7 @@ title: "Démarrage rapide"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T05:30:15.445Z
+    at: 2026-12-06T05:38:53.867Z
 sources:
   - id: openwiki-source-05cdc120437e55c3d02916ec
     resource: repo://custom_components/flo_ev/__init__.py
@@ -12,7 +12,7 @@ sources:
     resource: repo://custom_components/flo_ev/const.py
   - id: openwiki-source-39e0f4cf21a5e7bdd9cdbdbd
     resource: repo://custom_components/flo_ev/manifest.json
-generated: { by: "claude-code", at: "2026-12-06T05:30:15.445Z" }
+generated: { by: "claude-code", at: "2026-12-06T05:38:53.867Z" }
 ---
 
 # Démarrage rapide
@@ -23,13 +23,11 @@ Intégration Home Assistant non officielle pour les bornes de recharge à domici
 
 | Fichier | Rôle |
 |---|---|
-| `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.1.0` |
+| `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.1.0`, codeowner `@SirTerrific`, liens documentation et suivi des problèmes |
 | `__init__.py` | Coordinateur de mise à jour, chargement des plateformes `sensor` et `button` |
-<!-- openwiki: broken internal link [/openwiki/api-auth.md] link "/openwiki/api-auth.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-| `api.py` | Client de l'API FLO et gestion des jetons (voir [API et authentification](/openwiki/api-auth.md)) |
+| `api.py` | Client de l'API FLO et gestion des jetons (voir [API et authentification](api-auth.md)) |
 | `config_flow.py` | Connexion et réauthentification |
-<!-- openwiki: broken internal link [/openwiki/entities.md] link "/openwiki/entities.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-| `sensor.py`, `button.py` | Entités (voir [Capteurs et boutons](/openwiki/entities.md)) |
+| `sensor.py`, `button.py` | Entités (voir [Capteurs et boutons](entities.md)) |
 | `const.py` | URL, identifiant client, portée, intervalle de sondage |
 | `brand/icon.png` | Icône de l'intégration (logo FLO, 192×192, extrait de l'app Android) |
 | `translations/en.json` | Textes du formulaire de connexion |
@@ -53,4 +51,4 @@ Le test simule un sondage et un appui de bouton qui arrivent en même temps sur 
 
 - Région Canada seulement : les URL et l'identifiant client sont ceux de la production canadienne.
 - L'API n'est pas officielle ; FLO peut la changer sans préavis.
-- Le champ `documentation` du manifeste n'a pas encore de vraie adresse.
+- Le dépôt est privé pour l'instant ; les champs `documentation` et `issue_tracker` du manifeste pointent vers `https://github.com/SirTerrific/flo-ev-homeassistant`.
