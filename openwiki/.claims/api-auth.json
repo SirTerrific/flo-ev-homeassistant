@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9024b36c25604d8cc2fe5eee1b9c4c0fd4d1778cb2c3a385578e03347b87d195",
+  "claims": [
+    {
+      "id": "claim_cd7c6128dcb94c7287173bf4c88639da",
+      "statement": "FloApi renouvelle le jeton sous un asyncio.Lock : si un autre appel a déjà renouvelé le jeton pendant l'attente, aucun second refresh n'est fait.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/api.py#L100-L105",
+          "version": "repo-lines-v1:sha256:50354e479f01942fffe7868a56d17d9342a16ea8131981f91be5289f1de59294:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM5MjljZWYyMDliZmNkMTI2YTE1ODZhNmEwOGIyMDdkODI0OGNlNmVjOGM5ZWFhNTFmZmY0NjBlZTExYWMxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk3NDQ1ODllZDg0MGMwMzU1NDM2ODFjZDU3OTk0ZWY3Y2IxNmQ5MjY1MWVmNThjNDc3NmFiYWQzNDhmZDU2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNhNTUwZDBjZGRiYTYyNmMxZDQ3NDVhYzkzNTRhMmQ3MTg2MDM4MTdhM2RmMTJlYmExOWE1OWJkMjAzNWRmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGY5MWUwODYzYzdhZjRlYzBkY2IzMzM0MTRmYzIzZmEyNTJmYTAyYzM3M2U5NGIwYzk4ZWFkOTk4YjhhMGU1YiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T05:30:15.445Z"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:82a5732d14c129c12c831e74e817a10568aa70a27414a4addf707a0a9fa79100",
+  "claims": [
+    {
+      "id": "claim_2d279db70de4405bb24e6a628c08c7dc",
+      "statement": "Le capteur status utilise sessionState de la session en cours, avec evse.status en repli, car evse.status peut rester sur Charging après la fin de la charge.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/sensor.py#L41-L43",
+          "version": "repo-lines-v1:sha256:878ec6079f456579e52b9bf136e3974414068b883e03127fc88e5844ff57c266:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmViZjYxNWVjZTEyNTAxYjk4YzZjN2JlNjA3NTEyMmMwYzg1MTcyYWYzYWRmMWIxNWRlYWZjNThlMmI1NDQ1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI0ZGEwNDk2NmViODc2NjQ0NjRhOGY3ZjE4NWQ2NWIxMjE4ZWEwNTc2M2Y1MzUxZTJjNTU5YmMwMmNmYTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmZjNGQ0OTcxMTUwOGI3YjkwZWQ1OWRmNzBhYTY2YWU1MDY4YmQzZDE4MWViM2ZiNWNiNmEwNGRiY2QzNjU2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGY2NGMxYjQwMDVjZTU4ZDhkMzgxNjRjZGZiOWE1ZjkxNjIyY2IwYWRiZjBlMWI2N2IyNjFhNDE1YTc4MzU2MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd0ec3fd30d34127b2c5d33f345bc5b9",
+      "statement": "Les boutons démarrer et arrêter attendent 5 s après l'appel API, puis demandent une mise à jour du coordinateur.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/button.py#L49-L51",
+          "version": "repo-lines-v1:sha256:38b75ed797febd7fc49da8626f94e1c01a2988312a7a99d9b69bdb37461c37d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM2NDRmMTA0MGMyMjUxMzhiMWY1NmQ0MzVhZmNjODhjMDM5Y2M1MTNiMGYxYTA2N2U0YzhjYTljMzMxMjEzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQzZWY1Zjk0OGIyZGNiZjZkNjEwNWRiNWJmNGRlMGFmZmEwYWM3NDcxZTBiYTczYzIzYzMzNDZjODhmOTg0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmM1NmUwYzZjNTM0ZjVhODFhOTQ4Mjk4MzY1MDViMmEyZTM2NjFjMDZhYzgyZTI1MTFlZjIzM2E5NzQzYjViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T05:30:15.445Z"
+  }
+}

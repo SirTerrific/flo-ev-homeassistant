@@ -1,0 +1,23 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "FLO account",
+        "description": "Your password is used once to log in and is not stored.",
+        "data": {"email": "Email", "password": "Password"}
+      },
+      "reauth_confirm": {
+        "title": "Log in to FLO again",
+        "data": {"password": "Password"}
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password",
+      "cannot_connect": "Cannot reach FLO"
+    },
+    "abort": {
+      "already_configured": "This account is already configured",
+      "reauth_successful": "Re-authentication successful"
+    }
+  }
+}

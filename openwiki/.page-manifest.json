@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/api-auth.md": {
+      "pageVersion": "sha256:9024b36c25604d8cc2fe5eee1b9c4c0fd4d1778cb2c3a385578e03347b87d195",
+      "completedBy": "claude-code",
+      "completedRunId": "3e181a51-f6ef-4da5-bbe4-205614fc3657",
+      "sourceFingerprint": "sha256:52fbf4fdfa5f50b7cb90a436394244fa8c04a91a9c3603d09944524fac8e4494"
+    },
+    "/openwiki/entities.md": {
+      "pageVersion": "sha256:82a5732d14c129c12c831e74e817a10568aa70a27414a4addf707a0a9fa79100",
+      "completedBy": "claude-code",
+      "completedRunId": "3e181a51-f6ef-4da5-bbe4-205614fc3657",
+      "sourceFingerprint": "sha256:52fbf4fdfa5f50b7cb90a436394244fa8c04a91a9c3603d09944524fac8e4494"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:d9f959673fac8ce9664dd7cb417f38a4efda54b52ecac24e05b03854f6b467dc",
+      "completedBy": "claude-code",
+      "completedRunId": "3e181a51-f6ef-4da5-bbe4-205614fc3657",
+      "sourceFingerprint": "sha256:52fbf4fdfa5f50b7cb90a436394244fa8c04a91a9c3603d09944524fac8e4494"
+    }
+  }
+}
