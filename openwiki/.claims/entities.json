@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:82a5732d14c129c12c831e74e817a10568aa70a27414a4addf707a0a9fa79100",
+  "pageVersion": "sha256:3c28253b065cb802b7482cab067e557aef64dcd2bf40ee1a0024045ade267d22",
   "claims": [
     {
       "id": "claim_2d279db70de4405bb24e6a628c08c7dc",
@@ -21,10 +21,20 @@
           "version": "repo-lines-v1:sha256:38b75ed797febd7fc49da8626f94e1c01a2988312a7a99d9b69bdb37461c37d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM2NDRmMTA0MGMyMjUxMzhiMWY1NmQ0MzVhZmNjODhjMDM5Y2M1MTNiMGYxYTA2N2U0YzhjYTljMzMxMjEzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQzZWY1Zjk0OGIyZGNiZjZkNjEwNWRiNWJmNGRlMGFmZmEwYWM3NDcxZTBiYTczYzIzYzMzNDZjODhmOTg0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmM1NmUwYzZjNTM0ZjVhODFhOTQ4Mjk4MzY1MDViMmEyZTM2NjFjMDZhYzgyZTI1MTFlZjIzM2E5NzQzYjViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_0214661eb7b44c7eb3f32a8491d0ebf4",
+      "statement": "L'interrupteur Restrict access lit restrictedAccess.value dans stationPreferences.configurations et appelle FloApi.set_restricted_access pour le modifier.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/switch.py#L24-L58",
+          "version": "repo-lines-v1:sha256:88d18ca25ba6e3a3de1e4cc24bb107f2f3464e1fd407c864d49c2329be520933:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNTdmNWQ2NWMxYmUyOGU3NGM4NGQzNDM2MjA1N2EyZTQ4ODQ3NWJkN2YzM2FhZTM1YTc3ODRlN2ZlYjNhNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1M2U2YTQyNGU4N2JlZDNkNTUwM2YzNTQyODU5YzM4NjljZmM2NjI2OTBkODg4ZmYxMTI4NTZjZDFhZTk3OTgifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T05:30:15.445Z"
+    "at": "2026-12-06T06:10:35.607Z"
   }
 }

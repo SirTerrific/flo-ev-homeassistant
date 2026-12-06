@@ -1,20 +1,30 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9024b36c25604d8cc2fe5eee1b9c4c0fd4d1778cb2c3a385578e03347b87d195",
+  "pageVersion": "sha256:0c2d4d2809e82fbc53ecc82c99d9a829fb2be95cd552721dba8f6f3c8f74240d",
   "claims": [
     {
       "id": "claim_cd7c6128dcb94c7287173bf4c88639da",
       "statement": "FloApi renouvelle le jeton sous un asyncio.Lock : si un autre appel a déjà renouvelé le jeton pendant l'attente, aucun second refresh n'est fait.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/api.py#L100-L105",
-          "version": "repo-lines-v1:sha256:50354e479f01942fffe7868a56d17d9342a16ea8131981f91be5289f1de59294:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM5MjljZWYyMDliZmNkMTI2YTE1ODZhNmEwOGIyMDdkODI0OGNlNmVjOGM5ZWFhNTFmZmY0NjBlZTExYWMxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk3NDQ1ODllZDg0MGMwMzU1NDM2ODFjZDU3OTk0ZWY3Y2IxNmQ5MjY1MWVmNThjNDc3NmFiYWQzNDhmZDU2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNhNTUwZDBjZGRiYTYyNmMxZDQ3NDVhYzkzNTRhMmQ3MTg2MDM4MTdhM2RmMTJlYmExOWE1OWJkMjAzNWRmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGY5MWUwODYzYzdhZjRlYzBkY2IzMzM0MTRmYzIzZmEyNTJmYTAyYzM3M2U5NGIwYzk4ZWFkOTk4YjhhMGU1YiJ9"
+          "resource": "repo://custom_components/flo_ev/api.py#L105-L110",
+          "version": "repo-lines-v1:sha256:785f26b89dd419fe95610d2089736815c3b4cc06c7094f5b1465768c47cc4283:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRkZDY2NzI2ZTlhMzcxMzQ2MDNhNTA4YjcyNjllOWU5ODVlNDU2YjBjMzdmNjQ3M2Y0ZjUyNGJmZjdmYmNjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U3YWYzODMxYTM5NzBkNmU5OTU2MThmZDdkYWQxYWRhZjI1MDNjOWQ3NTMxYzUyOWVmNTE1NjRlMWU4ZGQ4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFjZjg5MGQzMGM4NWM3ZjBkMmQ4YWQxMWNkNWQzYjUzZTUyMmYxYjVjMDAxOTQ1MTMwNDc1YjE0NTllMmM2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQ4MjA5OThhZThmM2Y5YTgzNTViYWQ5OThkN2NhMzc5ZTFhY2Q4ZTY3NzFiZGJmY2FjOTU5MzFhMjY4NTE2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_481a96f71cf44e5581932040e7898e21",
+      "statement": "Restrict access se modifie par PUT v3.1/homestation/{uid}/configuration, avec la configuration complète de la borne dont seul restrictedAccess.value change.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/api.py#L138-L142",
+          "version": "repo-lines-v1:sha256:6defe715ef6ac143cad881ec21be68bf62afa5a16b25c7aae80adbce3b952a05:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAzZTBhZjczODJjYTg4MDFiZjdjMjhiNTM3ZDg3NzA2ZDU5NzhjNzM4ZmU0ZDY1MTc2ZWFmOWQ1NGNiOTM4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQxYTVjYTBmZjI5MzI2YjY0YTYyNjllOTA5YjE0Mzc2M2ZjMzQ4MjZiODgxY2QyNjI0NzlmMmU4MDQ2MTVjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY4MzYyZTNlZWNmYzlhYjRmZjNmZjdjZmIyMzU2MGZlYmM5ZmVmYjc1ZTkyOWYxMTgyNzk4YTcxNjZiM2Y2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODRkNDFkOGI1YTRjY2MxZmJkMGUwYmI0MmE0Mzg4MTRjNGVhY2QzYTg4NzE1NDliZTNhOTRhMzJlYTJiMTEyYSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T05:30:15.445Z"
+    "at": "2026-12-06T06:10:35.607Z"
   }
 }

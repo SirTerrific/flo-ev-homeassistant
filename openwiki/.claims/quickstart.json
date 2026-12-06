@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:996ab693ce158ec6fbed8e2edeb32a962cbe41b0e01a31268d88a6b13b32ed4a",
+  "pageVersion": "sha256:f1f105ba61a3df901fb80d46f0e049e28e8633725c22f34d9e21722713ab49a3",
   "claims": [
     {
       "id": "claim_6637475d366e41229e34c07d6f5975c8",
-      "statement": "L'intégration est de type cloud_polling, avec le domaine flo_ev, un config_flow, la version 0.1.0 et un codeowner @SirTerrific.",
+      "statement": "L'intégration est de type cloud_polling, avec le domaine flo_ev, un config_flow, la version 0.2.0 et un codeowner @SirTerrific.",
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/manifest.json#L1-L12",
-          "version": "repo-lines-v1:sha256:09ef4757726b71a26daa2b6e3dea7756883e57951411fb053d6c9ce650a80d27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:af35af241ed576eaba0501c3a0e110fcd1ca6c2e67c7921416c20c83c60cb556:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -25,10 +25,20 @@
           "version": "repo-lines-v1:sha256:034744da452560b601cb7059130eeff796f381674e2f0dfe5740972f63090067:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM0NzQ0ZGE0NTI1NjBiNjAxY2I3MDU5MTMwZWVmZjc5NmYzODE2NzRlMmYwZGZlNTc0MDk3MmY2MzA5MDA2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM0NzQ0ZGE0NTI1NjBiNjAxY2I3MDU5MTMwZWVmZjc5NmYzODE2NzRlMmYwZGZlNTc0MDk3MmY2MzA5MDA2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZiYzQ1NmUzY2NiNjVjNTg0YjVlZDRjNjRkMWJlMzM1YWJiNDQxYWUyNTlkNTA1YWY5YTNmMTBhYjJkMGI5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2RkMDFhMjc0ZTZmMDJmNzA1Mjg0NzEzNTYxNmRiOGQ1NjIwODg4N2UwZDE1MWFlODQ5ZTVkMTU2NTIyYTI5OCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_94b2141b202b40fea7c1b4293e1ddd79",
+      "statement": "L'intégration charge les plateformes sensor, button et switch.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/__init__.py#L15-L15",
+          "version": "repo-lines-v1:sha256:735b273b0a87ea9f4ddec45346d7313b1d4355f36f9535560d946b9e65a8fae1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM1YjI3M2IwYTg3ZWE5ZjRkZGVjNDUzNDZkNzMxM2IxZDQzNTVmMzZmOTUzNTU2MGQ5NDZiOWU2NWE4ZmFlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM1YjI3M2IwYTg3ZWE5ZjRkZGVjNDUzNDZkNzMxM2IxZDQzNTVmMzZmOTUzNTU2MGQ5NDZiOWU2NWE4ZmFlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmRhZDczYzViNjAyZWIyZDg2Y2RjZDQ1YThiYWU5YmZiN2RlMDZmYTY3YmEzOWIxNjIxZDA4MjA1OGNmYjk3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY0NDFlN2QxMGJlYWZlMGE3NTQ5MTQ4OWQwYWFiMWFkNTMxNmY5ZWU4MmYzMTA3NDAyY2EzZTA0ODk0N2ZkMCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T05:38:53.867Z"
+    "at": "2026-12-06T06:10:35.607Z"
   }
 }

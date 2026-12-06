@@ -2,23 +2,25 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/api-auth.md": {
-      "sourceFingerprint": "sha256:52fbf4fdfa5f50b7cb90a436394244fa8c04a91a9c3603d09944524fac8e4494",
-      "pageVersion": "sha256:9024b36c25604d8cc2fe5eee1b9c4c0fd4d1778cb2c3a385578e03347b87d195",
+      "pageVersion": "sha256:0c2d4d2809e82fbc53ecc82c99d9a829fb2be95cd552721dba8f6f3c8f74240d",
       "completedBy": "claude-code",
-      "completedRunId": "3e181a51-f6ef-4da5-bbe4-205614fc3657"
+      "completedRunId": "2236cc67-8f26-4c89-a76c-9cefb6402363",
+      "gitHead": "4a5fe61338135f2d0d8c00a3b08f42218093048a",
+      "sourceFingerprint": "sha256:bbf96e26a3995abc141cfa84c6e0f46b0ff62712ca8a11063e2563be69835c40"
     },
     "/openwiki/entities.md": {
-      "sourceFingerprint": "sha256:52fbf4fdfa5f50b7cb90a436394244fa8c04a91a9c3603d09944524fac8e4494",
-      "pageVersion": "sha256:82a5732d14c129c12c831e74e817a10568aa70a27414a4addf707a0a9fa79100",
+      "pageVersion": "sha256:3c28253b065cb802b7482cab067e557aef64dcd2bf40ee1a0024045ade267d22",
       "completedBy": "claude-code",
-      "completedRunId": "3e181a51-f6ef-4da5-bbe4-205614fc3657"
+      "completedRunId": "2236cc67-8f26-4c89-a76c-9cefb6402363",
+      "gitHead": "4a5fe61338135f2d0d8c00a3b08f42218093048a",
+      "sourceFingerprint": "sha256:bbf96e26a3995abc141cfa84c6e0f46b0ff62712ca8a11063e2563be69835c40"
     },
     "/openwiki/quickstart.md": {
-      "pageVersion": "sha256:996ab693ce158ec6fbed8e2edeb32a962cbe41b0e01a31268d88a6b13b32ed4a",
+      "pageVersion": "sha256:f1f105ba61a3df901fb80d46f0e049e28e8633725c22f34d9e21722713ab49a3",
       "completedBy": "claude-code",
-      "completedRunId": "16518311-1f41-4b55-a5fe-fcdeb8560c42",
-      "gitHead": "9bf844b20845f4c7a48f761f4a7f866d0b5b2e3c",
-      "sourceFingerprint": "sha256:6cfffff98ce8c8eecf0f62d2765089619723716f702bd5766493ccc341d38dd1"
+      "completedRunId": "2236cc67-8f26-4c89-a76c-9cefb6402363",
+      "gitHead": "4a5fe61338135f2d0d8c00a3b08f42218093048a",
+      "sourceFingerprint": "sha256:bbf96e26a3995abc141cfa84c6e0f46b0ff62712ca8a11063e2563be69835c40"
     }
   }
 }

@@ -4,18 +4,20 @@ title: "Capteurs et boutons"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T05:30:15.445Z
+    at: 2026-12-06T06:10:35.607Z
 sources:
   - id: openwiki-source-4cff97b628a9c0af657750fc
     resource: repo://custom_components/flo_ev/button.py
   - id: openwiki-source-65d850e6690a279bdcb23ef4
     resource: repo://custom_components/flo_ev/sensor.py
-generated: { by: "claude-code", at: "2026-12-06T05:30:15.445Z" }
+  - id: openwiki-source-ba8658e5334775d19ac4aebe
+    resource: repo://custom_components/flo_ev/switch.py
+generated: { by: "claude-code", at: "2026-12-06T06:10:35.607Z" }
 ---
 
 # Capteurs et boutons
 
-Pour chaque borne renvoyée par l'API, l'intégration crée un appareil Home Assistant (identifiant `(flo_ev, chargingStationUid)`) avec des capteurs (`sensor.py`) et deux boutons (`button.py`).
+Pour chaque borne renvoyée par l'API, l'intégration crée un appareil Home Assistant (identifiant `(flo_ev, chargingStationUid)`) avec des capteurs (`sensor.py`) deux boutons (`button.py`) et un interrupteur (`switch.py`).
 
 ## Mise à jour
 
@@ -39,6 +41,10 @@ Pour chaque borne renvoyée par l'API, l'intégration crée un appareil Home Ass
 | `cost_31d` | `energyCost` du résumé 31 jours | CAD |
 
 Le capteur `status` préfère `sessionState`, car `evse.status` reste parfois sur `Charging` alors que la voiture a fini de charger. La puissance est calculée et non lue : l'API n'en renvoie pas. Les capteurs de session valent `None` quand aucune session n'est active. La devise est fixée à `CAD` car seule la région Canada est gérée.
+
+## Interrupteur « Restrict access »
+
+`switch.py` expose le réglage « Restrict access » de l'app FLO (la borne n'est utilisable que par son propriétaire). L'état vient de `station.stationPreferences.configurations.restrictedAccess.value`. Activer ou couper l'interrupteur appelle `FloApi.set_restricted_access`, attend 2 s, puis demande une mise à jour immédiate. Une `FloError` devient une `HomeAssistantError`.
 
 ## Boutons
 

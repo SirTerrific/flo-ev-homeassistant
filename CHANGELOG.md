@@ -2,6 +2,16 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [0.2.0] - 2026-12-06
+
+### Ajouté
+- Interrupteur **Restrict access** : active ou désactive la restriction d'accès de la borne, comme dans l'app FLO. Il renvoie la configuration complète de la borne avec seulement ce réglage modifié.
+- Log de debug de la durée du jeton d'accès (3600 s), sans jamais écrire les jetons.
+
+### Testé
+- Interrupteur essayé sur une vraie borne (coupé puis remis à l'état d'origine).
+- Bouton « Start charging » essayé sur une vraie borne : la session démarre ; la voiture n'a pas tiré de courant (déjà chargée).
+
 ## [0.1.0] - 2026-12-06
 
 Première version.
@@ -21,4 +31,5 @@ Première version.
 - Les coûts sont des capteurs monétaires en CAD.
 - La session HTTP de connexion est fermée après usage.
 
+[0.2.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.0
 [0.1.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.1.0

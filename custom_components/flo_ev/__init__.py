@@ -12,7 +12,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from .api import FloApi, FloAuthError, FloError
 from .const import CONF_REFRESH_TOKEN, DOMAIN, SCAN_INTERVAL
 
-PLATFORMS = ["sensor", "button"]
+PLATFORMS = ["sensor", "button", "switch"]
 _LOGGER = logging.getLogger(__name__)
 
 

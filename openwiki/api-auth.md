@@ -4,11 +4,11 @@ title: "API FLO et authentification"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T05:30:15.445Z
+    at: 2026-12-06T06:10:35.607Z
 sources:
   - id: openwiki-source-547055bf5b1bd43e3090d7a8
     resource: repo://custom_components/flo_ev/api.py
-generated: { by: "claude-code", at: "2026-12-06T05:30:15.445Z" }
+generated: { by: "claude-code", at: "2026-12-06T06:10:35.607Z" }
 ---
 
 # API FLO et authentification
@@ -33,6 +33,7 @@ Constantes (`const.py`) : `AUTH_URL` = `https://auth.pingone.ca/6cedc65f-98e2-46
 - `refresh()` échange le refresh token contre un nouvel access token. Un statut 400 ou 401 lève `FloAuthError`.
 - PingOne fait tourner le refresh token : chaque renouvellement en renvoie un nouveau, et l'ancien est ensuite refusé.
 - `_store()` sauvegarde le nouveau refresh token tout de suite via le rappel `on_new_refresh_token`, pour qu'un redémarrage de HA ne le perde pas.
+- Le jeton d'accès dure 3600 s (1 heure) : la réponse du serveur contient `expires_in=3600`. Un log de debug (`token response: expires_in=… fields=…`) le montre, sans jamais écrire les jetons. L'intégration ne le renouvelle qu'à la réception d'un 401, soit environ une fois par heure. La durée de vie du refresh token n'est pas annoncée par l'API.
 - `_renew(stale)` prend un `asyncio.Lock`. Si un autre appel a déjà renouvelé le jeton pendant l'attente, il ne refait rien. Sans ce verrou, un sondage et un appui de bouton simultanés lanceraient deux renouvellements, et le second serait refusé.
 
 ## Appels
@@ -48,8 +49,11 @@ Endpoints utilisés :
 | Résumé 31 jours | `GET v3.1/homestation/chargingstation/{uid}/session/summary` |
 | Démarrer | `POST v3.1/homestation/chargingstation/{uid}/session/start` |
 | Arrêter | `POST v3.1/homestation/chargingstation/{uid}/session/stop` |
+| Restrict access | `PUT v3.1/homestation/{uid}/configuration` |
 
 Le démarrage envoie `{"evseId": ..., "connectorId": null}` : l'app officielle laisse toujours `connectorId` à `null`.
+
+`set_restricted_access(uid, configurations, value)` fait comme l'app : il renvoie toute la configuration actuelle de la borne (`stationPreferences.configurations`, avec le planning de recharge et le fuseau horaire) en ne changeant que `restrictedAccess.value`.
 
 `fetch_all()` renvoie `{uid: {"station", "session", "summary"}}`. Le résumé est facultatif : une `FloError` dessus est ignorée pour garder les données en direct, mais une `FloAuthError` remonte.
 

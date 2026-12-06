@@ -1,6 +1,6 @@
 # FLO EV Charging pour Home Assistant
 
-Intégration Home Assistant **non officielle** pour les bornes de recharge à domicile [FLO](https://www.flo.com/) (Canada). Elle affiche l'état de la borne et de la session en cours, et peut démarrer ou arrêter la charge.
+Intégration Home Assistant **non officielle** pour les bornes de recharge à domicile [FLO](https://www.flo.com/) (Canada). Elle affiche l'état de la borne et de la session en cours, et peut démarrer ou arrêter la charge et activer ou désactiver « Restrict access ».
 
 Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'application mobile, que FLO peut modifier sans préavis.
 
@@ -12,6 +12,7 @@ Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'applicatio
 - Une entrée d'appareil par borne.
 - Capteurs : statut, connexion, puissance, courant, courant offert, tension, énergie, coût et durée de la session, énergie et coût des 31 derniers jours.
 - Boutons **Start charging** et **Stop charging**.
+- Interrupteur **Restrict access** (le même réglage que dans l'app FLO).
 - Mise à jour toutes les 60 secondes (`cloud_polling`).
 - Réauthentification guidée si le jeton est refusé.
 
@@ -37,13 +38,15 @@ Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'applicatio
 | Session cost | Coût estimé de la session | CAD |
 | Session duration | Durée de la session | min |
 | Energy last 31 days / Cost last 31 days | Cumul sur 31 jours | kWh / CAD |
+| Restrict access (interrupteur) | Réserve la borne à son propriétaire | |
 
 Les capteurs de session n'ont pas de valeur (`unknown`) quand aucune session n'est en cours.
 
 ## Limites
 
 - Région **Canada** seulement (URL et identifiant client de la production canadienne).
-- Le statut brut de la borne peut rester sur « Charging » après la fin de la charge ; le capteur **Status** utilise donc l'état de la session.
+- La borne donne deux statuts. Le statut brut (celui de la prise) peut rester sur « Charging » après la fin de la charge. Le capteur **Status** affiche donc le statut de la session, mis à jour en direct, et utilise le statut brut seulement s'il n'y a pas de session.
+- Le jeton d'accès dure 1 heure et se renouvelle tout seul. Une réauthentification (mot de passe seulement) n'est demandée que si le jeton de renouvellement est refusé, par exemple après un long arrêt de Home Assistant.
 - Le démarrage et l'arrêt dépendent de l'API : la borne peut mettre quelques secondes à réagir.
 
 ## Développement

@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import hashlib
+import logging
 import secrets
 from collections.abc import Callable
 from typing import Any
@@ -11,6 +12,8 @@ from typing import Any
 import aiohttp
 
 from .const import API_URL, AUTH_URL, CLIENT_ID, SCOPE
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class FloError(Exception):
@@ -90,6 +93,8 @@ class FloApi:
 
     def _store(self, tok: dict) -> None:
         self._access_token = tok["access_token"]
+        # Field names and lifetime only, never the tokens themselves.
+        _LOGGER.debug("token response: expires_in=%s fields=%s", tok.get("expires_in"), sorted(tok))
         new = tok.get("refresh_token", self.refresh_token)
         changed = new != self.refresh_token
         self.refresh_token = new
@@ -129,6 +134,12 @@ class FloApi:
 
     async def stop_session(self, uid: str) -> None:
         await self.call("POST", f"v3.1/homestation/chargingstation/{uid}/session/stop")
+
+    async def set_restricted_access(self, uid: str, configurations: dict[str, Any], value: bool) -> None:
+        """Toggle "Restrict access". Like the app, send the whole current configuration back."""
+        old = configurations.get("restrictedAccess") or {}
+        body = {**configurations, "restrictedAccess": {"version": old.get("version", "1.0.0"), "value": value}}
+        await self.call("PUT", f"v3.1/homestation/{uid}/configuration", json=body)
 
     async def fetch_all(self) -> dict[str, dict[str, Any]]:
         """Return {station_uid: {"station", "session", "summary"}}."""
