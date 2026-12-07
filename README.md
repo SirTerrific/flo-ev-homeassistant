@@ -20,6 +20,10 @@ Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'applicatio
 
 ## Installation
 
+**Via HACS** : HACS → Intégrations → menu ⋮ → *Dépôts personnalisés* → ajouter `https://github.com/SirTerrific/flo-ev-homeassistant` (catégorie *Integration*), installer, puis redémarrer Home Assistant.
+
+**Manuelle** :
+
 1. Copier le dossier `custom_components/flo_ev` dans `config/custom_components/` de Home Assistant (ou télécharger `flo_ev.zip` depuis la [dernière release](../../releases/latest) et le décompresser dans `config/custom_components/flo_ev`).
 2. Redémarrer Home Assistant.
 3. **Paramètres → Appareils et services → Ajouter une intégration → FLO EV Charging**, puis saisir l'e-mail et le mot de passe du compte FLO.
