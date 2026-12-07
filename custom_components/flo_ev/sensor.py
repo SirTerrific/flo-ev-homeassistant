@@ -11,10 +11,8 @@ from homeassistant.components.sensor import (
 from homeassistant.const import (
     UnitOfElectricCurrent, UnitOfElectricPotential, UnitOfEnergy, UnitOfPower, UnitOfTime,
 )
-from homeassistant.helpers.device_registry import DeviceInfo
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
-
 from .const import DOMAIN
+from .entity import FloEntity
 
 CURRENCY = "CAD"  # shortcut: API_URL is the Canada endpoint only; read cost.currency if another region is added
 
@@ -84,25 +82,12 @@ async def async_setup_entry(hass, entry, async_add_entities):
     async_add_entities(FloSensor(coordinator, uid, desc) for uid in coordinator.data for desc in SENSORS)
 
 
-class FloSensor(CoordinatorEntity, SensorEntity):
+class FloSensor(FloEntity, SensorEntity):
     entity_description: FloSensorDescription
-    _attr_has_entity_name = True
 
     def __init__(self, coordinator, uid, description):
-        super().__init__(coordinator)
-        self._uid = uid
+        super().__init__(coordinator, uid, description.key)
         self.entity_description = description
-        self._attr_unique_id = f"{uid}_{description.key}"
-        st = coordinator.data[uid]["station"]
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, uid)}, manufacturer=st.get("vendor") or "FLO",
-            model=st.get("model"), name=(st.get("stationPreferences") or {}).get("nickname") or st.get("model"),
-            sw_version=st.get("firmwareVersion"),
-        )
-
-    @property
-    def available(self) -> bool:
-        return super().available and self._uid in self.coordinator.data
 
     @property
     def native_value(self):

@@ -59,5 +59,72 @@ class TokenTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(api.refresh_token, "refresh-1")
 
 
+class RouteSession:
+    """Answers by URL path: {path: (status, body)}; records every request."""
+
+    def __init__(self, routes):
+        self.routes, self.sent = routes, []
+
+    def request(self, method, url, **kw):
+        path = url.removeprefix(api_mod.API_URL)
+        self.sent.append((method, path, kw.get("json")))
+        return _Resp(*self.routes[path])
+
+
+STATION = {"chargingStationUid": "U1", "evse": {"id": "E1"}, "stationPreferences": {"configurations": {
+    "restrictedAccess": {"version": "1.0.0", "value": False}, "other": {"value": 7}}}}
+
+
+def _api(routes):
+    api = api_mod.FloApi(RouteSession(routes), "r")
+    api._access_token = "t"
+    return api
+
+
+class FetchAllTest(unittest.IsolatedAsyncioTestCase):
+    routes = {
+        "v3.1/homestation": (200, {"ocpiHomeStations": [STATION]}),
+        "v3.1/user/sessions": (200, [{"station": {"id": "U1"}, "sessionState": "Charging"}]),
+        "v3.0/user/profile": (200, {"isSubscribedToRewardProgram": True}),
+        "v3.1/homestation/chargingstation/U1/session/summary": (500, None),
+    }
+
+    async def test_optional_failure_keeps_live_data(self):
+        out = await _api(self.routes).fetch_all()
+        self.assertEqual(out["U1"]["session"]["sessionState"], "Charging")
+        self.assertIsNone(out["U1"]["summary"])
+        self.assertTrue(out["U1"]["reward_enrolled"])
+
+    async def test_auth_error_on_optional_call_still_raises(self):
+        # 401 even after refresh: must reach HA as an auth failure, so it starts reauth.
+        api = _api({**self.routes, "v3.0/user/profile": (401, None)})
+        api.refresh = lambda: asyncio.sleep(0)
+        with self.assertRaises(api_mod.FloAuthError):
+            await api.fetch_all()
+
+
+class RestrictedAccessTest(unittest.IsolatedAsyncioTestCase):
+    async def test_sends_fresh_configuration(self):
+        # The app changed "other" to 9 after the last poll; that change must survive.
+        fresh = {**STATION, "stationPreferences": {"configurations": {
+            "restrictedAccess": {"version": "1.0.0", "value": False}, "other": {"value": 9}}}}
+        api = _api({"v3.1/homestation": (200, {"ocpiHomeStations": [fresh]}),
+                    "v3.1/homestation/U1/configuration": (200, None)})
+        await api.set_restricted_access("U1", True)
+        method, path, body = api._session.sent[-1]
+        self.assertEqual((method, path), ("PUT", "v3.1/homestation/U1/configuration"))
+        self.assertEqual(body, {"restrictedAccess": {"version": "1.0.0", "value": True}, "other": {"value": 9}})
+
+
+class LoginTest(unittest.IsolatedAsyncioTestCase):
+    async def test_unexpected_pingone_answer_is_flo_error(self):
+        # Authorize answers 200 but without the password step (e.g. MFA flow).
+        class S:
+            def request(self, method, url, **kw):
+                return _Resp(200, {"status": "OTP_REQUIRED", "_links": {}})
+        with self.assertRaises(api_mod.FloError):
+            await api_mod.FloApi(S()).login("a", "b")
+
+
 if __name__ == "__main__":
     unittest.main()

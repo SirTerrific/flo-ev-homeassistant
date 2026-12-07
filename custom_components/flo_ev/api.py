@@ -51,6 +51,13 @@ class FloApi:
 
     async def login(self, username: str, password: str) -> None:
         """Full PKCE flow; sets refresh_token. Password is never kept."""
+        try:
+            await self._login(username, password)
+        # A field missing from a PingOne answer (flow changed, MFA added) is a FLO error, not a crash.
+        except (KeyError, TypeError, AttributeError) as err:
+            raise FloError(f"unexpected login response: {err!r}") from err
+
+    async def _login(self, username: str, password: str) -> None:
         verifier = secrets.token_urlsafe(64)
         challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
         st, flow = await self._json("POST", AUTH_URL + "as/authorize", data={
@@ -89,7 +96,10 @@ class FloApi:
             raise FloAuthError("refresh token rejected")
         if st != 200:
             raise FloError(f"refresh failed: {st}")
-        self._store(tok)
+        try:
+            self._store(tok)
+        except (KeyError, TypeError) as err:
+            raise FloError(f"unexpected refresh response: {err!r}") from err
 
     def _store(self, tok: dict) -> None:
         self._access_token = tok["access_token"]
@@ -135,33 +145,39 @@ class FloApi:
     async def stop_session(self, uid: str) -> None:
         await self.call("POST", f"v3.1/homestation/chargingstation/{uid}/session/stop")
 
-    async def set_restricted_access(self, uid: str, configurations: dict[str, Any], value: bool) -> None:
-        """Toggle "Restrict access". Like the app, send the whole current configuration back."""
+    async def set_restricted_access(self, uid: str, value: bool) -> None:
+        """Toggle "Restrict access". Like the app, send the whole current configuration back.
+
+        Read it fresh first: the poll can be 60 s old, and sending that copy back would
+        undo any setting changed in the app since then.
+        """
+        stations = (await self.call("GET", "v3.1/homestation")).get("ocpiHomeStations") or []
+        st = next((s for s in stations if s.get("chargingStationUid") == uid), None)
+        if st is None:
+            raise FloError(f"station {uid} not found")
+        configurations = (st.get("stationPreferences") or {}).get("configurations") or {}
         old = configurations.get("restrictedAccess") or {}
         body = {**configurations, "restrictedAccess": {"version": old.get("version", "1.0.0"), "value": value}}
         await self.call("PUT", f"v3.1/homestation/{uid}/configuration", json=body)
+
+    async def _optional(self, path: str) -> dict[str, Any]:
+        """GET extra data; {} on failure so live data keeps flowing. Auth errors still raise (reauth)."""
+        try:
+            return await self.call("GET", path) or {}
+        except FloAuthError:
+            raise
+        except FloError:
+            return {}
 
     async def fetch_all(self) -> dict[str, dict[str, Any]]:
         """Return {station_uid: {"station", "session", "summary"}}."""
         stations = await self.call("GET", "v3.1/homestation")
         sessions = await self.call("GET", "v3.1/user/sessions")
-        enrolled = None
-        try:
-            enrolled = (await self.call("GET", "v3.0/user/profile")).get("isSubscribedToRewardProgram")
-        except FloAuthError:
-            raise
-        except FloError:
-            pass  # optional; keep live data flowing
+        enrolled = (await self._optional("v3.0/user/profile")).get("isSubscribedToRewardProgram")
         out: dict[str, dict[str, Any]] = {}
         for st in (stations.get("ocpiHomeStations") or []):
             uid = st["chargingStationUid"]
-            summary = None
-            try:
-                summary = (await self.call("GET", f"v3.1/homestation/chargingstation/{uid}/session/summary")).get("last31Days")
-            except FloAuthError:
-                raise
-            except FloError:
-                pass  # summary is optional; keep live data flowing
+            summary = (await self._optional(f"v3.1/homestation/chargingstation/{uid}/session/summary")).get("last31Days")
             session = next((s for s in sessions if s.get("station", {}).get("id") == uid), None)
             out[uid] = {"station": st, "session": session, "summary": summary,
                        "reward_enrolled": enrolled}

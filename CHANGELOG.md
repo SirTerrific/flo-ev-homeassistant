@@ -2,6 +2,16 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [Non publié]
+
+### Corrigé
+- **Restrict access** : la configuration de la borne est relue juste avant l'envoi. Avant, un réglage modifié dans l'app FLO depuis le dernier sondage (jusqu'à 60 s) pouvait être annulé.
+- Une réponse PingOne inattendue (flux modifié, MFA) donne « cannot_connect » au lieu d'une erreur inconnue.
+
+### Modifié
+- Classe d'entité commune (`entity.py`) pour les capteurs, boutons et interrupteur.
+- Tests de `fetch_all`, de **Restrict access** et de la connexion ; la CI lance aussi hassfest et la validation HACS.
+
 ## [0.2.2] - 2026-12-07
 
 ### Corrigé

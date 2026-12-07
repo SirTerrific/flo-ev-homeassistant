@@ -5,11 +5,10 @@ import asyncio
 
 from homeassistant.components.button import ButtonEntity
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers.device_registry import DeviceInfo
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import FloError
 from .const import DOMAIN
+from .entity import FloEntity
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -19,22 +18,12 @@ async def async_setup_entry(hass, entry, async_add_entities):
     )
 
 
-class FloButton(CoordinatorEntity, ButtonEntity):
-    _attr_has_entity_name = True
-
+class FloButton(FloEntity, ButtonEntity):
     def __init__(self, coordinator, uid: str, action: str) -> None:
-        super().__init__(coordinator)
-        self._uid = uid
+        super().__init__(coordinator, uid, f"{action}_charging")
         self._action = action
-        self._attr_unique_id = f"{uid}_{action}_charging"
         self._attr_name = "Start charging" if action == "start" else "Stop charging"
         self._attr_icon = "mdi:play" if action == "start" else "mdi:stop"
-        # Same identifiers as the sensors: HA attaches the buttons to that device.
-        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, uid)})
-
-    @property
-    def available(self) -> bool:
-        return super().available and self._uid in self.coordinator.data
 
     async def async_press(self) -> None:
         api = self.coordinator.api
