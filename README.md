@@ -38,6 +38,7 @@ Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'applicatio
 | Session cost | Coût estimé de la session | CAD |
 | Session duration | Durée de la session | min |
 | Energy last 31 days / Cost last 31 days | Cumul sur 31 jours | kWh / CAD |
+| Reward program | Inscription au programme FLO Reward (compte, pas la borne) | enrolled / not enrolled |
 | Restrict access (interrupteur) | Réserve la borne à son propriétaire | |
 
 Les capteurs de session n'ont pas de valeur (`unknown`) quand aucune session n'est en cours.

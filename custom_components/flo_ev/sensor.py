@@ -57,6 +57,9 @@ SENSORS: tuple[FloSensorDescription, ...] = (
     FloSensorDescription(key="voltage", name="Voltage", device_class=SensorDeviceClass.VOLTAGE,
                          native_unit_of_measurement=UnitOfElectricPotential.VOLT,
                          state_class=SensorStateClass.MEASUREMENT, value=lambda d: _s(d).get("voltage")),
+    FloSensorDescription(key="reward_program", name="Reward program",
+                         value=lambda d: None if d.get("reward_enrolled") is None
+                         else ("enrolled" if d["reward_enrolled"] else "not enrolled")),
     FloSensorDescription(key="session_energy", name="Session energy", device_class=SensorDeviceClass.ENERGY,
                          native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
                          state_class=SensorStateClass.TOTAL_INCREASING,

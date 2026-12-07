@@ -145,6 +145,13 @@ class FloApi:
         """Return {station_uid: {"station", "session", "summary"}}."""
         stations = await self.call("GET", "v3.1/homestation")
         sessions = await self.call("GET", "v3.1/user/sessions")
+        enrolled = None
+        try:
+            enrolled = (await self.call("GET", "v3.0/user/profile")).get("isSubscribedToRewardProgram")
+        except FloAuthError:
+            raise
+        except FloError:
+            pass  # optional; keep live data flowing
         out: dict[str, dict[str, Any]] = {}
         for st in (stations.get("ocpiHomeStations") or []):
             uid = st["chargingStationUid"]
@@ -156,5 +163,6 @@ class FloApi:
             except FloError:
                 pass  # summary is optional; keep live data flowing
             session = next((s for s in sessions if s.get("station", {}).get("id") == uid), None)
-            out[uid] = {"station": st, "session": session, "summary": summary}
+            out[uid] = {"station": st, "session": session, "summary": summary,
+                       "reward_enrolled": enrolled}
         return out

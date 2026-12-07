@@ -5,6 +5,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 ## [0.2.0] - 2026-12-06
 
 ### Ajouté
+- Capteur **Reward program** : indique si le compte est inscrit au programme FLO Reward (`enrolled` / `not enrolled`), lu dans le profil utilisateur.
 - Interrupteur **Restrict access** : active ou désactive la restriction d'accès de la borne, comme dans l'app FLO. Il renvoie la configuration complète de la borne avec seulement ce réglage modifié.
 - Log de debug de la durée du jeton d'accès (3600 s), sans jamais écrire les jetons.
 
