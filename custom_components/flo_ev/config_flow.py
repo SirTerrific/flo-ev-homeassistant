@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from typing import Any
 
+import aiohttp
 import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
-from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
 from .api import FloApi, FloAuthError, FloError
 from .const import CONF_REFRESH_TOKEN, DOMAIN
@@ -17,8 +17,9 @@ class FloConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def _login(self, user_input: dict[str, Any]) -> tuple[FloApi | None, str | None]:
-        # Own cookie jar for the PingOne flow, closed right after (else it lives until HA stops).
-        session = async_create_clientsession(self.hass)
+        # Private session (own connector and cookie jar) for the PingOne flow. Closing it is safe
+        # because it shares nothing with Home Assistant's own sessions.
+        session = aiohttp.ClientSession(cookie_jar=aiohttp.CookieJar())
         api = FloApi(session)
         try:
             await api.login(user_input["email"], user_input["password"])

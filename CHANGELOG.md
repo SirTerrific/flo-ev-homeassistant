@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [0.2.2] - 2026-12-07
+
+### Corrigé
+- Le flux de connexion fermait une session aiohttp partagée avec Home Assistant (avertissement dans les logs, erreurs « Session is closed » pour d'autres composants). Il utilise maintenant sa propre session.
+
 ## [0.2.1] - 2026-12-06
 
 ### Ajouté
@@ -38,6 +43,7 @@ Première version.
 - Les coûts sont des capteurs monétaires en CAD.
 - La session HTTP de connexion est fermée après usage.
 
+[0.2.2]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.2
 [0.2.1]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.1
 [0.2.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.0
 [0.1.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.1.0
