@@ -2,7 +2,7 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [0.2.1] - 2026-12-06
 
 ### Ajouté
 - Compatibilité HACS (`hacs.json`) : installation comme dépôt personnalisé.
