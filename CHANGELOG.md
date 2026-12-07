@@ -2,7 +2,7 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [0.2.4] - 2026-12-07
 
 ### Modifié
 - Icône nette : `brand/icon.png` (256 px) et `brand/icon@2x.png` (512 px) réduites depuis l'icône 512 px du paquet de l'app, au lieu d'un agrandissement de 192 px.
@@ -62,6 +62,7 @@ Première version.
 - Les coûts sont des capteurs monétaires en CAD.
 - La session HTTP de connexion est fermée après usage.
 
+[0.2.4]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.4
 [0.2.3]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.3
 [0.2.2]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.2
 [0.2.1]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.1
