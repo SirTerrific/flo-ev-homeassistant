@@ -1,17 +1,7 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f1f105ba61a3df901fb80d46f0e049e28e8633725c22f34d9e21722713ab49a3",
+  "pageVersion": "sha256:facf164406f7bf2e1a2aa11653e3cb29864ad8221b4a7e3cff4442e6a78205c1",
   "claims": [
-    {
-      "id": "claim_6637475d366e41229e34c07d6f5975c8",
-      "statement": "L'intégration est de type cloud_polling, avec le domaine flo_ev, un config_flow, la version 0.2.0 et un codeowner @SirTerrific.",
-      "evidence": [
-        {
-          "resource": "repo://custom_components/flo_ev/manifest.json#L1-L12",
-          "version": "repo-lines-v1:sha256:af35af241ed576eaba0501c3a0e110fcd1ca6c2e67c7921416c20c83c60cb556:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
     {
       "id": "claim_2ecd683c35144d5da027b14874427f38",
       "statement": "L'intégration charge les plateformes sensor et button et interroge FLO toutes les 60 secondes.",
@@ -35,10 +25,50 @@
           "version": "repo-lines-v1:sha256:735b273b0a87ea9f4ddec45346d7313b1d4355f36f9535560d946b9e65a8fae1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM1YjI3M2IwYTg3ZWE5ZjRkZGVjNDUzNDZkNzMxM2IxZDQzNTVmMzZmOTUzNTU2MGQ5NDZiOWU2NWE4ZmFlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM1YjI3M2IwYTg3ZWE5ZjRkZGVjNDUzNDZkNzMxM2IxZDQzNTVmMzZmOTUzNTU2MGQ5NDZiOWU2NWE4ZmFlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmRhZDczYzViNjAyZWIyZDg2Y2RjZDQ1YThiYWU5YmZiN2RlMDZmYTY3YmEzOWIxNjIxZDA4MjA1OGNmYjk3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY0NDFlN2QxMGJlYWZlMGE3NTQ5MTQ4OWQwYWFiMWFkNTMxNmY5ZWU4MmYzMTA3NDAyY2EzZTA0ODk0N2ZkMCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_a7f75e7e457f404db5c87deba619e861",
+      "statement": "L'intégration est de type cloud_polling, avec le domaine flo_ev, un config_flow, la version 0.2.3 et un codeowner @SirTerrific.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/manifest.json#L1-L13",
+          "version": "repo-lines-v1:sha256:712747336a86f67c1e4f099c6656a257936d20f0e9670672620c326bf4193d8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZmY5YzUwOTk2MWY2NjFmNWQ5MmIzYTdiY2ZiYmE4ZWY2NTE5NzBlNmE3YWY5MjM0NDZlMWYyM2MzN2RjYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c2537decb044f10acf9eb111217afd2",
+      "statement": "La CI lance les tests unitaires, hassfest et la validation HACS à chaque push sur main et pull request.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:8c323f6aac6474021d9ca430ee8113ac70f0c1237546ecdcdb5fc547df999dc2"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7dbd52df4744de9ab93d4a5cf0f41a3",
+      "statement": "Les tests couvrent le renouvellement de jeton concurrent, fetch_all avec un appel facultatif en échec ou refusé, Restrict access relu avant envoi et une réponse PingOne inattendue.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_api.py#L50-L130",
+          "version": "repo-lines-v1:sha256:e670dd65026325601172d355cee0973d3480cadc8c55e60e6e454f1482254261:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNmUzOGYyMmE2ODdhNWZlOWFiOWQzMzRiMGZlN2VjMWEzYjdlMmRlOTA0Y2VkYTE2MWY2ODNmZWNhNTQzMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlOTNkODkzOTA2ZWVhZjJjYWRjYzY1NTg1OTdiZDkzMzBlMmViNjlkZmI2MGE5YzgxNzUyMTg1MjdlNzI2ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlM2RlOGYzMDc4MTk1NjFlZmE1MjZhMzUwMjM1ZTg0OTM4ZGFlNmM4Y2JjN2M0MDk5MzAyYzc4YzcwYjM2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ab81cfd76204a09b5b45ca3eda43d08",
+      "statement": "hacs.json exige Home Assistant 2024.1.0 minimum.",
+      "evidence": [
+        {
+          "resource": "repo://hacs.json",
+          "version": "repo-file-v1:sha256:fecbccd16695d67292ff899365f284a0574e047bee22414898fee7989a939a89"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T06:10:35.607Z"
+    "at": "2026-12-07T05:19:15.683Z"
   }
 }

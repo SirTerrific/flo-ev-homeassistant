@@ -4,11 +4,13 @@ title: "API FLO et authentification"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T06:10:35.607Z
+    at: 2026-12-07T05:19:15.683Z
 sources:
   - id: openwiki-source-547055bf5b1bd43e3090d7a8
     resource: repo://custom_components/flo_ev/api.py
-generated: { by: "claude-code", at: "2026-12-06T06:10:35.607Z" }
+  - id: openwiki-source-b5eca954a2b4c7789f706a84
+    resource: repo://custom_components/flo_ev/config_flow.py
+generated: { by: "claude-code", at: "2026-12-07T05:19:15.683Z" }
 ---
 
 # API FLO et authentification
@@ -20,7 +22,7 @@ Le client `FloApi` (`custom_components/flo_ev/api.py`) parle à l'API eMobility 
 `FloApi.login(username, password)` suit le flux utilisé par l'app Android FLO 3.8.70 :
 
 1. `POST AUTH_URL + as/authorize` avec `response_mode=pi.flow` et un `code_challenge` S256 (le `code_verifier` est généré avec `secrets.token_urlsafe(64)`).
-2. `POST` sur le lien `usernamePassword.check` renvoyé, avec l'e-mail et le mot de passe. Un statut 400 devient `FloAuthError("invalid credentials")`.
+2. `POST` sur le lien `usernamePassword.check` renvoyé, avec l'e-mail et le mot de passe. Un statut 400 devient `FloAuthError("invalid credentials")`. Une réponse sans les champs attendus (flux PingOne modifié, étape MFA) lève `FloError("unexpected login response")`, que le config flow affiche comme « cannot_connect ».
 3. `GET` sur `resumeUrl`, qui renvoie un `authorizeResponse` contenant le `code`.
 4. `POST AUTH_URL + as/token` avec le `code` et le `code_verifier`.
 
@@ -30,7 +32,7 @@ Constantes (`const.py`) : `AUTH_URL` = `https://auth.pingone.ca/6cedc65f-98e2-46
 
 ## Jetons
 
-- `refresh()` échange le refresh token contre un nouvel access token. Un statut 400 ou 401 lève `FloAuthError`.
+- `refresh()` échange le refresh token contre un nouvel access token. Un statut 400 ou 401 lève `FloAuthError`. Une réponse sans `access_token` lève `FloError("unexpected refresh response")`.
 - PingOne fait tourner le refresh token : chaque renouvellement en renvoie un nouveau, et l'ancien est ensuite refusé.
 - `_store()` sauvegarde le nouveau refresh token tout de suite via le rappel `on_new_refresh_token`, pour qu'un redémarrage de HA ne le perde pas.
 - Le jeton d'accès dure 3600 s (1 heure) : la réponse du serveur contient `expires_in=3600`. Un log de debug (`token response: expires_in=… fields=…`) le montre, sans jamais écrire les jetons. L'intégration ne le renouvelle qu'à la réception d'un 401, soit environ une fois par heure. La durée de vie du refresh token n'est pas annoncée par l'API.
@@ -50,12 +52,13 @@ Endpoints utilisés :
 | Démarrer | `POST v3.1/homestation/chargingstation/{uid}/session/start` |
 | Arrêter | `POST v3.1/homestation/chargingstation/{uid}/session/stop` |
 | Restrict access | `PUT v3.1/homestation/{uid}/configuration` |
+| Inscription FLO Reward | `GET v3.0/user/profile` (`isSubscribedToRewardProgram`) |
 
 Le démarrage envoie `{"evseId": ..., "connectorId": null}` : l'app officielle laisse toujours `connectorId` à `null`.
 
-`set_restricted_access(uid, configurations, value)` fait comme l'app : il renvoie toute la configuration actuelle de la borne (`stationPreferences.configurations`, avec le planning de recharge et le fuseau horaire) en ne changeant que `restrictedAccess.value`.
+`set_restricted_access(uid, value)` fait comme l'app : il renvoie toute la configuration de la borne (`stationPreferences.configurations`, avec le planning de recharge et le fuseau horaire) en ne changeant que `restrictedAccess.value`. Il relit d'abord `GET v3.1/homestation` juste avant l'envoi : la copie du dernier sondage peut dater de 60 s, et la renvoyer annulerait un réglage fait entre-temps dans l'app FLO. Une borne absente de la réponse lève `FloError`.
 
-`fetch_all()` renvoie `{uid: {"station", "session", "summary"}}`. Le résumé est facultatif : une `FloError` dessus est ignorée pour garder les données en direct, mais une `FloAuthError` remonte.
+`fetch_all()` renvoie `{uid: {"station", "session", "summary", "reward_enrolled"}}`. Le résumé et le profil sont facultatifs : `_optional(path)` renvoie `{}` sur une `FloError`, pour garder les données en direct, mais laisse remonter une `FloAuthError` (qui déclenche la réauthentification).
 
 ## Sessions HTTP
 

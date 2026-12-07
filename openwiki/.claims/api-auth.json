@@ -1,30 +1,58 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0c2d4d2809e82fbc53ecc82c99d9a829fb2be95cd552721dba8f6f3c8f74240d",
+  "pageVersion": "sha256:ebc2fe9ab5dc7a0c170377c37797b683abb2d321b48adb0e6789a86a5533a33f",
   "claims": [
     {
       "id": "claim_cd7c6128dcb94c7287173bf4c88639da",
       "statement": "FloApi renouvelle le jeton sous un asyncio.Lock : si un autre appel a déjà renouvelé le jeton pendant l'attente, aucun second refresh n'est fait.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/api.py#L105-L110",
+          "resource": "repo://custom_components/flo_ev/api.py#L115-L120",
           "version": "repo-lines-v1:sha256:785f26b89dd419fe95610d2089736815c3b4cc06c7094f5b1465768c47cc4283:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRkZDY2NzI2ZTlhMzcxMzQ2MDNhNTA4YjcyNjllOWU5ODVlNDU2YjBjMzdmNjQ3M2Y0ZjUyNGJmZjdmYmNjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U3YWYzODMxYTM5NzBkNmU5OTU2MThmZDdkYWQxYWRhZjI1MDNjOWQ3NTMxYzUyOWVmNTE1NjRlMWU4ZGQ4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFjZjg5MGQzMGM4NWM3ZjBkMmQ4YWQxMWNkNWQzYjUzZTUyMmYxYjVjMDAxOTQ1MTMwNDc1YjE0NTllMmM2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQ4MjA5OThhZThmM2Y5YTgzNTViYWQ5OThkN2NhMzc5ZTFhY2Q4ZTY3NzFiZGJmY2FjOTU5MzFhMjY4NTE2MCJ9"
         }
       ]
     },
     {
-      "id": "claim_481a96f71cf44e5581932040e7898e21",
-      "statement": "Restrict access se modifie par PUT v3.1/homestation/{uid}/configuration, avec la configuration complète de la borne dont seul restrictedAccess.value change.",
+      "id": "claim_9526984d05034866a432d134113feddc",
+      "statement": "set_restricted_access(uid, value) relit GET v3.1/homestation juste avant d'envoyer PUT v3.1/homestation/{uid}/configuration avec la configuration complète dont seul restrictedAccess.value change.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/api.py#L138-L142",
-          "version": "repo-lines-v1:sha256:6defe715ef6ac143cad881ec21be68bf62afa5a16b25c7aae80adbce3b952a05:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAzZTBhZjczODJjYTg4MDFiZjdjMjhiNTM3ZDg3NzA2ZDU5NzhjNzM4ZmU0ZDY1MTc2ZWFmOWQ1NGNiOTM4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQxYTVjYTBmZjI5MzI2YjY0YTYyNjllOTA5YjE0Mzc2M2ZjMzQ4MjZiODgxY2QyNjI0NzlmMmU4MDQ2MTVjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY4MzYyZTNlZWNmYzlhYjRmZjNmZjdjZmIyMzU2MGZlYmM5ZmVmYjc1ZTkyOWYxMTgyNzk4YTcxNjZiM2Y2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODRkNDFkOGI1YTRjY2MxZmJkMGUwYmI0MmE0Mzg4MTRjNGVhY2QzYTg4NzE1NDliZTNhOTRhMzJlYTJiMTEyYSJ9"
+          "resource": "repo://custom_components/flo_ev/api.py#L148-L161",
+          "version": "repo-lines-v1:sha256:eca7556f315d1936934ed1fa7389f710127cc6cf056c5b9e58b4c3518446210c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ODFkN2YyMjM2Zjc1ODcwNDRlOGNhZjBlOTFmMjIwYzU2NGRlZGFmMzIxOGQyNGE0MDM4OTRjMjkxMWRmNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMWE1Y2EwZmYyOTMyNmI2NGE2MjY5ZTkwOWIxNDM3NjNmYzM0ODI2Yjg4MWNkMjYyNDc5ZjJlODA0NjE1Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ODM2MmUzZWVjZmM5YWI0ZmYzZmY3Y2ZiMjM1NjBmZWJjOWZlZmI3NWU5MjlmMTE4Mjc5OGE3MTY2YjNmNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmYTVkYjM5Yzc5YmNlYjUyNzhmMDZkOGFkMTYyMDI0ZTExMTk2MTBmOWZkMDNkZDA4MjU1MjU1ZmI4YTdhYzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_469bcdcd9b264fc9a4e75a6374987022",
+      "statement": "_optional(path) renvoie {} sur FloError mais laisse remonter FloAuthError ; fetch_all l'utilise pour le résumé 31 jours et v3.0/user/profile (isSubscribedToRewardProgram).",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/api.py#L163-L184",
+          "version": "repo-lines-v1:sha256:b1693d5ae7b1bb29bfee3906dea7ce92077110de2fde992c5408221a8f7f6900:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiNjRjZjIyMzZjY2NlNjI4ZjBkNWE0ZjlkM2E2ZmQyODJkN2IzMTg0MTM0N2I5ZDFlNGUwNGFkOWJmMTY4NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYjU0MmE5MDcwY2FhNGM5OTg5ZmQxN2U0NGE5NmIwMmViNTBmY2JjZWQ2N2VhMGU0N2FjODgzZTg5NjgwZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNWNlNjNhYWY0Y2FjNDMwMjU0MTI2ZDE0YTIxOTYxMGUzZTc3MWNmZDg1ZjA0ZjJmY2U2NmNhZDlmNWUwNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_146d837df497422297e171fe78050936",
+      "statement": "Une réponse de connexion ou de renouvellement sans les champs attendus lève FloError, que le config flow traduit en cannot_connect.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/api.py#L52-L58",
+          "version": "repo-lines-v1:sha256:1795bdfc1d602d40147313a794b7276c890cb121550651958e24661927b53790:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhkMDkwMzQ1YWZlM2ZmOTdlYmQ2MTkwYjcxNTg5OTI2NzY1MGE0YjA5MjFhNWNhMmQ0YWIyYThmNTUxNTViNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc3MDY1ODMxNWM3Y2MwMTA0MGRiNmI3ODQ1NTJlZjA4YTA2YWRkY2RiMjEyMzQxYjdmY2QwNWE0ODllMjEzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzkwZGU0ZTJjZjI2ODJmOThkMzJlNzQ0YzdiNDA1ZDA2MDdkMTc0MDQ0NDU5ZmM0ZGE2YzZlYmY3NDdhZWNiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTI1ODcxNzg1N2IyM2RmMmVhYzc4NzAwYTczMDRjZDY0YzlhNjk3OTcxZTIzMTFkMjY4YzU4ZmM1NDQ0NWNiZSJ9"
+        },
+        {
+          "resource": "repo://custom_components/flo_ev/api.py#L89-L102",
+          "version": "repo-lines-v1:sha256:661a59f351a6f9e6b501268bbbbbde885b6ac9859d108d378814b202497381e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MmMwZDk5ZjAyYWQ2ZjI0OTkxMmYzYmM4ZjdkNzQ0M2NkNWQ1Mjg1MDM4MzJmNTM4MzdmZWQ0MjM3NjVjOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3OWM4OTRhM2UxMjIwM2ExZGNhNjNlYjE4Mjc5NzQzNDNiN2UyYTY2M2ViMmIyNmRlNmRhNTBiOWRjMzQ0NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YmJjOWE5ODllNDUzNjg3OTBlNTRlN2U0YTM3ODAzNmQ2NjhiMjUxZDVmYzQyMGRlOGJmOGRhMjBkOGQ0ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1YmI1Zjk0MTQ2YTY1OGU4OTM2NjY0NTIyMDE4Y2M2ZGI1NDNlYmRjM2JjZTZlZDc5MDFlNTA1OWYzZDUwNWMifQ"
+        },
+        {
+          "resource": "repo://custom_components/flo_ev/config_flow.py#L28-L29",
+          "version": "repo-lines-v1:sha256:d0c6f3958afa292204d31580fd792c4d3675e21bb2f0300e32e3ffe7d86876d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM4ZDk2ZjNiY2ZhZTIzOWUwMzI5OWI4NjFhMWIyOTE2M2EwNzA4ZmVlZmIzNWMxMmQ1NzI1ZTNmNGU4ODYyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDljYmZkNjMwMjlhNDYxZjUzYzc0Y2Y4MGE4M2I0MzI3NzlhZWM2YzNjYjAyOGVkZTc2ZjAxNWZlNjFkZDRmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmJiNzRiNTgwYzBkNWFiZjNmYzAxMWEwMDJjOWM4NzdlYWNlNTIzZTE1MDIwMjQyYTFiNjY5MmJjZDQ4YzE3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWVjOGQ0MDBkY2RjMjZiZmFiMzA1NWY3ZjQ1YTc1YWNhODcxNWM2YWYwY2JlOTkxM2M0ZGE0ZjBjZTI3MTdhMiJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T06:10:35.607Z"
+    "at": "2026-12-07T05:19:15.683Z"
   }
 }

@@ -4,20 +4,24 @@ title: "Capteurs et boutons"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T06:10:35.607Z
+    at: 2026-12-07T05:19:15.683Z
 sources:
   - id: openwiki-source-4cff97b628a9c0af657750fc
     resource: repo://custom_components/flo_ev/button.py
+  - id: openwiki-source-52e159bc8fd909ad31176f1c
+    resource: repo://custom_components/flo_ev/entity.py
   - id: openwiki-source-65d850e6690a279bdcb23ef4
     resource: repo://custom_components/flo_ev/sensor.py
   - id: openwiki-source-ba8658e5334775d19ac4aebe
     resource: repo://custom_components/flo_ev/switch.py
-generated: { by: "claude-code", at: "2026-12-06T06:10:35.607Z" }
+generated: { by: "claude-code", at: "2026-12-07T05:19:15.683Z" }
 ---
 
 # Capteurs et boutons
 
 Pour chaque borne renvoyée par l'API, l'intégration crée un appareil Home Assistant (identifiant `(flo_ev, chargingStationUid)`) avec des capteurs (`sensor.py`) deux boutons (`button.py`) et un interrupteur (`switch.py`).
+
+Toutes les entités héritent de `FloEntity` (`entity.py`) : `unique_id` = `{uid}_{clé}`, même `DeviceInfo` (fabricant, modèle, nom, firmware de la borne), et `available` faux quand la borne n'est plus dans les données du coordinateur.
 
 ## Mise à jour
 
@@ -44,7 +48,7 @@ Le capteur `status` préfère `sessionState`, car `evse.status` reste parfois su
 
 ## Interrupteur « Restrict access »
 
-`switch.py` expose le réglage « Restrict access » de l'app FLO (la borne n'est utilisable que par son propriétaire). L'état vient de `station.stationPreferences.configurations.restrictedAccess.value`. Activer ou couper l'interrupteur appelle `FloApi.set_restricted_access`, attend 2 s, puis demande une mise à jour immédiate. Une `FloError` devient une `HomeAssistantError`.
+`switch.py` expose le réglage « Restrict access » de l'app FLO (la borne n'est utilisable que par son propriétaire). L'état vient de `station.stationPreferences.configurations.restrictedAccess.value`. Activer ou couper l'interrupteur appelle `FloApi.set_restricted_access(uid, value)`, qui relit la configuration de la borne juste avant l'envoi (voir [API et authentification](api-auth.md)). L'interrupteur attend ensuite 2 s, puis demande une mise à jour immédiate. Une `FloError` devient une `HomeAssistantError`.
 
 ## Boutons
 

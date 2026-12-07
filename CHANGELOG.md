@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [Non publié]
+
+### Modifié
+- Icône nette : `brand/icon.png` (256 px) et `brand/icon@2x.png` (512 px) réduites depuis l'icône 512 px du paquet de l'app, au lieu d'un agrandissement de 192 px.
+- README : badges (CI, release, HACS, Home Assistant, licence, Ko-fi) et section « Soutenir ».
+- Bouton *Sponsor* GitHub vers Ko-fi (`.github/FUNDING.yml`).
+
 ## [0.2.3] - 2026-12-07
 
 ### Corrigé

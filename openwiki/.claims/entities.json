@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3c28253b065cb802b7482cab067e557aef64dcd2bf40ee1a0024045ade267d22",
+  "pageVersion": "sha256:bf76281a22a2f0d4d7ff2e9ab1d14534d01cbe8d79acb45efd8c44fad86f52b3",
   "claims": [
     {
       "id": "claim_2d279db70de4405bb24e6a628c08c7dc",
       "statement": "Le capteur status utilise sessionState de la session en cours, avec evse.status en repli, car evse.status peut rester sur Charging après la fin de la charge.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/sensor.py#L41-L43",
+          "resource": "repo://custom_components/flo_ev/sensor.py#L39-L41",
           "version": "repo-lines-v1:sha256:878ec6079f456579e52b9bf136e3974414068b883e03127fc88e5844ff57c266:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmViZjYxNWVjZTEyNTAxYjk4YzZjN2JlNjA3NTEyMmMwYzg1MTcyYWYzYWRmMWIxNWRlYWZjNThlMmI1NDQ1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI0ZGEwNDk2NmViODc2NjQ0NjRhOGY3ZjE4NWQ2NWIxMjE4ZWEwNTc2M2Y1MzUxZTJjNTU5YmMwMmNmYTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmZjNGQ0OTcxMTUwOGI3YjkwZWQ1OWRmNzBhYTY2YWU1MDY4YmQzZDE4MWViM2ZiNWNiNmEwNGRiY2QzNjU2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGY2NGMxYjQwMDVjZTU4ZDhkMzgxNjRjZGZiOWE1ZjkxNjIyY2IwYWRiZjBlMWI2N2IyNjFhNDE1YTc4MzU2MSJ9"
         }
       ]
@@ -17,24 +17,34 @@
       "statement": "Les boutons démarrer et arrêter attendent 5 s après l'appel API, puis demandent une mise à jour du coordinateur.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/button.py#L49-L51",
+          "resource": "repo://custom_components/flo_ev/button.py#L38-L40",
           "version": "repo-lines-v1:sha256:38b75ed797febd7fc49da8626f94e1c01a2988312a7a99d9b69bdb37461c37d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM2NDRmMTA0MGMyMjUxMzhiMWY1NmQ0MzVhZmNjODhjMDM5Y2M1MTNiMGYxYTA2N2U0YzhjYTljMzMxMjEzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQzZWY1Zjk0OGIyZGNiZjZkNjEwNWRiNWJmNGRlMGFmZmEwYWM3NDcxZTBiYTczYzIzYzMzNDZjODhmOTg0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmM1NmUwYzZjNTM0ZjVhODFhOTQ4Mjk4MzY1MDViMmEyZTM2NjFjMDZhYzgyZTI1MTFlZjIzM2E5NzQzYjViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
     {
-      "id": "claim_0214661eb7b44c7eb3f32a8491d0ebf4",
-      "statement": "L'interrupteur Restrict access lit restrictedAccess.value dans stationPreferences.configurations et appelle FloApi.set_restricted_access pour le modifier.",
+      "id": "claim_c5999c505ae143b2aa2194b6a752191e",
+      "statement": "L'interrupteur Restrict access lit restrictedAccess.value dans stationPreferences.configurations et appelle FloApi.set_restricted_access(uid, value) pour le modifier.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/switch.py#L24-L58",
-          "version": "repo-lines-v1:sha256:88d18ca25ba6e3a3de1e4cc24bb107f2f3464e1fd407c864d49c2329be520933:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNTdmNWQ2NWMxYmUyOGU3NGM4NGQzNDM2MjA1N2EyZTQ4ODQ3NWJkN2YzM2FhZTM1YTc3ODRlN2ZlYjNhNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1M2U2YTQyNGU4N2JlZDNkNTUwM2YzNTQyODU5YzM4NjljZmM2NjI2OTBkODg4ZmYxMTI4NTZjZDFhZTk3OTgifQ"
+          "resource": "repo://custom_components/flo_ev/switch.py#L20-L46",
+          "version": "repo-lines-v1:sha256:695086f1e911eb513bd7abfe9eb0b60ab6e33920d22dd031233af1954e3924d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNjk3MGYzYTBlZTBlYWM0ZmQxNWE4NTcyNGE2ZDgzNDIwYzUyMDhjNWU0NWYwYmNiNDRkYzUwY2Q4MjEzYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZmI0MTZlOTE1OWQ3MDdkNzA1ODExOTg0MWEyOWJkYTA3MWI4YzY4YmVjNTNkNmIzMGEyMDA2YmRkZGMzZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyZmRkNmQxMWQwYzg1YTVjZTk4NjgyYWZiN2I5NGVjZGIyMDAwNjQ4NzE5MWJjZmY4NGY3MzM2YjJmODg4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cae62a1a861b4c28a03a2979695a899b",
+      "statement": "Toutes les entités héritent de FloEntity, qui fixe unique_id = {uid}_{clé}, le DeviceInfo de la borne et la disponibilité selon la présence de la borne dans les données du coordinateur.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/entity.py#L10-L26",
+          "version": "repo-lines-v1:sha256:3f0969a295077291b0ef29f511a04436a7cd176a51cf8ed140c2d17d789a34f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNWFjNGIxZjE2YjU0MTQyNWFkMjY0NmVlOThjZWM0YTMyODI0ZDJmYTcwZGY3NDZkNTYyNjQ1MWVmMmYzMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZmJlMjU4MjRkODNkZjEyNTQzMmQ0NmY0YzU3ZjVmYWY5NDFiMTBiMDI1YzNmOTFjZWYwNjQwYmM3NTFlZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMWVkNGUyMTBlZGIzOTE3MzEyODJhMDk4NjIyZjllZjU4ZGQyZmQ0MmVlM2E3OTNjNzk0MTFiZGQ2NGQ5NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T06:10:35.607Z"
+    "at": "2026-12-07T05:19:15.683Z"
   }
 }

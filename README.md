@@ -1,4 +1,13 @@
+<img src="custom_components/flo_ev/brand/icon.png" alt="FLO" width="96" align="right">
+
 # FLO EV Charging pour Home Assistant
+
+[![CI](https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml/badge.svg)](https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/SirTerrific/flo-ev-homeassistant)](https://github.com/SirTerrific/flo-ev-homeassistant/releases/latest)
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![License: MIT](https://img.shields.io/github/license/SirTerrific/flo-ev-homeassistant)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
 
 Intégration Home Assistant **non officielle** pour les bornes de recharge à domicile [FLO](https://www.flo.com/) (Canada). Elle affiche l'état de la borne et de la session en cours, et peut démarrer ou arrêter la charge et activer ou désactiver « Restrict access ».
 
@@ -60,7 +69,11 @@ Les capteurs de session n'ont pas de valeur (`unknown`) quand aucune session n'e
 python -m unittest discover tests
 ```
 
-Le test couvre le renouvellement du jeton quand un sondage et un appui de bouton arrivent en même temps. La documentation technique générée est dans [`openwiki/`](openwiki/quickstart.md).
+Les tests couvrent le renouvellement du jeton (sondage et bouton en même temps), la lecture des données, **Restrict access** et la connexion. La CI GitHub lance aussi hassfest et la validation HACS. La documentation technique générée est dans [`openwiki/`](openwiki/quickstart.md).
+
+## Soutenir
+
+Si l'intégration vous est utile, vous pouvez m'offrir un café sur [Ko-fi](https://ko-fi.com/sirterrific).
 
 ## Historique
 
