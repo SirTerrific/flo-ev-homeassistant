@@ -10,6 +10,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 
 ### Modifié
 - Classe d'entité commune (`entity.py`) pour les capteurs, boutons et interrupteur.
+- Licence MIT.
 - Tests de `fetch_all`, de **Restrict access** et de la connexion ; la CI lance aussi hassfest et la validation HACS.
 
 ## [0.2.2] - 2026-12-07
