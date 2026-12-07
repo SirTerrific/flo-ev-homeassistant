@@ -38,5 +38,6 @@ Première version.
 - Les coûts sont des capteurs monétaires en CAD.
 - La session HTTP de connexion est fermée après usage.
 
+[0.2.1]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.1
 [0.2.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.0
 [0.1.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.1.0
