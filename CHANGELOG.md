@@ -2,7 +2,7 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [0.2.3] - 2026-12-07
 
 ### Corrigé
 - **Restrict access** : la configuration de la borne est relue juste avant l'envoi. Avant, un réglage modifié dans l'app FLO depuis le dernier sondage (jusqu'à 60 s) pouvait être annulé.
@@ -11,6 +11,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 ### Modifié
 - Classe d'entité commune (`entity.py`) pour les capteurs, boutons et interrupteur.
 - Licence MIT.
+- Icône `brand/icon.png` en 256×256 (taille exigée par hassfest).
 - Tests de `fetch_all`, de **Restrict access** et de la connexion ; la CI lance aussi hassfest et la validation HACS.
 
 ## [0.2.2] - 2026-12-07
@@ -54,6 +55,7 @@ Première version.
 - Les coûts sont des capteurs monétaires en CAD.
 - La session HTTP de connexion est fermée après usage.
 
+[0.2.3]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.3
 [0.2.2]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.2
 [0.2.1]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.1
 [0.2.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.0
