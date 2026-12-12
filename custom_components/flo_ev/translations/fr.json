@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Compte FLO",
+        "description": "Votre mot de passe sert une seule fois à la connexion et n'est pas enregistré.",
+        "data": {
+          "email": "Courriel",
+          "password": "Mot de passe"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Se reconnecter à FLO",
+        "data": {
+          "password": "Mot de passe"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Courriel ou mot de passe invalide",
+      "cannot_connect": "Impossible de joindre FLO"
+    },
+    "abort": {
+      "already_configured": "Ce compte est déjà configuré",
+      "reauth_successful": "Réauthentification réussie"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Statut"
+      },
+      "evse_status": {
+        "name": "Statut EVSE (brut)"
+      },
+      "connection": {
+        "name": "Connexion"
+      },
+      "power": {
+        "name": "Puissance"
+      },
+      "current": {
+        "name": "Courant"
+      },
+      "current_offer": {
+        "name": "Courant offert"
+      },
+      "voltage": {
+        "name": "Tension"
+      },
+      "reward_program": {
+        "name": "Programme de récompenses"
+      },
+      "session_energy": {
+        "name": "Énergie de la session"
+      },
+      "session_cost": {
+        "name": "Coût de la session"
+      },
+      "session_duration": {
+        "name": "Durée de la session"
+      },
+      "energy_31d": {
+        "name": "Énergie des 31 derniers jours"
+      },
+      "cost_31d": {
+        "name": "Coût des 31 derniers jours"
+      }
+    },
+    "button": {
+      "start_charging": {
+        "name": "Démarrer la charge"
+      },
+      "stop_charging": {
+        "name": "Arrêter la charge"
+      }
+    },
+    "switch": {
+      "restricted_access": {
+        "name": "Accès restreint"
+      }
+    }
+  },
+  "issues": {
+    "station_offline": {
+      "title": "{name} est hors ligne",
+      "description": "La borne FLO {name} n'est plus connectée au nuage FLO depuis plus de {hours} heures. Vérifiez son alimentation et son Wi-Fi. Cette alerte disparaît quand la borne revient en ligne."
+    }
+  }
+}

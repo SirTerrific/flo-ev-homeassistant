@@ -19,7 +19,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 class FloRestrictedAccessSwitch(FloEntity, SwitchEntity):
     """On = only the owner can use the station (the app's "Restrict access" toggle)."""
 
-    _attr_name = "Restrict access"
+    _attr_translation_key = "restricted_access"
     _attr_icon = "mdi:lock"
 
     def __init__(self, coordinator, uid: str) -> None:

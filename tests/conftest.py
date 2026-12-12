@@ -11,7 +11,7 @@ EMAIL = "user@example.com"
 
 STATION = {
     "chargingStationUid": "U1", "model": "FLO Home X3", "vendor": "flo", "firmwareVersion": "3.2.3",
-    "connectionStatus": "Online", "evse": {"id": "E1", "status": "Charging"},
+    "connectionStatus": "Online", "associationCode": "PAIR1", "evse": {"id": "E1", "status": "Charging"},
     "stationPreferences": {"nickname": "Garage", "configurations": {
         "restrictedAccess": {"version": "1.0.0", "value": True}}},
 }
@@ -35,9 +35,10 @@ def data():
 
 @pytest.fixture
 def api_cls(data):
-    """The FloApi class as seen by __init__.py; its instance answers fetch_all with `data`."""
+    """The FloApi class as seen by __init__.py; its instance answers fetch_all with a fresh copy
+    of `data`, like the real API, so tests can edit `data` between polls."""
     with patch("custom_components.flo_ev.FloApi", autospec=True) as cls:
-        cls.return_value.fetch_all.return_value = data
+        cls.return_value.fetch_all.side_effect = lambda: copy.deepcopy(data)
         yield cls
 
 

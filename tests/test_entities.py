@@ -58,8 +58,8 @@ async def test_missing_field_gives_unknown(hass, data, loaded):
     assert _state(hass, "sensor.garage_status") == STATE_UNKNOWN
 
 
-async def test_station_removed_makes_entities_unavailable(hass, api, loaded):
-    api.fetch_all.return_value = {}
+async def test_station_removed_makes_entities_unavailable(hass, data, loaded):
+    data.clear()
     await loaded.runtime_data.async_refresh()
     for entity_id in ("sensor.garage_status", "switch.garage_restrict_access", "button.garage_start_charging"):
         assert _state(hass, entity_id) == STATE_UNAVAILABLE

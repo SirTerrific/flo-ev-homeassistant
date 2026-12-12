@@ -2,6 +2,20 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [Non publié]
+
+### Ajouté
+- Événements `flo_ev_session_started` et `flo_ev_session_ended`.
+- Alerte de réparation quand une borne reste hors ligne plus de 3 heures.
+- Diagnostics téléchargeables, avec jeton, e-mail, identifiants, numéro de série, code d'appairage et Wi-Fi masqués.
+- Traduction française (configuration, entités, alerte).
+- Tests Home Assistant (`pytest-homeassistant-custom-component`), `mypy` et couverture minimale de 95 % dans la CI.
+
+### Modifié
+- Noms des entités traduits (`translation_key`). Les identifiants des entités existantes ne changent pas.
+- Classe `FloCoordinator` dédiée.
+- Un refresh token vide renvoyé par FLO n'écrase plus le jeton enregistré.
+
 ## [0.2.5] - 2026-12-12
 
 ### Corrigé

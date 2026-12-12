@@ -24,6 +24,10 @@ Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'applicatio
 - Interrupteur **Restrict access** (le même réglage que dans l'app FLO).
 - Mise à jour toutes les 60 secondes (`cloud_polling`).
 - Réauthentification guidée si le jeton est refusé.
+- Événements `flo_ev_session_started` et `flo_ev_session_ended` pour les automatisations (voir plus bas).
+- Alerte dans **Paramètres → Réparations** quand une borne reste hors ligne plus de 3 heures. Elle disparaît quand la borne revient en ligne.
+- Diagnostics téléchargeables depuis la page de l'intégration. Le jeton, l'e-mail, les identifiants, le numéro de série, le code d'appairage et le nom du Wi-Fi sont masqués.
+- Interface en anglais et en français.
 
 ![Appareil FLO](docs/device.jpg)
 ![Appareil FLO pendant une charge](docs/device-charging.jpg)
@@ -63,6 +67,25 @@ Les capteurs de session n'ont pas de valeur (`unknown`) quand aucune session n'e
 - La borne donne deux statuts. Le statut brut (celui de la prise) peut rester sur « Charging » après la fin de la charge. Le capteur **Status** affiche donc le statut de la session, mis à jour en direct, et utilise le statut brut seulement s'il n'y a pas de session.
 - Le jeton d'accès dure 1 heure et se renouvelle tout seul. Une réauthentification (mot de passe seulement) n'est demandée que si le jeton de renouvellement est refusé, par exemple après un long arrêt de Home Assistant.
 - Le démarrage et l'arrêt dépendent de l'API : la borne peut mettre quelques secondes à réagir.
+
+## Événements
+
+| Événement | Quand | Données |
+|---|---|---|
+| `flo_ev_session_started` | Une session de charge apparaît | `station_uid`, `name` |
+| `flo_ev_session_ended` | La session disparaît | `station_uid`, `name`, `energy_kwh`, `cost` (dernières valeurs lues) |
+
+Les événements suivent le sondage de 60 secondes. Aucun événement n'est envoyé pour une session déjà en cours au démarrage de Home Assistant.
+
+```yaml
+trigger:
+  - trigger: event
+    event_type: flo_ev_session_ended
+action:
+  - action: notify.notify
+    data:
+      message: "Charge terminée : {{ trigger.event.data.energy_kwh }} kWh, {{ trigger.event.data.cost }} $"
+```
 
 ## Développement
 

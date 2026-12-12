@@ -21,7 +21,7 @@ class FloButton(FloEntity, ButtonEntity):
     def __init__(self, coordinator, uid: str, action: str) -> None:
         super().__init__(coordinator, uid, f"{action}_charging")
         self._action = action
-        self._attr_name = "Start charging" if action == "start" else "Stop charging"
+        self._attr_translation_key = f"{action}_charging"
         self._attr_icon = "mdi:play" if action == "start" else "mdi:stop"
 
     async def async_press(self) -> None:

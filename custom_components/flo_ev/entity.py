@@ -5,7 +5,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
-from .coordinator import FloCoordinator
+from .coordinator import FloCoordinator, station_name
 
 
 class FloEntity(CoordinatorEntity[FloCoordinator]):
@@ -18,7 +18,7 @@ class FloEntity(CoordinatorEntity[FloCoordinator]):
         st = coordinator.data[uid]["station"]
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, uid)}, manufacturer=st.get("vendor") or "FLO",
-            model=st.get("model"), name=(st.get("stationPreferences") or {}).get("nickname") or st.get("model"),
+            model=st.get("model"), name=station_name(st),
             sw_version=st.get("firmwareVersion"),
         )
 

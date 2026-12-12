@@ -4,11 +4,16 @@
       "user": {
         "title": "FLO account",
         "description": "Your password is used once to log in and is not stored.",
-        "data": {"email": "Email", "password": "Password"}
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
       },
       "reauth_confirm": {
         "title": "Log in to FLO again",
-        "data": {"password": "Password"}
+        "data": {
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -18,6 +23,68 @@
     "abort": {
       "already_configured": "This account is already configured",
       "reauth_successful": "Re-authentication successful"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status"
+      },
+      "evse_status": {
+        "name": "EVSE status (raw)"
+      },
+      "connection": {
+        "name": "Connection"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "current": {
+        "name": "Current"
+      },
+      "current_offer": {
+        "name": "Current offered"
+      },
+      "voltage": {
+        "name": "Voltage"
+      },
+      "reward_program": {
+        "name": "Reward program"
+      },
+      "session_energy": {
+        "name": "Session energy"
+      },
+      "session_cost": {
+        "name": "Session cost"
+      },
+      "session_duration": {
+        "name": "Session duration"
+      },
+      "energy_31d": {
+        "name": "Energy last 31 days"
+      },
+      "cost_31d": {
+        "name": "Cost last 31 days"
+      }
+    },
+    "button": {
+      "start_charging": {
+        "name": "Start charging"
+      },
+      "stop_charging": {
+        "name": "Stop charging"
+      }
+    },
+    "switch": {
+      "restricted_access": {
+        "name": "Restrict access"
+      }
+    }
+  },
+  "issues": {
+    "station_offline": {
+      "title": "{name} is offline",
+      "description": "The FLO station {name} has not been connected to the FLO cloud for more than {hours} hours. Check its power and Wi-Fi. This alert goes away when the station is back online."
     }
   }
 }
