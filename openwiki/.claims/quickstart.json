@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:27232b64b6d871eab3b48c5167477881e40d81014157408d25da52ea7b4ce1cc",
+  "pageVersion": "sha256:b5759f1910110ba3925d4d27423d0b66d9e3eebcd6a90894e57307290c2b8800",
   "claims": [
     {
       "id": "claim_2ecd683c35144d5da027b14874427f38",
-      "statement": "L'intégration charge les plateformes sensor, button, switch et number et interroge FLO toutes les 60 secondes.",
+      "statement": "L'intégration charge les plateformes sensor, switch et number et interroge FLO toutes les 60 secondes.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/__init__.py#L18-L18",
-          "version": "repo-lines-v1:sha256:2c58beecda1980ed0762a0631784126aac3d0f7f783184f1eb6b9518c096f4fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM1OGJlZWNkYTE5ODBlZDA3NjJhMDYzMTc4NDEyNmFhYzNkMGY3Zjc4MzE4NGYxZWI2Yjk1MThjMDk2ZjRmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM1OGJlZWNkYTE5ODBlZDA3NjJhMDYzMTc4NDEyNmFhYzNkMGY3Zjc4MzE4NGYxZWI2Yjk1MThjMDk2ZjRmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc3Njg3YzBmZjc3ZTQzZWFkOWY4YzU2N2FlMzI4NzQ0OTAwMzk5NDJhYTlhNWNmOWI3ZWEzMzMwZWJhNDk4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDlkYWY0OWUwYjE3YTBhZTkyNTI3ZmIwZWM1NGNhNmRiNzMwYzg0NzE3Y2JlY2FjMTE3ZWJkZDgwODcwYTFiMSJ9"
+          "resource": "repo://custom_components/flo_ev/__init__.py",
+          "version": "repo-file-v1:sha256:30ab8217e0e2e2c243d63bb2521e298cce7066b854c4fb6abbdbd08d910654d9"
         },
         {
-          "resource": "repo://custom_components/flo_ev/const.py#L6-L6",
-          "version": "repo-lines-v1:sha256:034744da452560b601cb7059130eeff796f381674e2f0dfe5740972f63090067:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM0NzQ0ZGE0NTI1NjBiNjAxY2I3MDU5MTMwZWVmZjc5NmYzODE2NzRlMmYwZGZlNTc0MDk3MmY2MzA5MDA2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM0NzQ0ZGE0NTI1NjBiNjAxY2I3MDU5MTMwZWVmZjc5NmYzODE2NzRlMmYwZGZlNTc0MDk3MmY2MzA5MDA2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZiYzQ1NmUzY2NiNjVjNTg0YjVlZDRjNjRkMWJlMzM1YWJiNDQxYWUyNTlkNTA1YWY5YTNmMTBhYjJkMGI5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2RkMDFhMjc0ZTZmMDJmNzA1Mjg0NzEzNTYxNmRiOGQ1NjIwODg4N2UwZDE1MWFlODQ5ZTVkMTU2NTIyYTI5OCJ9"
+          "resource": "repo://custom_components/flo_ev/const.py",
+          "version": "repo-file-v1:sha256:6641db64f5f66d4e003a3817c9ce695e246896ec44a9059518baeb085073f090"
         }
       ]
     },
     {
       "id": "claim_94b2141b202b40fea7c1b4293e1ddd79",
-      "statement": "L'intégration charge les plateformes sensor, button, switch et number, et importe l'historique au démarrage puis toutes les 6 heures.",
+      "statement": "L'intégration charge les plateformes sensor, switch et number, et importe l'historique au démarrage puis toutes les 6 heures.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/__init__.py#L18-L37",
-          "version": "repo-lines-v1:sha256:abe9ef8ba96d6e0be1edaad2bb6d2b8dd32d2254eef581ab07fa43936bf5f30f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNThiZWVjZGExOTgwZWQwNzYyYTA2MzE3ODQxMjZhYWMzZDBmN2Y3ODMxODRmMWViNmI5NTE4YzA5NmY0ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMGJhYTYwMzljYWY4YWNkMDJkNTMxY2YzZmFlZmM2NDIyYmM4NjA0MTY2MjFjNjQ3Y2JhMWM2NTNiOTlkY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NzY4N2MwZmY3N2U0M2VhZDlmOGM1NjdhZTMyODc0NDkwMDM5OTQyYWE5YTVjZjliN2VhMzMzMGViYTQ5OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNzU3NWMzYjc3NzZjZjJmOWMyYmZiY2E0NGYyMTQ4MTNhNzgyN2VhYTljMzg0NTRjNzAzYjY4OWE3NDQzODYifQ"
+          "resource": "repo://custom_components/flo_ev/__init__.py",
+          "version": "repo-file-v1:sha256:30ab8217e0e2e2c243d63bb2521e298cce7066b854c4fb6abbdbd08d910654d9"
         }
       ]
     },
     {
       "id": "claim_a7f75e7e457f404db5c87deba619e861",
-      "statement": "L'intégration est de type cloud_polling, avec le domaine flo_ev, un config_flow, after_dependencies recorder, la version 0.2.5 et un codeowner @SirTerrific.",
+      "statement": "L'intégration est de type cloud_polling, avec le domaine flo_ev, un config_flow, after_dependencies recorder, la version 0.3.0 et un codeowner @SirTerrific.",
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/manifest.json",
-          "version": "repo-file-v1:sha256:1106979f72da9e682616db9fa028d10d5a8cbc25ecf8d6a5adf9cb904c603916"
+          "version": "repo-file-v1:sha256:1b82fc27122698bfe19b8e49bd2dfa8a577f716e7a4f96388776a633fd48530f"
         }
       ]
     },
@@ -56,7 +56,7 @@
       "evidence": [
         {
           "resource": "repo://tests/test_api.py",
-          "version": "repo-file-v1:sha256:96bfe1a92b2d7162bff7aa360469643f68130be4884267e25fad65a0cdf09f53"
+          "version": "repo-file-v1:sha256:6cfe582858d7b7f6a2244d34afbdebbc8ca4bf342874a4d4c486378a860fedb0"
         }
       ]
     },
@@ -83,6 +83,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T17:09:50.454Z"
+    "at": "2026-12-12T22:09:23.283Z"
   }
 }

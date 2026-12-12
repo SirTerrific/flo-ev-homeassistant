@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:af25dd970e9e002a2baf3c566af7d0bfd29644630206f7596586497e4bcec35d",
+  "pageVersion": "sha256:4284b96fe4f1274f970ecaf4315440cc8bbb8afa59e784302841cef8cdec6b08",
   "claims": [
     {
       "id": "claim_2d279db70de4405bb24e6a628c08c7dc",
@@ -9,16 +9,6 @@
         {
           "resource": "repo://custom_components/flo_ev/sensor.py#L37-L41",
           "version": "repo-lines-v1:sha256:87cefed67ddf7ddda0f2ae532a8bdf6e256a15dac07b65e7762a47a0fee86f59:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE3YTllZmNjNzMzMjFjYjFmYzU0YzdkZDY0ZmRjNjY5ZTY2NWEwNDg5MDc1MDY3NWY4NmM0ZmQzZTAzZGVlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYyNzgxZjA0ZDc4YjUyNmE3NDY0YzhjNjhiMDhmNjNkNDgyY2RjMmFhMDgzYjA5YTU5ZTIxMGEzNzY1NDJjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDFmMjAyNzU2YWUzN2JlYzFiNjlkYzBkN2Y5Y2ExZThiZGUyZTJiNmVlNzE2YzkzODk5NTY5NGVhMmFkZDA4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzhiMjM4ZTY1ZWE4YjViNmNmNTk1NTY2M2U2MDBmNTc0NmFhM2I0ZDRhY2VkMDRkM2M1YzU0MWY3OGIwN2FmNyJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_fd0ec3fd30d34127b2c5d33f345bc5b9",
-      "statement": "Les boutons démarrer et arrêter attendent 5 s après l'appel API, puis demandent une mise à jour du coordinateur.",
-      "evidence": [
-        {
-          "resource": "repo://custom_components/flo_ev/button.py#L37-L39",
-          "version": "repo-lines-v1:sha256:38b75ed797febd7fc49da8626f94e1c01a2988312a7a99d9b69bdb37461c37d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM2NDRmMTA0MGMyMjUxMzhiMWY1NmQ0MzVhZmNjODhjMDM5Y2M1MTNiMGYxYTA2N2U0YzhjYTljMzMxMjEzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQzZWY1Zjk0OGIyZGNiZjZkNjEwNWRiNWJmNGRlMGFmZmEwYWM3NDcxZTBiYTczYzIzYzMzNDZjODhmOTg0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmM1NmUwYzZjNTM0ZjVhODFhOTQ4Mjk4MzY1MDViMmEyZTM2NjFjMDZhYzgyZTI1MTFlZjIzM2E5NzQzYjViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -48,7 +38,7 @@
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/coordinator.py",
-          "version": "repo-file-v1:sha256:167ea957e2b366c1b493339c895cc98dc8965dd0a67cbf0d3146807cd031b3c6"
+          "version": "repo-file-v1:sha256:245a5bf66139f37eff63cc358883930ef56df0e5017f2da0934be69b7de38f93"
         },
         {
           "resource": "repo://tests/test_coordinator.py",
@@ -62,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/coordinator.py",
-          "version": "repo-file-v1:sha256:167ea957e2b366c1b493339c895cc98dc8965dd0a67cbf0d3146807cd031b3c6"
+          "version": "repo-file-v1:sha256:245a5bf66139f37eff63cc358883930ef56df0e5017f2da0934be69b7de38f93"
         }
       ]
     },
@@ -86,7 +76,7 @@
         },
         {
           "resource": "repo://custom_components/flo_ev/translations/fr.json",
-          "version": "repo-file-v1:sha256:f4a177ba37f3022262236c4203a55052bacb2f2e34dd743f8752c7ef78d00c0c"
+          "version": "repo-file-v1:sha256:0786d5720a09612b84abffdf1878585b452cc3852da7c4f4ef3c8d7a45929206"
         }
       ]
     },
@@ -96,7 +86,7 @@
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/switch.py#L24-L104",
-          "version": "repo-lines-v1:sha256:3f50bd15a36e159bf6143633603ad9b211452cebea23b71e04c909ee1eb3a510:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZjM4ZjU0NDM1NTBjN2RiMzI4MGFmMjZjYTA4NGZlMTYxYzM4NTBlYWQzMGNhNWU0OTRjM2UwZmE1MmY5NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NzE3OTM0ZDcyNDAwMmUwODAwYzZkOWJiZmZjOGU5NWEzNmQ5MjMyMWE1N2JkY2Q4MWZiY2NmM2YxNDJjYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:c54b88d14d2c6b047355303f7dbfa4e040237fe5a1f7d4216d7a05c9f8fd4750:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZjM4ZjU0NDM1NTBjN2RiMzI4MGFmMjZjYTA4NGZlMTYxYzM4NTBlYWQzMGNhNWU0OTRjM2UwZmE1MmY5NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NzE3OTM0ZDcyNDAwMmUwODAwYzZkOWJiZmZjOGU5NWEzNmQ5MjMyMWE1N2JkY2Q4MWZiY2NmM2YxNDJjYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -115,8 +105,8 @@
       "statement": "L'import d'historique tourne au démarrage puis toutes les 6 heures si le recorder est chargé, et une FloError est seulement journalisée.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/__init__.py#L19-L53",
-          "version": "repo-lines-v1:sha256:97bc94e8686291d2c0164ba4f94fd280d89fa1a8e94168243d80b256c7be4faa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZWQ0MzNmN2E4MWM3MDM1MzY0OWUzMzZiZmExYzFjNTgyN2ZlNjZlNTdmYzVkOGNmMGUxMTMxMWI5NTU3MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNzE2YmZiMjZlYzJjMGQyYjQ3ZTM0NTZiMjYyMTc1ODAzMzc0YTdkYmE4ZjcyM2MwOWY5NjU0ODVmODEzOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3OWQ2ZTkzZmM1Mzg1MmY0MjM1YjM4YzBkOGM2NTdkMGE2Y2ZhNTU0YTJiMmQyZWU3MTIxMDNkMzM0NmNjYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNzBkZGI1ZjJlZjlkNDg1YmQwZDAyNDg0ZjEzZWUwZjM3NDJjYWYyNzQ1MTVhYjg5ZmI2NDljNDU2MTJkNzEifQ"
+          "resource": "repo://custom_components/flo_ev/__init__.py",
+          "version": "repo-file-v1:sha256:30ab8217e0e2e2c243d63bb2521e298cce7066b854c4fb6abbdbd08d910654d9"
         }
       ]
     },
@@ -129,10 +119,24 @@
           "version": "repo-lines-v1:sha256:48af0014da9a7b1d9e0d5c4d3bb73360c0111caa7395026438293f799aa800c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxOGJhODA3YTk0NGY4MTViOTI3NWNhYTk1MDFhMjA0MzNjNjgyOThmZDMzNzU5YzNmZDM2OGU1NjRiYjMxODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NzQ3NmQ5Mjc1OTUwY2U3NzY5NmFlZjUxNWNiOGM4NmI2ZTM0ZjBlODFiMmMwZjQ1MDkwNmE5YjdkNGVlZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ZWM3NWQ2YjY3ZDE0MzkyNWZiYzQ0OGE1MDkwOTJkZTVkOTZmN2Q3ZjgyZGRjMGI1ZDk2MDI4YjU3NjI1OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_23d3f8f676444365abc50c5db801fa85",
+      "statement": "Au démarrage, _remove_old_buttons supprime du registre toutes les entités button de l'entrée ; l'interrupteur charging remplace les boutons Start/Stop.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/__init__.py",
+          "version": "repo-file-v1:sha256:30ab8217e0e2e2c243d63bb2521e298cce7066b854c4fb6abbdbd08d910654d9"
+        },
+        {
+          "resource": "repo://tests/test_entities.py",
+          "version": "repo-file-v1:sha256:9c45939ff7bdca0b8acdbc4cbe1a98a4aa01281f5245d5671f26cfb08d50e9f8"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T17:09:50.454Z"
+    "at": "2026-12-12T22:09:23.283Z"
   }
 }

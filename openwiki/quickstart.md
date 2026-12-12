@@ -4,7 +4,7 @@ title: "Démarrage rapide"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T17:09:50.454Z
+    at: 2026-12-12T22:09:23.283Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -22,7 +22,7 @@ sources:
     resource: repo://tests/test_api.py
   - id: openwiki-source-86e0f2249ed113d912cd6add
     resource: repo://tests/test_history.py
-generated: { by: "claude-code", at: "2026-12-12T17:09:50.454Z" }
+generated: { by: "claude-code", at: "2026-12-12T22:09:23.283Z" }
 ---
 
 # Démarrage rapide
@@ -34,13 +34,13 @@ Intégration Home Assistant non officielle pour les bornes de recharge à domici
 | Fichier | Rôle |
 |---|---|
 | `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.3.0`, codeowner `@SirTerrific`, `after_dependencies: recorder`, liens documentation et suivi des problèmes |
-| `__init__.py` | Création du client et du coordinateur, chargement des plateformes `sensor`, `button`, `switch` et `number`, import de l'historique au démarrage puis toutes les 6 heures |
+| `__init__.py` | Création du client et du coordinateur, chargement des plateformes `sensor`, `switch` et `number`, suppression des anciennes entités `button`, import de l'historique au démarrage puis toutes les 6 heures |
 | `coordinator.py` | `FloCoordinator` : sondage toutes les 60 s, événements de session, alerte hors ligne |
 | `diagnostics.py` | Diagnostics téléchargeables, données sensibles masquées |
 | `api.py` | Client de l'API FLO et gestion des jetons (voir [API et authentification](api-auth.md)) |
 | `config_flow.py` | Connexion et réauthentification |
 | `entity.py` | Classe de base `FloEntity` commune à toutes les entités |
-| `sensor.py`, `button.py`, `switch.py`, `number.py` | Entités (voir [Capteurs, boutons, événements et diagnostics](entities.md)) |
+| `sensor.py`, `switch.py`, `number.py` | Entités (voir [Capteurs, interrupteurs, événements et diagnostics](entities.md)) |
 | `history.py` | Import de l'historique de charge dans les statistiques à long terme (tableau Énergie) |
 | `const.py` | URL, identifiant client, portée, intervalle de sondage |
 | `brand/icon.png`, `brand/icon@2x.png` | Icône de l'intégration (logo FLO, 256×256 et 512×512, réduits depuis l'icône 512 px du paquet de l'app Android) |
@@ -72,7 +72,7 @@ pytest --cov
 mypy
 ```
 
-Les tests tournent dans un Home Assistant de test (`pytest-homeassistant-custom-component`) avec un `FloApi` simulé qui renvoie une copie fraîche des données à chaque sondage. Ils couvrent la connexion PingOne et ses erreurs, un seul renouvellement de jeton quand un sondage et un appui de bouton arrivent ensemble, `fetch_all` avec un appel facultatif en échec, le config flow et la réauthentification, les capteurs, boutons et Restrict access, les événements de session, l'alerte hors ligne, le masquage des diagnostics et les noms en français. La couverture doit rester d'au moins 95 %.
+Les tests tournent dans un Home Assistant de test (`pytest-homeassistant-custom-component`) avec un `FloApi` simulé qui renvoie une copie fraîche des données à chaque sondage. Ils couvrent la connexion PingOne et ses erreurs, un seul renouvellement de jeton quand un sondage et une commande arrivent ensemble, `fetch_all` avec un appel facultatif en échec, le config flow et la réauthentification, les capteurs, interrupteurs, la limite de courant, la suppression des anciens boutons, les événements de session, l'alerte hors ligne, le masquage des diagnostics et les noms en français. La couverture doit rester d'au moins 95 %.
 
 ## Limites
 

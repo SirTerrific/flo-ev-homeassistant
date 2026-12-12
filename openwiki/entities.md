@@ -1,15 +1,13 @@
 ---
 type: "Référence"
-title: "Capteurs et boutons"
+title: "Capteurs, interrupteurs, événements et diagnostics"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T17:09:50.454Z
+    at: 2026-12-12T22:09:23.283Z
 sources:
   - id: openwiki-source-05cdc120437e55c3d02916ec
     resource: repo://custom_components/flo_ev/__init__.py
-  - id: openwiki-source-4cff97b628a9c0af657750fc
-    resource: repo://custom_components/flo_ev/button.py
   - id: openwiki-source-5c016c50a6bc70d39ad83823
     resource: repo://custom_components/flo_ev/coordinator.py
   - id: openwiki-source-57cda1ffdbdea23133524b36
@@ -28,18 +26,20 @@ sources:
     resource: repo://custom_components/flo_ev/translations/fr.json
   - id: openwiki-source-881f0eaf17503b4d10c73ba2
     resource: repo://tests/test_coordinator.py
-generated: { by: "claude-code", at: "2026-12-12T17:09:50.454Z" }
+  - id: openwiki-source-2fff64358ed400c9e17a872d
+    resource: repo://tests/test_entities.py
+generated: { by: "claude-code", at: "2026-12-12T22:09:23.283Z" }
 ---
 
-# Capteurs, boutons, événements et diagnostics
+# Capteurs, interrupteurs, événements et diagnostics
 
-Pour chaque borne renvoyée par l'API, l'intégration crée un appareil Home Assistant (identifiant `(flo_ev, chargingStationUid)`) avec des capteurs (`sensor.py`), deux boutons (`button.py`), trois interrupteurs (`switch.py`) et une limite de courant (`number.py`). L’historique de charge est importé dans les statistiques (`history.py`).
+Pour chaque borne renvoyée par l'API, l'intégration crée un appareil Home Assistant (identifiant `(flo_ev, chargingStationUid)`) avec des capteurs (`sensor.py`), trois interrupteurs (`switch.py`) et une limite de courant (`number.py`). L’historique de charge est importé dans les statistiques (`history.py`).
 
 Toutes les entités héritent de `FloEntity` (`entity.py`) : `unique_id` = `{uid}_{clé}`, même `DeviceInfo` (fabricant, modèle, nom, firmware de la borne), et `available` faux quand la borne n'est plus dans les données du coordinateur.
 
 ## Mise à jour
 
-`__init__.py` crée un `FloCoordinator` (`coordinator.py`, sous-classe de `DataUpdateCoordinator`) et le range dans `entry.runtime_data`. Il appelle `FloApi.fetch_all()` toutes les 60 s (`SCAN_INTERVAL`). Une `FloAuthError` devient `ConfigEntryAuthFailed` (réauthentification) ; une autre `FloError` devient `UpdateFailed`. Le client est exposé comme `coordinator.api` pour les boutons et l'interrupteur.
+`__init__.py` crée un `FloCoordinator` (`coordinator.py`, sous-classe de `DataUpdateCoordinator`) et le range dans `entry.runtime_data`. Il appelle `FloApi.fetch_all()` toutes les 60 s (`SCAN_INTERVAL`). Une `FloAuthError` devient `ConfigEntryAuthFailed` (réauthentification) ; une autre `FloError` devient `UpdateFailed`. Le client est exposé comme `coordinator.api` pour les interrupteurs et la limite de courant.
 
 ## Capteurs
 
@@ -87,14 +87,9 @@ Si le `recorder` est chargé, `__init__.py` lance l'import en tâche de fond au 
 
 Comme tout est recalculé à chaque import, rien n'est compté deux fois. Une `FloError` est journalisée en avertissement et n'arrête pas l'intégration. Méthode reprise de sirunderground/ha-flo-ev (licence MIT).
 
-## Boutons
+## Anciens boutons
 
-Deux boutons par borne : « Start charging » et « Stop charging ».
-
-- Démarrer : `POST .../session/start` avec l'`evse.id` de la borne et `connectorId: null`.
-- Arrêter : `POST .../session/stop`.
-- Après l'appel, le bouton attend 5 s (l'API répond avant que la borne agisse), puis demande une mise à jour immédiate.
-- Une `FloError` devient une `HomeAssistantError`.
+Les boutons « Start charging » et « Stop charging » ont été retirés : l'interrupteur `charging` envoie les mêmes commandes et affiche l'état. Au démarrage, `_remove_old_buttons` (`__init__.py`) supprime du registre toute entité `button` de l'entrée, pour qu'il ne reste pas d'entité indisponible.
 
 ## Événements de session
 

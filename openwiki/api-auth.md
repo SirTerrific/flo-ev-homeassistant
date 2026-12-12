@@ -4,18 +4,18 @@ title: "API FLO et authentification"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T17:09:50.454Z
+    at: 2026-12-12T22:09:23.283Z
 sources:
   - id: openwiki-source-547055bf5b1bd43e3090d7a8
     resource: repo://custom_components/flo_ev/api.py
   - id: openwiki-source-b5eca954a2b4c7789f706a84
     resource: repo://custom_components/flo_ev/config_flow.py
-generated: { by: "claude-code", at: "2026-12-12T17:09:50.454Z" }
+generated: { by: "claude-code", at: "2026-12-12T22:09:23.283Z" }
 ---
 
 # API FLO et authentification
 
-Le client `FloApi` (`custom_components/flo_ev/api.py`) parle à l'API eMobility de FLO. Il est partagé par le coordinateur (sondage) et par les boutons (démarrer/arrêter).
+Le client `FloApi` (`custom_components/flo_ev/api.py`) parle à l'API eMobility de FLO. Il est partagé par le coordinateur (sondage) et par les interrupteurs et la limite de courant (commandes).
 
 ## Connexion (PKCE via PingOne Canada)
 
@@ -36,7 +36,7 @@ Constantes (`const.py`) : `AUTH_URL` = `https://auth.pingone.ca/6cedc65f-98e2-46
 - PingOne fait tourner le refresh token : chaque renouvellement en renvoie un nouveau, et l'ancien est ensuite refusé.
 - `_store()` sauvegarde le nouveau refresh token tout de suite via le rappel `on_new_refresh_token`, pour qu'un redémarrage de HA ne le perde pas. Un refresh token absent ou vide dans la réponse est ignoré : il n'écrase pas le jeton enregistré.
 - Le jeton d'accès dure 3600 s (1 heure) : la réponse du serveur contient `expires_in=3600`. Un log de debug (`token response: expires_in=… fields=…`) le montre, sans jamais écrire les jetons. L'intégration ne le renouvelle qu'à la réception d'un 401, soit environ une fois par heure. La durée de vie du refresh token n'est pas annoncée par l'API.
-- `_renew(stale)` prend un `asyncio.Lock`. Si un autre appel a déjà renouvelé le jeton pendant l'attente, il ne refait rien. Sans ce verrou, un sondage et un appui de bouton simultanés lanceraient deux renouvellements, et le second serait refusé.
+- `_renew(stale)` prend un `asyncio.Lock`. Si un autre appel a déjà renouvelé le jeton pendant l'attente, il ne refait rien. Sans ce verrou, un sondage et une commande simultanés lanceraient deux renouvellements, et le second serait refusé.
 
 ## Appels
 
