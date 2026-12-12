@@ -4,7 +4,7 @@ title: "Démarrage rapide"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T22:09:23.283Z
+    at: 2026-12-12T23:35:38.307Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml

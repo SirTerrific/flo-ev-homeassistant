@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4284b96fe4f1274f970ecaf4315440cc8bbb8afa59e784302841cef8cdec6b08",
+  "pageVersion": "sha256:9647011c9147d98f5de4d19a300be1ef2c5c3ec0c4d37dd29d23bdc6e47ccacd",
   "claims": [
     {
       "id": "claim_2d279db70de4405bb24e6a628c08c7dc",
@@ -38,7 +38,7 @@
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/coordinator.py",
-          "version": "repo-file-v1:sha256:245a5bf66139f37eff63cc358883930ef56df0e5017f2da0934be69b7de38f93"
+          "version": "repo-file-v1:sha256:a5aaa9d46bde0f8740038e421e4d3b232d46a2be1345f3b048249a2dec3b1c28"
         },
         {
           "resource": "repo://tests/test_coordinator.py",
@@ -52,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/coordinator.py",
-          "version": "repo-file-v1:sha256:245a5bf66139f37eff63cc358883930ef56df0e5017f2da0934be69b7de38f93"
+          "version": "repo-file-v1:sha256:a5aaa9d46bde0f8740038e421e4d3b232d46a2be1345f3b048249a2dec3b1c28"
         }
       ]
     },
@@ -85,18 +85,22 @@
       "statement": "Les interrupteurs charging_schedule et charging appellent respectivement set_schedule(uid, enabled=value) et start_session/stop_session, avec une attente de 2 s et 5 s avant la mise à jour.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/switch.py#L24-L104",
-          "version": "repo-lines-v1:sha256:c54b88d14d2c6b047355303f7dbfa4e040237fe5a1f7d4216d7a05c9f8fd4750:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZjM4ZjU0NDM1NTBjN2RiMzI4MGFmMjZjYTA4NGZlMTYxYzM4NTBlYWQzMGNhNWU0OTRjM2UwZmE1MmY5NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NzE3OTM0ZDcyNDAwMmUwODAwYzZkOWJiZmZjOGU5NWEzNmQ5MjMyMWE1N2JkY2Q4MWZiY2NmM2YxNDJjYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://custom_components/flo_ev/switch.py",
+          "version": "repo-file-v1:sha256:e7dddb4f493c434ba66fb22a4e181982eaf2e75631669b107dafafe9d971a864"
         }
       ]
     },
     {
       "id": "claim_e290231b68e24a76a3d53da7be76aa80",
-      "statement": "current_limit va de 6 A au maxAmperage du premier connecteur, affiche le plus grand powerOutput non nul de la planification et appelle set_schedule(uid, amps=...).",
+      "statement": "current_limit va de 6 A à max_amps(station), affiche le plus grand powerOutput non nul de la planification et appelle set_schedule(uid, amps=...).",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/number.py#L13-L62",
-          "version": "repo-lines-v1:sha256:97b978bdb7379f87e866cba2675140ec4ba0ab5afc1ff620b9fee88fd63af071:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDMzMWJmNjFlZTExYTkxNjM2M2ViNDQxNzVkYjA0ODVlNDVhYjc1NTg2YjY5YTE1MjdkZTRkNDc2MTM4MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0M2VmNWY5NDhiMmRjYmY2ZDYxMDVkYjViZjRkZTBhZmZhMGFjNzQ3MWUwYmE3M2MyM2MzMzQ2Yzg4Zjk4NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2OTU0NDI0MjMxMzlmM2Y0Y2I0Y2Y4NTVmYjBiZjc4MDZkNjFiYmY0ZDRkYTllNGE1Nzg5MWFlNjk3Mjk0MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://custom_components/flo_ev/coordinator.py",
+          "version": "repo-file-v1:sha256:a5aaa9d46bde0f8740038e421e4d3b232d46a2be1345f3b048249a2dec3b1c28"
+        },
+        {
+          "resource": "repo://custom_components/flo_ev/number.py",
+          "version": "repo-file-v1:sha256:881dcd723a5449f986f5502f4ac36b949a6dbea98bc314975dd5535a454b483e"
         }
       ]
     },
@@ -106,7 +110,7 @@
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/__init__.py",
-          "version": "repo-file-v1:sha256:30ab8217e0e2e2c243d63bb2521e298cce7066b854c4fb6abbdbd08d910654d9"
+          "version": "repo-file-v1:sha256:c7cb018b3dbefa809164f0fc96146466b406bfed0069976704bd607efdba9a13"
         }
       ]
     },
@@ -126,17 +130,31 @@
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/__init__.py",
-          "version": "repo-file-v1:sha256:30ab8217e0e2e2c243d63bb2521e298cce7066b854c4fb6abbdbd08d910654d9"
+          "version": "repo-file-v1:sha256:c7cb018b3dbefa809164f0fc96146466b406bfed0069976704bd607efdba9a13"
         },
         {
           "resource": "repo://tests/test_entities.py",
-          "version": "repo-file-v1:sha256:9c45939ff7bdca0b8acdbc4cbe1a98a4aa01281f5245d5671f26cfb08d50e9f8"
+          "version": "repo-file-v1:sha256:e9f00b24479cf944f62b9b2d48715fe870cf2195c2782ee482f3c50751ba267b"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9071a1c166c4e06b6c2eb2f655c9a55",
+      "statement": "L'interrupteur charging est allumé si sessionState vaut Charging quand une session existe, sinon si evse.status vaut Charging.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/switch.py",
+          "version": "repo-file-v1:sha256:e7dddb4f493c434ba66fb22a4e181982eaf2e75631669b107dafafe9d971a864"
+        },
+        {
+          "resource": "repo://tests/test_entities.py",
+          "version": "repo-file-v1:sha256:e9f00b24479cf944f62b9b2d48715fe870cf2195c2782ee482f3c50751ba267b"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T22:09:23.283Z"
+    "at": "2026-12-12T23:35:38.307Z"
   }
 }
