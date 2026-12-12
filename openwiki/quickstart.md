@@ -33,7 +33,7 @@ Intégration Home Assistant non officielle pour les bornes de recharge à domici
 
 | Fichier | Rôle |
 |---|---|
-| `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.3.0`, codeowner `@SirTerrific`, `after_dependencies: recorder`, liens documentation et suivi des problèmes |
+| `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.4.0`, codeowner `@SirTerrific`, `after_dependencies: recorder`, liens documentation et suivi des problèmes |
 | `__init__.py` | Création du client et du coordinateur, chargement des plateformes `sensor`, `switch` et `number`, suppression des anciennes entités `button`, import de l'historique au démarrage puis toutes les 6 heures |
 | `coordinator.py` | `FloCoordinator` : sondage toutes les 60 s, événements de session, alerte hors ligne |
 | `diagnostics.py` | Diagnostics téléchargeables, données sensibles masquées |

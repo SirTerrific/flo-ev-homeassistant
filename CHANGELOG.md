@@ -2,7 +2,7 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [0.4.0] - 2026-12-12
 
 ### Retiré
 - Boutons **Start charging** et **Stop charging** : l'interrupteur **Charging** fait la même chose et affiche l'état. Leurs anciennes entités sont supprimées au démarrage.
@@ -92,6 +92,7 @@ Première version.
 - Les coûts sont des capteurs monétaires en CAD.
 - La session HTTP de connexion est fermée après usage.
 
+[0.4.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.4.0
 [0.3.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.3.0
 [0.2.5]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.5
 [0.2.4]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.4
