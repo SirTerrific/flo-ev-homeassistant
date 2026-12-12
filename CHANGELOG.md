@@ -2,7 +2,7 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [0.3.0] - 2026-12-12
 
 ### Ajouté
 - Nombre **Current limit** : règle le courant des plages de charge de la planification (6 A jusqu'au maximum de la borne).
@@ -87,6 +87,7 @@ Première version.
 - Les coûts sont des capteurs monétaires en CAD.
 - La session HTTP de connexion est fermée après usage.
 
+[0.3.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.3.0
 [0.2.5]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.5
 [0.2.4]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.4
 [0.2.3]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.3
