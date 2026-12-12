@@ -67,14 +67,6 @@
         "name": "Cost last 31 days"
       }
     },
-    "button": {
-      "start_charging": {
-        "name": "Start charging"
-      },
-      "stop_charging": {
-        "name": "Stop charging"
-      }
-    },
     "switch": {
       "restricted_access": {
         "name": "Restrict access"

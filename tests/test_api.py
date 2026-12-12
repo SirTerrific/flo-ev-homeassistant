@@ -77,7 +77,7 @@ async def test_401_refreshes_once_and_saves_rotated_token():
     session, saved = FakeSession(), []
     api = api_mod.FloApi(session, "refresh-0", saved.append)
     api._access_token = "expired"
-    # A poll and a button press hit the expired token at the same time.
+    # A poll and a command hit the expired token at the same time.
     results = await asyncio.gather(api.call("GET", "a"), api.call("GET", "b"))
     assert results == [{"ok": True}, {"ok": True}]
     assert session.refreshes == 1

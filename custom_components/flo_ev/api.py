@@ -121,7 +121,7 @@ class FloApi:
             self._on_new_refresh_token(new)
 
     async def _renew(self, stale: str | None) -> None:
-        # One refresh at a time: polls and button presses share this client, and a
+        # One refresh at a time: polls and commands share this client, and a
         # second refresh with an already-rotated refresh token would be rejected.
         async with self._lock:
             if self._access_token == stale:  # nobody renewed it while we waited

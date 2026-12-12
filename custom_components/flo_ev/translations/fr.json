@@ -67,14 +67,6 @@
         "name": "Coût des 31 derniers jours"
       }
     },
-    "button": {
-      "start_charging": {
-        "name": "Démarrer la charge"
-      },
-      "stop_charging": {
-        "name": "Arrêter la charge"
-      }
-    },
     "switch": {
       "restricted_access": {
         "name": "Accès restreint"

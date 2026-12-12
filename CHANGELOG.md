@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [Non publié]
+
+### Retiré
+- Boutons **Start charging** et **Stop charging** : l'interrupteur **Charging** fait la même chose et affiche l'état. Leurs anciennes entités sont supprimées au démarrage.
+
 ## [0.3.0] - 2026-12-12
 
 ### Ajouté

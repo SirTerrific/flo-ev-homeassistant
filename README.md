@@ -20,7 +20,6 @@ Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'applicatio
 - Connexion avec le compte FLO (e-mail et mot de passe). Le mot de passe sert une seule fois ; seul un refresh token est conservé.
 - Une entrée d'appareil par borne.
 - Capteurs : statut, connexion, puissance, courant, courant offert, tension, énergie, coût et durée de la session, énergie et coût des 31 derniers jours.
-- Boutons **Start charging** et **Stop charging**.
 - Interrupteurs **Restrict access**, **Charging schedule** et **Charging** (mêmes réglages que dans l'app FLO).
 - Limite de courant réglable (**Current limit**, 6 A jusqu'au maximum de la borne).
 - Import de tout l'historique de charge dans les statistiques de Home Assistant, au démarrage puis toutes les 6 heures, utilisable dans le tableau **Énergie**.
@@ -61,7 +60,7 @@ Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'applicatio
 | Reward program | Inscription au programme FLO Reward (compte, pas la borne) | enrolled / not enrolled |
 | Restrict access (interrupteur) | Réserve la borne à son propriétaire | |
 | Charging schedule (interrupteur) | Active la planification de charge réglée dans l'app FLO | |
-| Charging (interrupteur) | Allumé pendant une charge ; l'allumer ou l'éteindre démarre ou arrête la charge, comme les boutons | |
+| Charging (interrupteur) | Allumé pendant une charge ; l'allumer ou l'éteindre démarre ou arrête la charge | |
 | Current limit (nombre) | Courant des plages de charge de la planification | A |
 
 Les capteurs de session n'ont pas de valeur (`unknown`) quand aucune session n'est en cours.
@@ -110,7 +109,7 @@ pytest --cov
 mypy
 ```
 
-Les tests tournent dans un vrai Home Assistant de test (`pytest-homeassistant-custom-component`). Ils couvrent la connexion PingOne, le renouvellement du jeton (sondage et bouton en même temps), la lecture des données, les capteurs, les boutons, **Restrict access**, la configuration et la réauthentification. La CI exige au moins 95 % de couverture, vérifie les types avec `mypy` et lance aussi hassfest et la validation HACS. La documentation technique générée est dans [`openwiki/`](openwiki/quickstart.md).
+Les tests tournent dans un vrai Home Assistant de test (`pytest-homeassistant-custom-component`). Ils couvrent la connexion PingOne, le renouvellement du jeton (sondage et commande en même temps), la lecture des données, les capteurs, les interrupteurs, **Restrict access**, la configuration et la réauthentification. La CI exige au moins 95 % de couverture, vérifie les types avec `mypy` et lance aussi hassfest et la validation HACS. La documentation technique générée est dans [`openwiki/`](openwiki/quickstart.md).
 
 ## Soutenir
 

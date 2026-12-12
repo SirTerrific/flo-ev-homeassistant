@@ -34,7 +34,7 @@ def _session_key(session: dict[str, Any] | None) -> Any:
 class FloCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
     """Data is {station_uid: {"station", "session", "summary", "reward_enrolled"}}.
 
-    Buttons and the switch send their commands through `api`, the same client as the poll.
+    Switches and the number send their commands through `api`, the same client as the poll.
     """
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry, api: FloApi) -> None:

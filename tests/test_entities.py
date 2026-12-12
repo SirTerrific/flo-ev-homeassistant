@@ -1,10 +1,11 @@
-"""Sensors, buttons and the Restrict access switch."""
+"""Sensors, switches and the current limit."""
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 
 from custom_components.flo_ev.api import FloError
 from custom_components.flo_ev.const import DOMAIN
@@ -61,7 +62,7 @@ async def test_missing_field_gives_unknown(hass, data, loaded):
 async def test_station_removed_makes_entities_unavailable(hass, data, loaded):
     data.clear()
     await loaded.runtime_data.async_refresh()
-    for entity_id in ("sensor.garage_status", "switch.garage_restrict_access", "button.garage_start_charging"):
+    for entity_id in ("sensor.garage_status", "switch.garage_restrict_access", "switch.garage_charging"):
         assert _state(hass, entity_id) == STATE_UNAVAILABLE
 
 
@@ -76,17 +77,12 @@ async def _call(hass, domain, service, entity_id):
     await hass.services.async_call(domain, service, {"entity_id": entity_id}, blocking=True)
 
 
-async def test_buttons(hass, api, loaded, no_wait):
-    await _call(hass, "button", "press", "button.garage_start_charging")
-    api.start_session.assert_awaited_once_with("U1", "E1")
-    await _call(hass, "button", "press", "button.garage_stop_charging")
-    api.stop_session.assert_awaited_once_with("U1")
-
-
-async def test_button_error(hass, api, loaded, no_wait):
-    api.stop_session.side_effect = FloError("500")
-    with pytest.raises(HomeAssistantError, match="FLO stop failed"):
-        await _call(hass, "button", "press", "button.garage_stop_charging")
+async def test_old_buttons_are_removed(hass, entry, api):
+    reg = er.async_get(hass)
+    reg.async_get_or_create("button", DOMAIN, "U1_start_charging", config_entry=entry)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert reg.async_get_entity_id("button", DOMAIN, "U1_start_charging") is None
 
 
 async def test_restrict_access_switch(hass, api, loaded, no_wait):

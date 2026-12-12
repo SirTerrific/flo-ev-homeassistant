@@ -85,7 +85,7 @@ class FloScheduleSwitch(_FloSwitch):
 
 
 class FloChargingSwitch(_FloSwitch):
-    """On = a session is charging. Same commands as the Start / Stop buttons."""
+    """On = a session is charging. Turning it on or off starts or stops the session."""
 
     _key = "charging"
     _attr_icon = "mdi:ev-station"
