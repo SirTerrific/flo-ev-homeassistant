@@ -4,7 +4,7 @@ title: "Démarrage rapide"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T05:19:15.683Z
+    at: 2026-12-12T04:56:25.743Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -16,9 +16,11 @@ sources:
     resource: repo://custom_components/flo_ev/manifest.json
   - id: openwiki-source-fefe888cec558292d6426b51
     resource: repo://hacs.json
+  - id: openwiki-source-05ccef8d4cf1698187f20464
+    resource: repo://pyproject.toml
   - id: openwiki-source-11519246eac934485315b3cb
     resource: repo://tests/test_api.py
-generated: { by: "claude-code", at: "2026-12-07T05:19:15.683Z" }
+generated: { by: "claude-code", at: "2026-12-12T04:56:25.743Z" }
 ---
 
 # Démarrage rapide
@@ -29,17 +31,20 @@ Intégration Home Assistant non officielle pour les bornes de recharge à domici
 
 | Fichier | Rôle |
 |---|---|
-| `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.2.3`, codeowner `@SirTerrific`, liens documentation et suivi des problèmes |
-| `__init__.py` | Coordinateur de mise à jour, chargement des plateformes `sensor`, `button` et `switch` |
+| `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.2.5`, codeowner `@SirTerrific`, liens documentation et suivi des problèmes |
+| `__init__.py` | Création du client et du coordinateur, chargement des plateformes `sensor`, `button` et `switch` |
+| `coordinator.py` | `FloCoordinator` : sondage toutes les 60 s, événements de session, alerte hors ligne |
+| `diagnostics.py` | Diagnostics téléchargeables, données sensibles masquées |
 | `api.py` | Client de l'API FLO et gestion des jetons (voir [API et authentification](api-auth.md)) |
 | `config_flow.py` | Connexion et réauthentification |
 | `entity.py` | Classe de base `FloEntity` commune à toutes les entités |
-| `sensor.py`, `button.py`, `switch.py` | Entités (voir [Capteurs et boutons](entities.md)) |
+| `sensor.py`, `button.py`, `switch.py` | Entités (voir [Capteurs, boutons, événements et diagnostics](entities.md)) |
 | `const.py` | URL, identifiant client, portée, intervalle de sondage |
 | `brand/icon.png`, `brand/icon@2x.png` | Icône de l'intégration (logo FLO, 256×256 et 512×512, réduits depuis l'icône 512 px du paquet de l'app Android) |
-| `translations/en.json` | Textes du formulaire de connexion |
-| `tests/test_api.py` | Tests unitaires de l'API (jetons, `fetch_all`, Restrict access, connexion) |
-| `.github/workflows/ci.yml` | CI : tests, hassfest et validation HACS à chaque push et pull request |
+| `translations/en.json`, `translations/fr.json` | Textes en anglais et en français : connexion, noms des entités, alerte hors ligne |
+| `tests/` | Tests pytest : `test_api.py` (client FLO), `test_config_flow.py`, `test_init.py`, `test_entities.py`, `test_coordinator.py` (événements, alerte, diagnostics, français) ; `conftest.py` fournit une borne de test et un `FloApi` simulé |
+| `pyproject.toml`, `requirements_test.txt` | Réglages pytest, couverture et `mypy` ; dépendances de test |
+| `.github/workflows/ci.yml` | CI : pytest avec couverture minimale de 95 %, `mypy`, hassfest et validation HACS à chaque push sur `main` et pull request |
 | `hacs.json` | Métadonnées HACS (Home Assistant 2024.1.0 minimum) |
 | `LICENSE` | Licence MIT |
 | `README.md`, `CHANGELOG.md`, `docs/` | Présentation, historique des versions et captures d'écran (sans données personnelles) |
@@ -56,11 +61,15 @@ Intégration Home Assistant non officielle pour les bornes de recharge à domici
 
 ## Tests
 
+Python 3.14 :
+
 ```
-python -m unittest discover tests
+pip install -r requirements_test.txt
+pytest --cov
+mypy
 ```
 
-Les tests n'ont pas besoin de Home Assistant (seulement `aiohttp`). Ils vérifient : un seul renouvellement de jeton quand un sondage et un appui de bouton arrivent ensemble ; `fetch_all` qui garde les données en direct si le résumé échoue mais laisse remonter une erreur d'authentification ; Restrict access qui relit la configuration avant l'envoi ; une réponse de connexion inattendue qui devient `FloError`.
+Les tests tournent dans un Home Assistant de test (`pytest-homeassistant-custom-component`) avec un `FloApi` simulé qui renvoie une copie fraîche des données à chaque sondage. Ils couvrent la connexion PingOne et ses erreurs, un seul renouvellement de jeton quand un sondage et un appui de bouton arrivent ensemble, `fetch_all` avec un appel facultatif en échec, le config flow et la réauthentification, les capteurs, boutons et Restrict access, les événements de session, l'alerte hors ligne, le masquage des diagnostics et les noms en français. La couverture doit rester d'au moins 95 %.
 
 ## Limites
 

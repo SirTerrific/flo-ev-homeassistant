@@ -4,13 +4,13 @@ title: "API FLO et authentification"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T05:19:15.683Z
+    at: 2026-12-12T04:56:25.743Z
 sources:
   - id: openwiki-source-547055bf5b1bd43e3090d7a8
     resource: repo://custom_components/flo_ev/api.py
   - id: openwiki-source-b5eca954a2b4c7789f706a84
     resource: repo://custom_components/flo_ev/config_flow.py
-generated: { by: "claude-code", at: "2026-12-07T05:19:15.683Z" }
+generated: { by: "claude-code", at: "2026-12-12T04:56:25.743Z" }
 ---
 
 # API FLO et authentification
@@ -34,7 +34,7 @@ Constantes (`const.py`) : `AUTH_URL` = `https://auth.pingone.ca/6cedc65f-98e2-46
 
 - `refresh()` échange le refresh token contre un nouvel access token. Un statut 400 ou 401 lève `FloAuthError`. Une réponse sans `access_token` lève `FloError("unexpected refresh response")`.
 - PingOne fait tourner le refresh token : chaque renouvellement en renvoie un nouveau, et l'ancien est ensuite refusé.
-- `_store()` sauvegarde le nouveau refresh token tout de suite via le rappel `on_new_refresh_token`, pour qu'un redémarrage de HA ne le perde pas.
+- `_store()` sauvegarde le nouveau refresh token tout de suite via le rappel `on_new_refresh_token`, pour qu'un redémarrage de HA ne le perde pas. Un refresh token absent ou vide dans la réponse est ignoré : il n'écrase pas le jeton enregistré.
 - Le jeton d'accès dure 3600 s (1 heure) : la réponse du serveur contient `expires_in=3600`. Un log de debug (`token response: expires_in=… fields=…`) le montre, sans jamais écrire les jetons. L'intégration ne le renouvelle qu'à la réception d'un 401, soit environ une fois par heure. La durée de vie du refresh token n'est pas annoncée par l'API.
 - `_renew(stale)` prend un `asyncio.Lock`. Si un autre appel a déjà renouvelé le jeton pendant l'attente, il ne refait rien. Sans ce verrou, un sondage et un appui de bouton simultanés lanceraient deux renouvellements, et le second serait refusé.
 
@@ -67,4 +67,6 @@ Le démarrage envoie `{"evseId": ..., "connectorId": null}` : l'app officielle l
 
 ## Config flow et réauthentification
 
-`config_flow.py` demande l'e-mail et le mot de passe, utilise l'e-mail en minuscules comme identifiant unique, et stocke seulement le refresh token. Si le refresh token est refusé, `__init__.py` lève `ConfigEntryAuthFailed` ; HA ouvre alors l'étape `reauth_confirm`, qui ne demande que le mot de passe.
+`config_flow.py` demande l'e-mail et le mot de passe, utilise l'e-mail en minuscules comme identifiant unique, et stocke seulement le refresh token. `_login` renvoie soit le `FloApi` connecté, soit la clé d'erreur du formulaire : `invalid_auth` pour une `FloAuthError`, `cannot_connect` pour toute autre `FloError`.
+
+Si le refresh token est refusé, `FloCoordinator` (`coordinator.py`) lève `ConfigEntryAuthFailed` ; HA ouvre alors l'étape `reauth_confirm`, qui ne demande que le mot de passe. L'e-mail utilisé vient de `unique_id` de l'entrée, pas de son titre, pour que renommer l'entrée ne casse pas la réauthentification.
