@@ -1,6 +1,6 @@
-<img src="custom_components/flo_ev/brand/icon.png" alt="FLO" width="96" align="right">
+<p align="center"><img src="custom_components/flo_ev/brand/icon.png" alt="FLO" width="96"></p>
 
-# FLO EV Charging pour Home Assistant
+<h1 align="center">FLO EV Charging pour Home Assistant</h1>
 
 [![CI](https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml/badge.svg)](https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/SirTerrific/flo-ev-homeassistant)](https://github.com/SirTerrific/flo-ev-homeassistant/releases/latest)
