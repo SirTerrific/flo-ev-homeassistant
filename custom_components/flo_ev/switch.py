@@ -93,9 +93,10 @@ class FloChargingSwitch(_FloSwitch):
 
     @property
     def is_on(self) -> bool:
-        session = self.coordinator.data[self._uid]["session"] or {}
-        return (session.get("sessionState") == "Charging"
-                or (self._station.get("evse") or {}).get("status") == "Charging")
+        # Same rule as the Status sensor: evse.status can stay on "Charging" after the car is done.
+        session = self.coordinator.data[self._uid]["session"]
+        state = session.get("sessionState") if session else (self._station.get("evse") or {}).get("status")
+        return state == "Charging"
 
     def _set(self, value: bool) -> Awaitable[None]:
         api, uid = self.coordinator.api, self._uid

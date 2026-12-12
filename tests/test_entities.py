@@ -119,6 +119,13 @@ async def test_charging_switch_off_when_idle(hass, idle, loaded):
     assert _state(hass, "switch.garage_charging") == "off"
 
 
+async def test_charging_switch_ignores_stale_evse_status(hass, data, loaded):
+    # The car is done but the raw EVSE status is still "Charging": the session wins.
+    data["U1"]["session"]["sessionState"] = "NotCharging"
+    await loaded.runtime_data.async_refresh()
+    assert _state(hass, "switch.garage_charging") == "off"
+
+
 async def test_current_limit(hass, api, loaded, no_wait):
     st = hass.states.get("number.garage_current_limit")
     assert (st.state, st.attributes["min"], st.attributes["max"]) == ("32", 6, 40)

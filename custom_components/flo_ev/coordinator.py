@@ -26,6 +26,12 @@ def station_name(station: dict[str, Any]) -> str | None:
     return (station.get("stationPreferences") or {}).get("nickname") or station.get("model")
 
 
+def max_amps(station: dict[str, Any]) -> int:
+    """Highest current the station's connector allows (40 A if FLO does not say)."""
+    connectors = (station.get("evse") or {}).get("connectors") or [{}]
+    return int(connectors[0].get("maxAmperage") or 40)
+
+
 def _session_key(session: dict[str, Any] | None) -> Any:
     """None when idle; otherwise the session id, so back-to-back sessions still differ."""
     return None if session is None else session.get("id", "")

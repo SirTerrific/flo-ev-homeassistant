@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [Non publié]
+
+### Corrigé
+- L'interrupteur **Charging** restait allumé après la fin de la charge quand le statut brut de la borne restait sur « Charging ». Il suit maintenant le statut de la session, comme le capteur **Status**.
+- Version minimale de Home Assistant corrigée à 2025.11 (`hacs.json`, README) : l'import de l'historique utilise le champ `unit_class` des statistiques, absent avant.
+
+### Modifié
+- Ampérage maximal de la borne lu à un seul endroit (`max_amps`).
+
 ## [0.4.0] - 2026-12-12
 
 ### Retiré

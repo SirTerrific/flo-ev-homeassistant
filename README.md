@@ -5,7 +5,7 @@
 [![CI](https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml/badge.svg)](https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/SirTerrific/flo-ev-homeassistant)](https://github.com/SirTerrific/flo-ev-homeassistant/releases/latest)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
-[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.11%2B-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![License: MIT](https://img.shields.io/github/license/SirTerrific/flo-ev-homeassistant)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
 
@@ -74,8 +74,9 @@ FLO ne donne que le début, la fin et l'énergie de chaque session. L'énergie e
 
 ## Limites
 
+- Home Assistant **2025.11** ou plus récent (format des statistiques utilisé par l'import de l'historique).
 - Région **Canada** seulement (URL et identifiant client de la production canadienne).
-- La borne donne deux statuts. Le statut brut (celui de la prise) peut rester sur « Charging » après la fin de la charge. Le capteur **Status** affiche donc le statut de la session, mis à jour en direct, et utilise le statut brut seulement s'il n'y a pas de session.
+- La borne donne deux statuts. Le statut brut (celui de la prise) peut rester sur « Charging » après la fin de la charge. Le capteur **Status** et l'interrupteur **Charging** utilisent donc le statut de la session, mis à jour en direct, et le statut brut seulement s'il n'y a pas de session.
 - Le jeton d'accès dure 1 heure et se renouvelle tout seul. Une réauthentification (mot de passe seulement) n'est demandée que si le jeton de renouvellement est refusé, par exemple après un long arrêt de Home Assistant.
 - Le démarrage et l'arrêt dépendent de l'API : la borne peut mettre quelques secondes à réagir.
 

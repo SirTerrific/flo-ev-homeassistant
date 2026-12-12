@@ -8,6 +8,7 @@ from homeassistant.const import UnitOfElectricCurrent
 from homeassistant.exceptions import HomeAssistantError
 
 from .api import FloError, schedule_periods
+from .coordinator import max_amps
 from .entity import FloEntity
 
 MIN_AMPS = 6  # lowest current a J1772 charger may offer
@@ -38,8 +39,7 @@ class FloCurrentLimit(FloEntity, NumberEntity):
 
     @property
     def native_max_value(self) -> float:
-        connectors = (self._station.get("evse") or {}).get("connectors") or [{}]
-        return float(connectors[0].get("maxAmperage") or 40)
+        return float(max_amps(self._station))
 
     @property
     def native_value(self) -> float | None:

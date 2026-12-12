@@ -48,7 +48,7 @@ Intégration Home Assistant non officielle pour les bornes de recharge à domici
 | `tests/` | Tests pytest : `test_api.py` (client FLO), `test_config_flow.py`, `test_init.py`, `test_entities.py`, `test_coordinator.py` (événements, alerte, diagnostics, français), `test_history.py` (répartition horaire et import de l'historique) ; `conftest.py` fournit une borne de test et un `FloApi` simulé |
 | `pyproject.toml`, `requirements_test.txt` | Réglages pytest, couverture et `mypy` ; dépendances de test |
 | `.github/workflows/ci.yml` | CI : pytest avec couverture minimale de 95 %, `mypy`, hassfest et validation HACS à chaque push sur `main` et pull request |
-| `hacs.json` | Métadonnées HACS (Home Assistant 2024.1.0 minimum) |
+| `hacs.json` | Métadonnées HACS (Home Assistant 2025.11.0 minimum : `unit_class` des statistiques) |
 | `LICENSE` | Licence MIT |
 | `README.md`, `CHANGELOG.md`, `docs/` | Présentation, historique des versions et captures d'écran (sans données personnelles) |
 

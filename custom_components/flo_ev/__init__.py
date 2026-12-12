@@ -13,7 +13,7 @@ from homeassistant.helpers.event import async_track_time_interval
 
 from .api import FloApi, FloError
 from .const import CONF_REFRESH_TOKEN
-from .coordinator import FloCoordinator, station_name
+from .coordinator import FloCoordinator, max_amps, station_name
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = ["sensor", "switch", "number"]
@@ -55,8 +55,7 @@ async def _async_import_history(hass: HomeAssistant, coordinator: FloCoordinator
     for uid, d in (coordinator.data or {}).items():
         st = d["station"]
         name = station_name(st) or uid
-        connectors = (st.get("evse") or {}).get("connectors") or [{}]
-        power_kw = (connectors[0].get("maxAmperage") or 40) * 0.24  # amps x 240 V
+        power_kw = max_amps(st) * 0.24  # amps x 240 V
         try:
             await async_import_history(hass, coordinator.api, uid, name, power_kw)
         except FloError as err:
