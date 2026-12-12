@@ -11,9 +11,12 @@ EMAIL = "user@example.com"
 
 STATION = {
     "chargingStationUid": "U1", "model": "FLO Home X3", "vendor": "flo", "firmwareVersion": "3.2.3",
-    "connectionStatus": "Online", "associationCode": "PAIR1", "evse": {"id": "E1", "status": "Charging"},
+    "connectionStatus": "Online", "associationCode": "PAIR1", "evse": {"id": "E1", "status": "Charging", "connectors": [{"maxAmperage": 40}]},
     "stationPreferences": {"nickname": "Garage", "configurations": {
         "restrictedAccess": {"version": "1.0.0", "value": True}}},
+    "schedule": {"isEnabled": False, "seasons": [{"chargingSchedules": [{"days": [0, 1, 2, 3, 4, 5, 6],
+        "timePeriods": [{"startTime": 0, "endTime": 360, "powerOutput": 32},
+                        {"startTime": 360, "endTime": 1440, "powerOutput": 0}]}]}]},
 }
 SESSION = {
     "station": {"id": "U1"}, "sessionState": "Charging", "amperage": 39.0, "amperageOffer": 40.0,

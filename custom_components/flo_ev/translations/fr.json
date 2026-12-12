@@ -78,6 +78,17 @@
     "switch": {
       "restricted_access": {
         "name": "Accès restreint"
+      },
+      "charging_schedule": {
+        "name": "Planification de charge"
+      },
+      "charging": {
+        "name": "Recharge"
+      }
+    },
+    "number": {
+      "current_limit": {
+        "name": "Limite de courant"
       }
     }
   },

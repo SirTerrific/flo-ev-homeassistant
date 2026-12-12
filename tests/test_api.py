@@ -1,5 +1,6 @@
 """FloApi: PingOne login, token refresh, API calls. No Home Assistant instance needed."""
 import asyncio
+import copy
 import base64
 import hashlib
 
@@ -199,6 +200,39 @@ async def test_restricted_access_unknown_station():
     api = _api({"v3.1/homestation": (200, {"ocpiHomeStations": []})})
     with pytest.raises(api_mod.FloError, match="not found"):
         await api.set_restricted_access("U1", True)
+
+
+# --- schedule and history -------------------------------------------------------------------
+
+SCHEDULE = {"kind": "manual", "isEnabled": False, "seasons": [{"chargingSchedules": [{"timePeriods": [
+    {"startTime": 0, "endTime": 360, "powerOutput": 40}, {"startTime": 360, "endTime": 1440, "powerOutput": 0}]}]}]}
+
+
+@pytest.mark.parametrize(("kw", "enabled", "outputs"), [
+    ({"enabled": True}, True, [40, 0]),
+    ({"amps": 16}, False, [16, 0]),  # paused period stays at 0
+])
+async def test_set_schedule_sends_fresh_schedule(kw, enabled, outputs):
+    api = _api({"v3.1/homestation": (200, {"ocpiHomeStations": [{**STATION, "schedule": copy.deepcopy(SCHEDULE)}]}),
+                "v3.1/homestation/U1/schedule": (200, None)})
+    await api.set_schedule("U1", **kw)
+    method, path, sent = api._session.sent[-1]
+    assert (method, path) == ("PUT", "v3.1/homestation/U1/schedule")
+    assert sent["json"]["isEnabled"] is enabled and sent["json"]["kind"] == "manual"
+    assert [p["powerOutput"] for p in api_mod.schedule_periods(sent["json"])] == outputs
+
+
+async def test_set_schedule_without_schedule():
+    api = _api({"v3.1/homestation": (200, {"ocpiHomeStations": [STATION]})})
+    with pytest.raises(api_mod.FloError, match="no schedule"):
+        await api.set_schedule("U1", enabled=True)
+
+
+async def test_session_history_follows_pages():
+    base = "v3.1/homestation/chargingstation/U1/session/history"
+    api = _api({base: (200, {"sessions": [{"id": 1}], "nextLink": API_URL + base + "?page=2"}),
+                base + "?page=2": (200, {"sessions": [{"id": 2}], "nextLink": "/" + base + "?page=2"})})
+    assert await api.session_history("U1") == [{"id": 1}, {"id": 2}]  # a repeated link stops
 
 
 # --- PingOne login --------------------------------------------------------------------------

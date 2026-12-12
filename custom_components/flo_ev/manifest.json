@@ -1,6 +1,9 @@
 {
   "domain": "flo_ev",
   "name": "FLO EV Charging",
+  "after_dependencies": [
+    "recorder"
+  ],
   "codeowners": [
     "@SirTerrific"
   ],

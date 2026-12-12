@@ -1,15 +1,22 @@
 """FLO EV Charging integration."""
 from __future__ import annotations
 
+import logging
+from datetime import timedelta
+from typing import Any
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.event import async_track_time_interval
 
-from .api import FloApi
+from .api import FloApi, FloError
 from .const import CONF_REFRESH_TOKEN
-from .coordinator import FloCoordinator
+from .coordinator import FloCoordinator, station_name
 
-PLATFORMS = ["sensor", "button", "switch"]
+_LOGGER = logging.getLogger(__name__)
+PLATFORMS = ["sensor", "button", "switch", "number"]
+HISTORY_INTERVAL = timedelta(hours=6)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -21,7 +28,29 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    if "recorder" in hass.config.components:
+        async def _import(_now: Any = None) -> None:
+            await _async_import_history(hass, coordinator)
+
+        entry.async_create_background_task(hass, _import(), "flo_ev history import")
+        entry.async_on_unload(async_track_time_interval(hass, _import, HISTORY_INTERVAL))
     return True
+
+
+async def _async_import_history(hass: HomeAssistant, coordinator: FloCoordinator) -> None:
+    """Import the history of every station; a failure is logged, never raised."""
+    from .history import async_import_history  # needs the recorder, loaded only when it runs
+
+    for uid, d in (coordinator.data or {}).items():
+        st = d["station"]
+        name = station_name(st) or uid
+        connectors = (st.get("evse") or {}).get("connectors") or [{}]
+        power_kw = (connectors[0].get("maxAmperage") or 40) * 0.24  # amps x 240 V
+        try:
+            await async_import_history(hass, coordinator.api, uid, name, power_kw)
+        except FloError as err:
+            _LOGGER.warning("FLO history import failed for %s: %s", name, err)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

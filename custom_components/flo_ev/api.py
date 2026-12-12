@@ -6,7 +6,7 @@ import base64
 import hashlib
 import logging
 import secrets
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Any
 
 import aiohttp
@@ -22,6 +22,13 @@ class FloError(Exception):
 
 class FloAuthError(FloError):
     """Login or refresh rejected."""
+
+
+def schedule_periods(sched: dict[str, Any]) -> Iterator[dict[str, Any]]:
+    """Every time period of a FLO schedule (seasons > chargingSchedules > timePeriods)."""
+    for season in sched.get("seasons") or []:
+        for day_group in season.get("chargingSchedules") or []:
+            yield from day_group.get("timePeriods") or []
 
 
 class FloApi:
@@ -152,14 +159,48 @@ class FloApi:
         Read it fresh first: the poll can be 60 s old, and sending that copy back would
         undo any setting changed in the app since then.
         """
-        stations = (await self.call("GET", "v3.1/homestation")).get("ocpiHomeStations") or []
-        st = next((s for s in stations if s.get("chargingStationUid") == uid), None)
-        if st is None:
-            raise FloError(f"station {uid} not found")
+        st = await self._station(uid)
         configurations = (st.get("stationPreferences") or {}).get("configurations") or {}
         old = configurations.get("restrictedAccess") or {}
         body = {**configurations, "restrictedAccess": {"version": old.get("version", "1.0.0"), "value": value}}
         await self.call("PUT", f"v3.1/homestation/{uid}/configuration", json=body)
+
+    async def set_schedule(self, uid: str, *, enabled: bool | None = None, amps: int | None = None) -> None:
+        """Turn the charging schedule on/off, or set the current of its charging periods.
+
+        Like Restrict access, the schedule is read fresh and sent back whole. Paused
+        periods (powerOutput 0) keep their value, so the time windows do not change.
+        """
+        sched = (await self._station(uid)).get("schedule")
+        if not isinstance(sched, dict):
+            raise FloError(f"station {uid} has no schedule")
+        if enabled is not None:
+            sched["isEnabled"] = enabled
+        if amps is not None:
+            for period in schedule_periods(sched):
+                if (period.get("powerOutput") or 0) > 0:
+                    period["powerOutput"] = amps
+        await self.call("PUT", f"v3.1/homestation/{uid}/schedule", json=sched)
+
+    async def session_history(self, uid: str, max_pages: int = 200) -> list[dict[str, Any]]:
+        """All past sessions of a station, following nextLink page by page."""
+        path: str | None = f"v3.1/homestation/chargingstation/{uid}/session/history"
+        sessions: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        while path and path not in seen and len(seen) < max_pages:
+            seen.add(path)
+            page = await self.call("GET", path) or {}
+            sessions.extend(page.get("sessions") or [])
+            nxt = page.get("nextLink")
+            path = nxt.removeprefix(API_URL).lstrip("/") if isinstance(nxt, str) else None
+        return sessions
+
+    async def _station(self, uid: str) -> dict[str, Any]:
+        stations = (await self.call("GET", "v3.1/homestation")).get("ocpiHomeStations") or []
+        st = next((s for s in stations if s.get("chargingStationUid") == uid), None)
+        if st is None:
+            raise FloError(f"station {uid} not found")
+        return st
 
     async def _optional(self, path: str) -> dict[str, Any]:
         """GET extra data; {} on failure so live data keeps flowing. Auth errors still raise (reauth)."""

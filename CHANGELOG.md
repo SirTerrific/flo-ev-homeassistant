@@ -5,6 +5,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 ## [Non publié]
 
 ### Ajouté
+- Nombre **Current limit** : règle le courant des plages de charge de la planification (6 A jusqu'au maximum de la borne).
+- Interrupteurs **Charging schedule** (planification de l'app FLO) et **Charging** (démarre ou arrête la charge).
+- Import de l'historique de charge dans les statistiques à long terme (énergie et coût), au démarrage puis toutes les 6 heures, pour le tableau Énergie. Méthode reprise de sirunderground/ha-flo-ev (MIT).
 - Événements `flo_ev_session_started` et `flo_ev_session_ended`.
 - Alerte de réparation quand une borne reste hors ligne plus de 3 heures.
 - Diagnostics téléchargeables, avec jeton, e-mail, identifiants, numéro de série, code d'appairage et Wi-Fi masqués.

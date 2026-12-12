@@ -78,6 +78,17 @@
     "switch": {
       "restricted_access": {
         "name": "Restrict access"
+      },
+      "charging_schedule": {
+        "name": "Charging schedule"
+      },
+      "charging": {
+        "name": "Charging"
+      }
+    },
+    "number": {
+      "current_limit": {
+        "name": "Current limit"
       }
     }
   },

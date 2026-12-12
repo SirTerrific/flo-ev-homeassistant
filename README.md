@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/github/license/SirTerrific/flo-ev-homeassistant)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
 
-Intégration Home Assistant **non officielle** pour les bornes de recharge à domicile [FLO](https://www.flo.com/) (Canada). Elle affiche l'état de la borne et de la session en cours, et peut démarrer ou arrêter la charge et activer ou désactiver « Restrict access ».
+Intégration Home Assistant **non officielle** pour les bornes de recharge à domicile [FLO](https://www.flo.com/) (Canada). Elle affiche l'état de la borne et de la session en cours, Elle peut démarrer ou arrêter la charge, régler la limite de courant et la planification, activer ou couper « Restrict access », et importer l'historique de charge dans le tableau Énergie.
 
 Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'application mobile, que FLO peut modifier sans préavis.
 
@@ -21,7 +21,9 @@ Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'applicatio
 - Une entrée d'appareil par borne.
 - Capteurs : statut, connexion, puissance, courant, courant offert, tension, énergie, coût et durée de la session, énergie et coût des 31 derniers jours.
 - Boutons **Start charging** et **Stop charging**.
-- Interrupteur **Restrict access** (le même réglage que dans l'app FLO).
+- Interrupteurs **Restrict access**, **Charging schedule** et **Charging** (mêmes réglages que dans l'app FLO).
+- Limite de courant réglable (**Current limit**, 6 A jusqu'au maximum de la borne).
+- Import de tout l'historique de charge dans les statistiques de Home Assistant, au démarrage puis toutes les 6 heures, utilisable dans le tableau **Énergie**.
 - Mise à jour toutes les 60 secondes (`cloud_polling`).
 - Réauthentification guidée si le jeton est refusé.
 - Événements `flo_ev_session_started` et `flo_ev_session_ended` pour les automatisations (voir plus bas).
@@ -58,8 +60,19 @@ Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'applicatio
 | Energy last 31 days / Cost last 31 days | Cumul sur 31 jours | kWh / CAD |
 | Reward program | Inscription au programme FLO Reward (compte, pas la borne) | enrolled / not enrolled |
 | Restrict access (interrupteur) | Réserve la borne à son propriétaire | |
+| Charging schedule (interrupteur) | Active la planification de charge réglée dans l'app FLO | |
+| Charging (interrupteur) | Allumé pendant une charge ; l'allumer ou l'éteindre démarre ou arrête la charge, comme les boutons | |
+| Current limit (nombre) | Courant des plages de charge de la planification | A |
 
 Les capteurs de session n'ont pas de valeur (`unknown`) quand aucune session n'est en cours.
+
+**Limite de courant et planification** : FLO applique la limite de courant par la planification. Elle n'agit donc que si **Charging schedule** est allumé. Attention : allumer la planification limite aussi la charge aux plages horaires réglées dans l'app FLO. Les plages en pause (0 A) ne sont jamais modifiées.
+
+## Historique dans le tableau Énergie
+
+L'intégration crée deux statistiques par borne : `<borne> energy` (kWh) et `<borne> cost` (CAD). Pour les utiliser : **Paramètres → Tableaux de bord → Énergie → Consommation individuelle des appareils → Ajouter un appareil**, puis choisir `<borne> energy`.
+
+FLO ne donne que le début, la fin et l'énergie de chaque session. L'énergie est donc placée dès le début de la session, à la puissance maximale de la borne (ampérage maximal × 240 V). Tout l'historique est recalculé à chaque import, donc rien n'est compté deux fois. L'import demande que l'intégration `recorder` soit active (elle l'est par défaut). La méthode est reprise de [sirunderground/ha-flo-ev](https://github.com/sirunderground/ha-flo-ev) (licence MIT).
 
 ## Limites
 

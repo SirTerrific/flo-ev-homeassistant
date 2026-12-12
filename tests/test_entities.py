@@ -99,5 +99,47 @@ async def test_restrict_access_switch(hass, api, loaded, no_wait):
 
 async def test_restrict_access_error(hass, api, loaded, no_wait):
     api.set_restricted_access.side_effect = FloError("500")
-    with pytest.raises(HomeAssistantError, match="restrict access failed"):
+    with pytest.raises(HomeAssistantError, match="restricted_access failed"):
         await _call(hass, "switch", "turn_on", "switch.garage_restrict_access")
+
+
+async def test_schedule_switch(hass, api, data, loaded, no_wait):
+    assert _state(hass, "switch.garage_charging_schedule") == "off"
+    await _call(hass, "switch", "turn_on", "switch.garage_charging_schedule")
+    api.set_schedule.assert_awaited_with("U1", enabled=True)
+    await _call(hass, "switch", "turn_off", "switch.garage_charging_schedule")
+    api.set_schedule.assert_awaited_with("U1", enabled=False)
+
+
+async def test_charging_switch(hass, api, data, loaded, no_wait):
+    assert _state(hass, "switch.garage_charging") == "on"
+    await _call(hass, "switch", "turn_off", "switch.garage_charging")
+    api.stop_session.assert_awaited_once_with("U1")
+    await _call(hass, "switch", "turn_on", "switch.garage_charging")
+    api.start_session.assert_awaited_once_with("U1", "E1")
+
+
+async def test_charging_switch_off_when_idle(hass, idle, loaded):
+    assert _state(hass, "switch.garage_charging") == "off"
+
+
+async def test_current_limit(hass, api, loaded, no_wait):
+    st = hass.states.get("number.garage_current_limit")
+    assert (st.state, st.attributes["min"], st.attributes["max"]) == ("32", 6, 40)
+    await hass.services.async_call("number", "set_value", {"entity_id": "number.garage_current_limit",
+                                                           "value": 16}, blocking=True)
+    api.set_schedule.assert_awaited_once_with("U1", amps=16)
+
+
+async def test_current_limit_error(hass, api, loaded, no_wait):
+    api.set_schedule.side_effect = FloError("500")
+    with pytest.raises(HomeAssistantError, match="current limit failed"):
+        await hass.services.async_call("number", "set_value", {"entity_id": "number.garage_current_limit",
+                                                               "value": 16}, blocking=True)
+
+
+async def test_no_schedule(hass, data, loaded):
+    del data["U1"]["station"]["schedule"]
+    await loaded.runtime_data.async_refresh()
+    assert _state(hass, "number.garage_current_limit") == STATE_UNAVAILABLE
+    assert _state(hass, "switch.garage_charging_schedule") == STATE_UNAVAILABLE
