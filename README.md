@@ -31,7 +31,6 @@ Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'applicatio
 - Interface en anglais et en français.
 
 ![Appareil FLO](docs/device.jpg)
-![Appareil FLO pendant une charge](docs/device-charging.jpg)
 
 ## Installation
 
