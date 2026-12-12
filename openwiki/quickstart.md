@@ -4,7 +4,7 @@ title: "Démarrage rapide"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T04:56:25.743Z
+    at: 2026-12-12T17:09:50.454Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -20,29 +20,32 @@ sources:
     resource: repo://pyproject.toml
   - id: openwiki-source-11519246eac934485315b3cb
     resource: repo://tests/test_api.py
-generated: { by: "claude-code", at: "2026-12-12T04:56:25.743Z" }
+  - id: openwiki-source-86e0f2249ed113d912cd6add
+    resource: repo://tests/test_history.py
+generated: { by: "claude-code", at: "2026-12-12T17:09:50.454Z" }
 ---
 
 # Démarrage rapide
 
-Intégration Home Assistant non officielle pour les bornes de recharge à domicile FLO (Canada). Elle lit l'état de la borne et de la session en cours, et peut démarrer ou arrêter la charge et activer ou couper « Restrict access ». Elle interroge le cloud FLO toutes les 60 s (`iot_class: cloud_polling`).
+Intégration Home Assistant non officielle pour les bornes de recharge à domicile FLO (Canada). Elle lit l'état de la borne et de la session en cours. Elle peut démarrer ou arrêter la charge, régler la limite de courant et la planification, activer ou couper « Restrict access », et importer l’historique de charge dans les statistiques. Elle interroge le cloud FLO toutes les 60 s (`iot_class: cloud_polling`).
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---|---|
-| `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.2.5`, codeowner `@SirTerrific`, liens documentation et suivi des problèmes |
-| `__init__.py` | Création du client et du coordinateur, chargement des plateformes `sensor`, `button` et `switch` |
+| `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.2.5`, codeowner `@SirTerrific`, `after_dependencies: recorder`, liens documentation et suivi des problèmes |
+| `__init__.py` | Création du client et du coordinateur, chargement des plateformes `sensor`, `button`, `switch` et `number`, import de l'historique au démarrage puis toutes les 6 heures |
 | `coordinator.py` | `FloCoordinator` : sondage toutes les 60 s, événements de session, alerte hors ligne |
 | `diagnostics.py` | Diagnostics téléchargeables, données sensibles masquées |
 | `api.py` | Client de l'API FLO et gestion des jetons (voir [API et authentification](api-auth.md)) |
 | `config_flow.py` | Connexion et réauthentification |
 | `entity.py` | Classe de base `FloEntity` commune à toutes les entités |
-| `sensor.py`, `button.py`, `switch.py` | Entités (voir [Capteurs, boutons, événements et diagnostics](entities.md)) |
+| `sensor.py`, `button.py`, `switch.py`, `number.py` | Entités (voir [Capteurs, boutons, événements et diagnostics](entities.md)) |
+| `history.py` | Import de l'historique de charge dans les statistiques à long terme (tableau Énergie) |
 | `const.py` | URL, identifiant client, portée, intervalle de sondage |
 | `brand/icon.png`, `brand/icon@2x.png` | Icône de l'intégration (logo FLO, 256×256 et 512×512, réduits depuis l'icône 512 px du paquet de l'app Android) |
 | `translations/en.json`, `translations/fr.json` | Textes en anglais et en français : connexion, noms des entités, alerte hors ligne |
-| `tests/` | Tests pytest : `test_api.py` (client FLO), `test_config_flow.py`, `test_init.py`, `test_entities.py`, `test_coordinator.py` (événements, alerte, diagnostics, français) ; `conftest.py` fournit une borne de test et un `FloApi` simulé |
+| `tests/` | Tests pytest : `test_api.py` (client FLO), `test_config_flow.py`, `test_init.py`, `test_entities.py`, `test_coordinator.py` (événements, alerte, diagnostics, français), `test_history.py` (répartition horaire et import de l'historique) ; `conftest.py` fournit une borne de test et un `FloApi` simulé |
 | `pyproject.toml`, `requirements_test.txt` | Réglages pytest, couverture et `mypy` ; dépendances de test |
 | `.github/workflows/ci.yml` | CI : pytest avec couverture minimale de 95 %, `mypy`, hassfest et validation HACS à chaque push sur `main` et pull request |
 | `hacs.json` | Métadonnées HACS (Home Assistant 2024.1.0 minimum) |

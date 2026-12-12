@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ae2083a48b94c137ed952e198a33360ea973b8d7208591738f8e5716488c8ea8",
+  "pageVersion": "sha256:e2d1492fae0956f729bd0ca355eec3ec91c6d28501072c3aae024bc6cb55ae31",
   "claims": [
     {
       "id": "claim_cd7c6128dcb94c7287173bf4c88639da",
       "statement": "FloApi renouvelle le jeton sous un asyncio.Lock : si un autre appel a déjà renouvelé le jeton pendant l'attente, aucun second refresh n'est fait.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/api.py#L116-L121",
+          "resource": "repo://custom_components/flo_ev/api.py#L123-L128",
           "version": "repo-lines-v1:sha256:785f26b89dd419fe95610d2089736815c3b4cc06c7094f5b1465768c47cc4283:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRkZDY2NzI2ZTlhMzcxMzQ2MDNhNTA4YjcyNjllOWU5ODVlNDU2YjBjMzdmNjQ3M2Y0ZjUyNGJmZjdmYmNjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U3YWYzODMxYTM5NzBkNmU5OTU2MThmZDdkYWQxYWRhZjI1MDNjOWQ3NTMxYzUyOWVmNTE1NjRlMWU4ZGQ4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFjZjg5MGQzMGM4NWM3ZjBkMmQ4YWQxMWNkNWQzYjUzZTUyMmYxYjVjMDAxOTQ1MTMwNDc1YjE0NTllMmM2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQ4MjA5OThhZThmM2Y5YTgzNTViYWQ5OThkN2NhMzc5ZTFhY2Q4ZTY3NzFiZGJmY2FjOTU5MzFhMjY4NTE2MCJ9"
         }
       ]
@@ -17,8 +17,8 @@
       "statement": "set_restricted_access(uid, value) relit GET v3.1/homestation juste avant d'envoyer PUT v3.1/homestation/{uid}/configuration avec la configuration complète dont seul restrictedAccess.value change.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/api.py#L149-L162",
-          "version": "repo-lines-v1:sha256:eca7556f315d1936934ed1fa7389f710127cc6cf056c5b9e58b4c3518446210c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ODFkN2YyMjM2Zjc1ODcwNDRlOGNhZjBlOTFmMjIwYzU2NGRlZGFmMzIxOGQyNGE0MDM4OTRjMjkxMWRmNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMWE1Y2EwZmYyOTMyNmI2NGE2MjY5ZTkwOWIxNDM3NjNmYzM0ODI2Yjg4MWNkMjYyNDc5ZjJlODA0NjE1Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ODM2MmUzZWVjZmM5YWI0ZmYzZmY3Y2ZiMjM1NjBmZWJjOWZlZmI3NWU5MjlmMTE4Mjc5OGE3MTY2YjNmNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmYTVkYjM5Yzc5YmNlYjUyNzhmMDZkOGFkMTYyMDI0ZTExMTk2MTBmOWZkMDNkZDA4MjU1MjU1ZmI4YTdhYzYifQ"
+          "resource": "repo://custom_components/flo_ev/api.py#L156-L166",
+          "version": "repo-lines-v1:sha256:e5dede95a337fc5b0b689e04bb90e1b87a00751561e8769257d7d881bb0bb8a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ODFkN2YyMjM2Zjc1ODcwNDRlOGNhZjBlOTFmMjIwYzU2NGRlZGFmMzIxOGQyNGE0MDM4OTRjMjkxMWRmNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMWE1Y2EwZmYyOTMyNmI2NGE2MjY5ZTkwOWIxNDM3NjNmYzM0ODI2Yjg4MWNkMjYyNDc5ZjJlODA0NjE1Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ODM2MmUzZWVjZmM5YWI0ZmYzZmY3Y2ZiMjM1NjBmZWJjOWZlZmI3NWU5MjlmMTE4Mjc5OGE3MTY2YjNmNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4YzdkYzJkOTIzMTkzZDVmZTU4ODNmMjVlZWRlNzljODQ2YTBlZWUyYmZmYjA3ZmZiMjFhNGExOWFiY2I0NmUifQ"
         }
       ]
     },
@@ -27,7 +27,7 @@
       "statement": "_optional(path) renvoie {} sur FloError mais laisse remonter FloAuthError ; fetch_all l'utilise pour le résumé 31 jours et v3.0/user/profile (isSubscribedToRewardProgram).",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/api.py#L164-L185",
+          "resource": "repo://custom_components/flo_ev/api.py#L205-L226",
           "version": "repo-lines-v1:sha256:b1693d5ae7b1bb29bfee3906dea7ce92077110de2fde992c5408221a8f7f6900:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiNjRjZjIyMzZjY2NlNjI4ZjBkNWE0ZjlkM2E2ZmQyODJkN2IzMTg0MTM0N2I5ZDFlNGUwNGFkOWJmMTY4NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYjU0MmE5MDcwY2FhNGM5OTg5ZmQxN2U0NGE5NmIwMmViNTBmY2JjZWQ2N2VhMGU0N2FjODgzZTg5NjgwZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNWNlNjNhYWY0Y2FjNDMwMjU0MTI2ZDE0YTIxOTYxMGUzZTc3MWNmZDg1ZjA0ZjJmY2U2NmNhZDlmNWUwNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -37,8 +37,8 @@
       "statement": "Une réponse de connexion ou de renouvellement sans les champs attendus lève FloError, que le config flow traduit en cannot_connect.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/api.py",
-          "version": "repo-file-v1:sha256:485284e59a394427db7b6c41817b31f807cb64fd934d38341eba5959767f7865"
+          "resource": "repo://custom_components/flo_ev/api.py#L59-L109",
+          "version": "repo-lines-v1:sha256:a5d3f9020c953d26f70577cfd7a6beb3af13158610c42f5a5a8cfb3585933963:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZDA5MDM0NWFmZTNmZjk3ZWJkNjE5MGI3MTU4OTkyNjc2NTBhNGIwOTIxYTVjYTJkNGFiMmE4ZjU1MTU1YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3OWM4OTRhM2UxMjIwM2ExZGNhNjNlYjE4Mjc5NzQzNDNiN2UyYTY2M2ViMmIyNmRlNmRhNTBiOWRjMzQ0NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5MGRlNGUyY2YyNjgyZjk4ZDMyZTc0NGM3YjQwNWQwNjA3ZDE3NDA0NDQ1OWZjNGRhNmM2ZWJmNzQ3YWVjYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1YmI1Zjk0MTQ2YTY1OGU4OTM2NjY0NTIyMDE4Y2M2ZGI1NDNlYmRjM2JjZTZlZDc5MDFlNTA1OWYzZDUwNWMifQ"
         },
         {
           "resource": "repo://custom_components/flo_ev/config_flow.py#L22-L36",
@@ -51,7 +51,7 @@
       "statement": "Un refresh token absent ou vide dans la réponse de renouvellement n'écrase pas le jeton enregistré.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/api.py#L108-L114",
+          "resource": "repo://custom_components/flo_ev/api.py#L115-L121",
           "version": "repo-lines-v1:sha256:e27d6a2630ba2bbe0a192b08dda2b6d28a002a6990a9ed501ae156fb1b7257ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZkYzAzNTA2YzdiOWE3MmM1MmNkNDIyOTRlYjQxOGIxMWQ3YWVkZWYwZmRiZmM0NjhhN2RiYThlMjNlYmE5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM1YzcyYzE4ODRjODZiNjQ5NDBiMTkzZmVhMzdiYWJlNTE3NTM3ZDgwYjhlYTM0YzRkYTA2OTc1NWY3YTlhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RiZTk3ZGYzYzVmNGI5MWNiYjQ3ZjhkOGMwMmNlM2FiNzAyNzNkOGY2MjNkZWFhMmVkZDI0NGFhNTE1ZDgzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk5OWMyMzg3NWQ2ZWUzYWZiNzIyNzRhZGU2ZTFkNjgwYWJlYzM2ZjYwYTg0MTdiN2Q5ZTJlZjIxZjRjZDE3NCJ9"
         }
       ]
@@ -65,10 +65,30 @@
           "version": "repo-lines-v1:sha256:2a8b080a48c646a973b46cabc0b6442800c92fe2a55971066e05a5532b94cef6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVhZTBiMDFhMjUzNGNlODY4NzkxYzY3Mzk2OWMwZDI1ZTQ1ZmNhMWJkOGNiYjA4YWZhMDYzYWM2MjhhYjJhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdkN2JlZmEzYTAyNzc1ZjMwNDYyNGQ4YzZjZWYwNDJmOWJjMTkzMzI4ZmJhNDE3NzJiY2QzZDE5ZTEzODIyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2MyOTllOTY2NTcwOTQ0MWJhNzY0MmE4M2JiNjY5MzgxNDJjOWJlMWMyMmI1MDc3NDRmZDBkMDE3M2ExMDAzMSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_0ab26485c57b402ba351176bfb018efb",
+      "statement": "set_schedule relit la borne et renvoie tout l'objet schedule par PUT v3.1/homestation/{uid}/schedule ; amps ne change que les plages dont powerOutput est supérieur à 0, et une borne sans schedule lève FloError.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/api.py#L168-L183",
+          "version": "repo-lines-v1:sha256:88f93a2053e5deb317b2f1ab63cfa87c24d95b2003d7b059ec35d97fb6e21825:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNDllNzNjNDA1OWEzMzFhNjRiOWRlYzE1MmEyM2QzZjI5YjVhYmMxZDBlYTgzYTlhZDJjZjAzNjQxZDMzNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhY2YwOTIxZmJmNjc1OWJiODNkODE2MmQ4MTUwNDNlZGVhMjI5YmRlZjBjZWZjNjU5OGM2NWExZDViODBlNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNWNlNjNhYWY0Y2FjNDMwMjU0MTI2ZDE0YTIxOTYxMGUzZTc3MWNmZDg1ZjA0ZjJmY2U2NmNhZDlmNWUwNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3YzdiNzBhZmM1MzM5Njg5MThmZDdlNjI3ODY1MTQ1YWY4MGI4NWMwNDE3MjBjZDVhNzQwMzI4Y2MxODE2MDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d27f55d9c094edfa0d07432811dfdff",
+      "statement": "session_history suit nextLink depuis GET v3.1/homestation/chargingstation/{uid}/session/history, s'arrête sur un lien déjà vu ou après 200 pages, et renvoie toutes les sessions.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/api.py#L185-L196",
+          "version": "repo-lines-v1:sha256:33c8b50e4623bd60c35f697acea3d103d4aba95e4d134ba2e4d9fe620d28736d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MjA1NGRlNDUwMmJjNWQwNjJmMzQ2YjgwNmExZjllNDFmMzMxNjU2MGM1MzE2OWFlM2JkYjA4NDM0NDVhOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZjY4N2FjNmNiYTcyOGFkYmVmY2MxNjI2OGFmMjBkM2VlMjQyODE2MmFkN2VhMWZhZjk1NWM3ZjcxMjZjM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyNjQ4N2I1NTNkMjcyNGFiMGE1YTI0YzliNGRlYWJmYmU3NGIxZWE2M2E0MjE3MGQwNzM2OTlkZDc1NDNjMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkYTk0ZjljMmE0M2ViNjlkNjgzNjJmZTU1NjQ4NzNhYjYwOGEyNmE2ODNlZDMxMTQ5MzAzNDU4YjgxNWM4NzEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T04:56:25.743Z"
+    "at": "2026-12-12T17:09:50.454Z"
   }
 }

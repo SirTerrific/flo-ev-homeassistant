@@ -4,8 +4,10 @@ title: "Capteurs et boutons"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T04:56:25.743Z
+    at: 2026-12-12T17:09:50.454Z
 sources:
+  - id: openwiki-source-05cdc120437e55c3d02916ec
+    resource: repo://custom_components/flo_ev/__init__.py
   - id: openwiki-source-4cff97b628a9c0af657750fc
     resource: repo://custom_components/flo_ev/button.py
   - id: openwiki-source-5c016c50a6bc70d39ad83823
@@ -14,6 +16,10 @@ sources:
     resource: repo://custom_components/flo_ev/diagnostics.py
   - id: openwiki-source-52e159bc8fd909ad31176f1c
     resource: repo://custom_components/flo_ev/entity.py
+  - id: openwiki-source-ad82cec3463fbf180a348933
+    resource: repo://custom_components/flo_ev/history.py
+  - id: openwiki-source-8f93b4a5634b791a191c7c69
+    resource: repo://custom_components/flo_ev/number.py
   - id: openwiki-source-65d850e6690a279bdcb23ef4
     resource: repo://custom_components/flo_ev/sensor.py
   - id: openwiki-source-ba8658e5334775d19ac4aebe
@@ -22,12 +28,12 @@ sources:
     resource: repo://custom_components/flo_ev/translations/fr.json
   - id: openwiki-source-881f0eaf17503b4d10c73ba2
     resource: repo://tests/test_coordinator.py
-generated: { by: "claude-code", at: "2026-12-12T04:56:25.743Z" }
+generated: { by: "claude-code", at: "2026-12-12T17:09:50.454Z" }
 ---
 
 # Capteurs, boutons, événements et diagnostics
 
-Pour chaque borne renvoyée par l'API, l'intégration crée un appareil Home Assistant (identifiant `(flo_ev, chargingStationUid)`) avec des capteurs (`sensor.py`) deux boutons (`button.py`) et un interrupteur (`switch.py`).
+Pour chaque borne renvoyée par l'API, l'intégration crée un appareil Home Assistant (identifiant `(flo_ev, chargingStationUid)`) avec des capteurs (`sensor.py`), deux boutons (`button.py`), trois interrupteurs (`switch.py`) et une limite de courant (`number.py`). L’historique de charge est importé dans les statistiques (`history.py`).
 
 Toutes les entités héritent de `FloEntity` (`entity.py`) : `unique_id` = `{uid}_{clé}`, même `DeviceInfo` (fabricant, modèle, nom, firmware de la borne), et `available` faux quand la borne n'est plus dans les données du coordinateur.
 
@@ -55,9 +61,31 @@ Toutes les entités héritent de `FloEntity` (`entity.py`) : `unique_id` = `{uid
 
 Le capteur `status` préfère `sessionState`, car `evse.status` reste parfois sur `Charging` alors que la voiture a fini de charger. La puissance est calculée et non lue : l'API n'en renvoie pas. Les capteurs de session valent `None` quand aucune session n'est active. La devise est fixée à `CAD` car seule la région Canada est gérée.
 
-## Interrupteur « Restrict access »
+## Interrupteurs
 
-`switch.py` expose le réglage « Restrict access » de l'app FLO (la borne n'est utilisable que par son propriétaire). L'état vient de `station.stationPreferences.configurations.restrictedAccess.value`. Activer ou couper l'interrupteur appelle `FloApi.set_restricted_access(uid, value)`, qui relit la configuration de la borne juste avant l'envoi (voir [API et authentification](api-auth.md)). L'interrupteur attend ensuite 2 s, puis demande une mise à jour immédiate. Une `FloError` devient une `HomeAssistantError`.
+`switch.py` crée trois interrupteurs par borne. Ils partagent la classe `_FloSwitch` : une `FloError` devient une `HomeAssistantError`, puis l'interrupteur attend (`_delay`) et demande une mise à jour immédiate.
+
+| Interrupteur | État | Action | Attente |
+|---|---|---|---|
+| `restricted_access` (« Restrict access ») | `stationPreferences.configurations.restrictedAccess.value` | `FloApi.set_restricted_access(uid, value)` | 2 s |
+| `charging_schedule` | `schedule.isEnabled` ; indisponible si la borne n'a pas de `schedule` | `FloApi.set_schedule(uid, enabled=value)` | 2 s |
+| `charging` | Allumé si `sessionState` ou `evse.status` vaut `Charging` | Allumer : `start_session` avec `evse.id` ; éteindre : `stop_session` | 5 s |
+
+« Restrict access » réserve la borne à son propriétaire. `set_restricted_access` et `set_schedule` relisent la borne juste avant l'envoi (voir [API et authentification](api-auth.md)).
+
+## Limite de courant
+
+`number.py` crée `current_limit` (curseur, en A). Le minimum est 6 A (`MIN_AMPS`), le maximum est `evse.connectors[0].maxAmperage` (40 A par défaut). La valeur affichée est le plus grand `powerOutput` non nul des plages de la planification ; sans `schedule` ou sans plage active, l'entité est indisponible. Changer la valeur appelle `FloApi.set_schedule(uid, amps=...)`, attend 2 s puis demande une mise à jour. FLO n'applique cette limite que si la planification est allumée ; les plages en pause (0 A) ne changent pas.
+
+## Import de l'historique
+
+Si le `recorder` est chargé, `__init__.py` lance l'import en tâche de fond au démarrage, puis toutes les 6 heures (`HISTORY_INTERVAL`). Pour chaque borne, `history.async_import_history` :
+
+1. lit toutes les sessions avec `FloApi.session_history` ;
+2. répartit l'énergie et le coût heure par heure (`hourly_buckets`). FLO ne donne que le début, la fin et l'énergie : l'énergie est placée dès le début à la puissance maximale de la borne (`maxAmperage` × 0,24 kW, soit × 240 V). Si elle ne tient pas avant la fin, elle est étalée sur toute la session. Les sessions sans dates valides ou sans énergie sont ignorées ;
+3. efface les statistiques existantes puis écrit deux statistiques externes cumulées : `flo_ev:<uid>_energy` (kWh) et `flo_ev:<uid>_cost` (devise de la session, écrite seulement si un coût et une devise existent).
+
+Comme tout est recalculé à chaque import, rien n'est compté deux fois. Une `FloError` est journalisée en avertissement et n'arrête pas l'intégration. Méthode reprise de sirunderground/ha-flo-ev (licence MIT).
 
 ## Boutons
 

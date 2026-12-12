@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:362eece58bac1bdca61ae6322a274274054834c61eae1884e1ff6c8b6c411c2e",
+  "pageVersion": "sha256:af25dd970e9e002a2baf3c566af7d0bfd29644630206f7596586497e4bcec35d",
   "claims": [
     {
       "id": "claim_2d279db70de4405bb24e6a628c08c7dc",
@@ -27,8 +27,8 @@
       "statement": "L'interrupteur Restrict access lit restrictedAccess.value dans stationPreferences.configurations et appelle FloApi.set_restricted_access(uid, value) pour le modifier.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/switch.py#L19-L45",
-          "version": "repo-lines-v1:sha256:adc05b9f8744c61021a27e04264da51a9af047f263d622c336c374cdcf6b5b0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNjk3MGYzYTBlZTBlYWM0ZmQxNWE4NTcyNGE2ZDgzNDIwYzUyMDhjNWU0NWYwYmNiNDRkYzUwY2Q4MjEzYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZmI0MTZlOTE1OWQ3MDdkNzA1ODExOTg0MWEyOWJkYTA3MWI4YzY4YmVjNTNkNmIzMGEyMDA2YmRkZGMzZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyZmRkNmQxMWQwYzg1YTVjZTk4NjgyYWZiN2I5NGVjZGIyMDAwNjQ4NzE5MWJjZmY4NGY3MzM2YjJmODg4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://custom_components/flo_ev/switch.py#L54-L66",
+          "version": "repo-lines-v1:sha256:e27a7d304433f76f4affd68a9d67ce78de6e05903fc1f35be46b4ac79ae437ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1Njc3M2IzNjNkNGY0YjZiZDIyODUwNjJiZWYxOWQ1YmRkMzU4YTllOWNhY2I4YjBhNjA2ZThhMjJlZDlkMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYzU5ZjI2MWU1YTNjZjU0ZDcxZDQ1MzRlMWZhODEwZDEwOTIwYzA2NjRiMTA0MzViYWQyNzUyMGZmZGEwZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxZTZjNmE2MTMwMDQzMzZiYmQ4MWNkYmJmZjZkZmNkMzE4Zjg2YzY1YTU4ODRlMzQ5ZWFjMmZmZjdhM2U1YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiOTM5MjIyNDliNTFlNjE1NTM2YmJhOGJlZDMxOTFkNDU5YTViYzc3MmYyYTA4ZTY1NDdlNjc3MDdlYWQ1ZWMifQ"
         }
       ]
     },
@@ -81,18 +81,58 @@
       "statement": "Les noms des entités sont traduits via translation_key avec translations/en.json et translations/fr.json.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/sensor.py",
-          "version": "repo-file-v1:sha256:c8c1a1bc4203a822c0900c1305c5fa59cf8c6bb76a283a296c40796703abdeb5"
+          "resource": "repo://custom_components/flo_ev/switch.py#L28-L30",
+          "version": "repo-lines-v1:sha256:da3cb2efb15ceefe20f373f73f3bfb4933227ba3ded97577121a6f716b0c31d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY0YWM3YTNjYTFjMTVhODEwZGQzZTc2NDYyOTU5YTdhMjk0ZTg3ZTc2YjZkNDk4MzNlY2M0YzNkNDI3N2Q0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ0MGIzZGI3YTg5MmM1Yzc4MDVjMzVkYWFmMTc0MDc3NDEzNjRkYjAwY2NiNzBmNDM1NTk0ZjY5MDE2ZmE0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzIwYmU4ODI1YzUwOWE3ZWQ3NTNhNjE5Y2EyZWNjYWRhZTRiYTJkMzQzNTA0OGQ0ZWI5NTgxODcwNjExMzlhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZmNzM2MTU3M2Q1MjVjNmUyYmU1MzczMjg3NDNhNWZmMGRmMGUwMjllYzhjNGY4MDhmZGJlODgyZWM0MmVmYyJ9"
         },
         {
           "resource": "repo://custom_components/flo_ev/translations/fr.json",
-          "version": "repo-file-v1:sha256:586f0a23ff2c30c4ca3bc64f60820633e1459ffabc1192b65b68f63b2b42e41a"
+          "version": "repo-file-v1:sha256:f4a177ba37f3022262236c4203a55052bacb2f2e34dd743f8752c7ef78d00c0c"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad5fa27786174449806e920d1f93cf9e",
+      "statement": "Les interrupteurs charging_schedule et charging appellent respectivement set_schedule(uid, enabled=value) et start_session/stop_session, avec une attente de 2 s et 5 s avant la mise à jour.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/switch.py#L24-L104",
+          "version": "repo-lines-v1:sha256:3f50bd15a36e159bf6143633603ad9b211452cebea23b71e04c909ee1eb3a510:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZjM4ZjU0NDM1NTBjN2RiMzI4MGFmMjZjYTA4NGZlMTYxYzM4NTBlYWQzMGNhNWU0OTRjM2UwZmE1MmY5NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NzE3OTM0ZDcyNDAwMmUwODAwYzZkOWJiZmZjOGU5NWEzNmQ5MjMyMWE1N2JkY2Q4MWZiY2NmM2YxNDJjYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e290231b68e24a76a3d53da7be76aa80",
+      "statement": "current_limit va de 6 A au maxAmperage du premier connecteur, affiche le plus grand powerOutput non nul de la planification et appelle set_schedule(uid, amps=...).",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/number.py#L13-L62",
+          "version": "repo-lines-v1:sha256:97b978bdb7379f87e866cba2675140ec4ba0ab5afc1ff620b9fee88fd63af071:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDMzMWJmNjFlZTExYTkxNjM2M2ViNDQxNzVkYjA0ODVlNDVhYjc1NTg2YjY5YTE1MjdkZTRkNDc2MTM4MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0M2VmNWY5NDhiMmRjYmY2ZDYxMDVkYjViZjRkZTBhZmZhMGFjNzQ3MWUwYmE3M2MyM2MzMzQ2Yzg4Zjk4NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2OTU0NDI0MjMxMzlmM2Y0Y2I0Y2Y4NTVmYjBiZjc4MDZkNjFiYmY0ZDRkYTllNGE1Nzg5MWFlNjk3Mjk0MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_314dc01538ab4b179c9c3b4300e9344a",
+      "statement": "L'import d'historique tourne au démarrage puis toutes les 6 heures si le recorder est chargé, et une FloError est seulement journalisée.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/__init__.py#L19-L53",
+          "version": "repo-lines-v1:sha256:97bc94e8686291d2c0164ba4f94fd280d89fa1a8e94168243d80b256c7be4faa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZWQ0MzNmN2E4MWM3MDM1MzY0OWUzMzZiZmExYzFjNTgyN2ZlNjZlNTdmYzVkOGNmMGUxMTMxMWI5NTU3MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNzE2YmZiMjZlYzJjMGQyYjQ3ZTM0NTZiMjYyMTc1ODAzMzc0YTdkYmE4ZjcyM2MwOWY5NjU0ODVmODEzOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3OWQ2ZTkzZmM1Mzg1MmY0MjM1YjM4YzBkOGM2NTdkMGE2Y2ZhNTU0YTJiMmQyZWU3MTIxMDNkMzM0NmNjYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNzBkZGI1ZjJlZjlkNDg1YmQwZDAyNDg0ZjEzZWUwZjM3NDJjYWYyNzQ1MTVhYjg5ZmI2NDljNDU2MTJkNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2e2e82f9b49492fb5371da1f91ac2d2",
+      "statement": "async_import_history efface puis réécrit les statistiques externes flo_ev:<uid>_energy et flo_ev:<uid>_cost, en plaçant l'énergie dès le début de la session à la puissance maximale de la borne.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/history.py#L42-L111",
+          "version": "repo-lines-v1:sha256:48af0014da9a7b1d9e0d5c4d3bb73360c0111caa7395026438293f799aa800c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxOGJhODA3YTk0NGY4MTViOTI3NWNhYTk1MDFhMjA0MzNjNjgyOThmZDMzNzU5YzNmZDM2OGU1NjRiYjMxODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NzQ3NmQ5Mjc1OTUwY2U3NzY5NmFlZjUxNWNiOGM4NmI2ZTM0ZjBlODFiMmMwZjQ1MDkwNmE5YjdkNGVlZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ZWM3NWQ2YjY3ZDE0MzkyNWZiYzQ0OGE1MDkwOTJkZTVkOTZmN2Q3ZjgyZGRjMGI1ZDk2MDI4YjU3NjI1OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T04:56:25.743Z"
+    "at": "2026-12-12T17:09:50.454Z"
   }
 }

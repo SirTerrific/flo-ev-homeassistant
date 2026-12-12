@@ -4,13 +4,13 @@ title: "API FLO et authentification"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T04:56:25.743Z
+    at: 2026-12-12T17:09:50.454Z
 sources:
   - id: openwiki-source-547055bf5b1bd43e3090d7a8
     resource: repo://custom_components/flo_ev/api.py
   - id: openwiki-source-b5eca954a2b4c7789f706a84
     resource: repo://custom_components/flo_ev/config_flow.py
-generated: { by: "claude-code", at: "2026-12-12T04:56:25.743Z" }
+generated: { by: "claude-code", at: "2026-12-12T17:09:50.454Z" }
 ---
 
 # API FLO et authentification
@@ -53,10 +53,16 @@ Endpoints utilisés :
 | Arrêter | `POST v3.1/homestation/chargingstation/{uid}/session/stop` |
 | Restrict access | `PUT v3.1/homestation/{uid}/configuration` |
 | Inscription FLO Reward | `GET v3.0/user/profile` (`isSubscribedToRewardProgram`) |
+| Planification et limite de courant | `PUT v3.1/homestation/{uid}/schedule` |
+| Historique des sessions | `GET v3.1/homestation/chargingstation/{uid}/session/history` (pages suivies par `nextLink`) |
 
 Le démarrage envoie `{"evseId": ..., "connectorId": null}` : l'app officielle laisse toujours `connectorId` à `null`.
 
 `set_restricted_access(uid, value)` fait comme l'app : il renvoie toute la configuration de la borne (`stationPreferences.configurations`, avec le planning de recharge et le fuseau horaire) en ne changeant que `restrictedAccess.value`. Il relit d'abord `GET v3.1/homestation` juste avant l'envoi : la copie du dernier sondage peut dater de 60 s, et la renvoyer annulerait un réglage fait entre-temps dans l'app FLO. Une borne absente de la réponse lève `FloError`.
+
+`set_schedule(uid, enabled=..., amps=...)` suit la même règle : il relit la borne, prend son objet `schedule` et le renvoie en entier. `enabled` change `isEnabled`. `amps` remplace `powerOutput` de chaque plage dont la valeur est supérieure à 0 ; les plages en pause (0) ne changent pas, donc les heures restent les mêmes. Une borne sans `schedule` lève `FloError`. La fonction `schedule_periods(sched)` parcourt toutes les plages (`seasons` → `chargingSchedules` → `timePeriods`).
+
+`session_history(uid)` lit toutes les sessions passées. Il suit `nextLink` (préfixe `API_URL` retiré), s'arrête sur un lien déjà vu ou après 200 pages, et renvoie la liste des sessions.
 
 `fetch_all()` renvoie `{uid: {"station", "session", "summary", "reward_enrolled"}}`. Le résumé et le profil sont facultatifs : `_optional(path)` renvoie `{}` sur une `FloError`, pour garder les données en direct, mais laisse remonter une `FloAuthError` (qui déclenche la réauthentification).
 

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5bed00c7ca9578c4c0673c2d7f9de1d33c3c3939f27376269c522ede9f5f3ae6",
+  "pageVersion": "sha256:27232b64b6d871eab3b48c5167477881e40d81014157408d25da52ea7b4ce1cc",
   "claims": [
     {
       "id": "claim_2ecd683c35144d5da027b14874427f38",
-      "statement": "L'intégration charge les plateformes sensor, button et switch et interroge FLO toutes les 60 secondes.",
+      "statement": "L'intégration charge les plateformes sensor, button, switch et number et interroge FLO toutes les 60 secondes.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/__init__.py#L12-L12",
-          "version": "repo-lines-v1:sha256:735b273b0a87ea9f4ddec45346d7313b1d4355f36f9535560d946b9e65a8fae1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM1YjI3M2IwYTg3ZWE5ZjRkZGVjNDUzNDZkNzMxM2IxZDQzNTVmMzZmOTUzNTU2MGQ5NDZiOWU2NWE4ZmFlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM1YjI3M2IwYTg3ZWE5ZjRkZGVjNDUzNDZkNzMxM2IxZDQzNTVmMzZmOTUzNTU2MGQ5NDZiOWU2NWE4ZmFlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDVkMTI4MmZhMWE0NWJhNWJhNzFhNGE5NzUwY2I1NjI1NjdkMmQwZGY4NmZhMTExNzA3YzFiNTYxMzRiY2YyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmNhZDVmOWNlZDJiNzgwZDRjYWJlMDFjYzAzZjQ3MTc1Zjk5M2Q3MzAwMDdhMGFjMmVjOTE4ZDU3NDlkMWRiNyJ9"
+          "resource": "repo://custom_components/flo_ev/__init__.py#L18-L18",
+          "version": "repo-lines-v1:sha256:2c58beecda1980ed0762a0631784126aac3d0f7f783184f1eb6b9518c096f4fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM1OGJlZWNkYTE5ODBlZDA3NjJhMDYzMTc4NDEyNmFhYzNkMGY3Zjc4MzE4NGYxZWI2Yjk1MThjMDk2ZjRmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM1OGJlZWNkYTE5ODBlZDA3NjJhMDYzMTc4NDEyNmFhYzNkMGY3Zjc4MzE4NGYxZWI2Yjk1MThjMDk2ZjRmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc3Njg3YzBmZjc3ZTQzZWFkOWY4YzU2N2FlMzI4NzQ0OTAwMzk5NDJhYTlhNWNmOWI3ZWEzMzMwZWJhNDk4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDlkYWY0OWUwYjE3YTBhZTkyNTI3ZmIwZWM1NGNhNmRiNzMwYzg0NzE3Y2JlY2FjMTE3ZWJkZDgwODcwYTFiMSJ9"
         },
         {
           "resource": "repo://custom_components/flo_ev/const.py#L6-L6",
@@ -18,21 +18,21 @@
     },
     {
       "id": "claim_94b2141b202b40fea7c1b4293e1ddd79",
-      "statement": "L'intégration charge les plateformes sensor, button et switch.",
+      "statement": "L'intégration charge les plateformes sensor, button, switch et number, et importe l'historique au démarrage puis toutes les 6 heures.",
       "evidence": [
         {
-          "resource": "repo://custom_components/flo_ev/__init__.py#L12-L12",
-          "version": "repo-lines-v1:sha256:735b273b0a87ea9f4ddec45346d7313b1d4355f36f9535560d946b9e65a8fae1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM1YjI3M2IwYTg3ZWE5ZjRkZGVjNDUzNDZkNzMxM2IxZDQzNTVmMzZmOTUzNTU2MGQ5NDZiOWU2NWE4ZmFlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM1YjI3M2IwYTg3ZWE5ZjRkZGVjNDUzNDZkNzMxM2IxZDQzNTVmMzZmOTUzNTU2MGQ5NDZiOWU2NWE4ZmFlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmRhZDczYzViNjAyZWIyZDg2Y2RjZDQ1YThiYWU5YmZiN2RlMDZmYTY3YmEzOWIxNjIxZDA4MjA1OGNmYjk3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY0NDFlN2QxMGJlYWZlMGE3NTQ5MTQ4OWQwYWFiMWFkNTMxNmY5ZWU4MmYzMTA3NDAyY2EzZTA0ODk0N2ZkMCJ9"
+          "resource": "repo://custom_components/flo_ev/__init__.py#L18-L37",
+          "version": "repo-lines-v1:sha256:abe9ef8ba96d6e0be1edaad2bb6d2b8dd32d2254eef581ab07fa43936bf5f30f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNThiZWVjZGExOTgwZWQwNzYyYTA2MzE3ODQxMjZhYWMzZDBmN2Y3ODMxODRmMWViNmI5NTE4YzA5NmY0ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMGJhYTYwMzljYWY4YWNkMDJkNTMxY2YzZmFlZmM2NDIyYmM4NjA0MTY2MjFjNjQ3Y2JhMWM2NTNiOTlkY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NzY4N2MwZmY3N2U0M2VhZDlmOGM1NjdhZTMyODc0NDkwMDM5OTQyYWE5YTVjZjliN2VhMzMzMGViYTQ5OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNzU3NWMzYjc3NzZjZjJmOWMyYmZiY2E0NGYyMTQ4MTNhNzgyN2VhYTljMzg0NTRjNzAzYjY4OWE3NDQzODYifQ"
         }
       ]
     },
     {
       "id": "claim_a7f75e7e457f404db5c87deba619e861",
-      "statement": "L'intégration est de type cloud_polling, avec le domaine flo_ev, un config_flow, la version 0.2.5 et un codeowner @SirTerrific.",
+      "statement": "L'intégration est de type cloud_polling, avec le domaine flo_ev, un config_flow, after_dependencies recorder, la version 0.2.5 et un codeowner @SirTerrific.",
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/manifest.json",
-          "version": "repo-file-v1:sha256:26223b9ba2c55f20677a18b2a8b72ad8445feaf95b11599f783840c3d36669f6"
+          "version": "repo-file-v1:sha256:1106979f72da9e682616db9fa028d10d5a8cbc25ecf8d6a5adf9cb904c603916"
         }
       ]
     },
@@ -52,11 +52,11 @@
     },
     {
       "id": "claim_c7dbd52df4744de9ab93d4a5cf0f41a3",
-      "statement": "Les tests couvrent le renouvellement de jeton concurrent, fetch_all avec un appel facultatif en échec ou refusé, Restrict access relu avant envoi et une réponse PingOne inattendue.",
+      "statement": "Les tests couvrent le renouvellement de jeton concurrent, fetch_all avec un appel facultatif en échec ou refusé, Restrict access et la planification relus avant envoi, l'historique paginé et une réponse PingOne inattendue.",
       "evidence": [
         {
           "resource": "repo://tests/test_api.py",
-          "version": "repo-file-v1:sha256:86d22d9999240d28aaa57974826b6bef436b0c8fac3457ab7d5ae1cb06f8b10c"
+          "version": "repo-file-v1:sha256:96bfe1a92b2d7162bff7aa360469643f68130be4884267e25fad65a0cdf09f53"
         }
       ]
     },
@@ -69,10 +69,20 @@
           "version": "repo-file-v1:sha256:fecbccd16695d67292ff899365f284a0574e047bee22414898fee7989a939a89"
         }
       ]
+    },
+    {
+      "id": "claim_7b0d90883fdd4acbbfe19197e855d96f",
+      "statement": "test_history.py vérifie la répartition horaire de l'énergie, les sessions ignorées, les lignes cumulées et l'import au démarrage quand le recorder est chargé.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_history.py",
+          "version": "repo-file-v1:sha256:d3a8022b78522fa79bd8994f6d71b4ba142feb4910361a5bd631fe6561e16478"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T04:56:25.743Z"
+    "at": "2026-12-12T17:09:50.454Z"
   }
 }
