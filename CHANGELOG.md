@@ -2,6 +2,14 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [0.2.5] - 2026-12-12
+
+### Corrigé
+- Réauthentification : l'e-mail vient de l'identifiant unique de l'entrée, plus de son titre. Avant, renommer l'entrée faisait échouer la réauthentification.
+
+### Modifié
+- Le coordinateur est stocké dans `entry.runtime_data` au lieu de `hass.data`.
+
 ## [0.2.4] - 2026-12-07
 
 ### Modifié
@@ -62,6 +70,7 @@ Première version.
 - Les coûts sont des capteurs monétaires en CAD.
 - La session HTTP de connexion est fermée après usage.
 
+[0.2.5]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.5
 [0.2.4]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.4
 [0.2.3]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.3
 [0.2.2]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.2
