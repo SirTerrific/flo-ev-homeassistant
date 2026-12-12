@@ -51,7 +51,7 @@ class FloConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         entry = self._get_reauth_entry()
         if user_input:
-            api, err = await self._login({"email": entry.title, "password": user_input["password"]})
+            api, err = await self._login({"email": entry.unique_id,"password": user_input["password"]})
             if api:
                 return self.async_update_reload_and_abort(
                     entry, data={**entry.data, CONF_REFRESH_TOKEN: api.refresh_token}

@@ -8,12 +8,11 @@ from homeassistant.components.switch import SwitchEntity
 from homeassistant.exceptions import HomeAssistantError
 
 from .api import FloError
-from .const import DOMAIN
 from .entity import FloEntity
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    coordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     async_add_entities(FloRestrictedAccessSwitch(coordinator, uid) for uid in coordinator.data)
 
 

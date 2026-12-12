@@ -7,12 +7,11 @@ from homeassistant.components.button import ButtonEntity
 from homeassistant.exceptions import HomeAssistantError
 
 from .api import FloError
-from .const import DOMAIN
 from .entity import FloEntity
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    coordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     async_add_entities(
         FloButton(coordinator, uid, action) for uid in coordinator.data for action in ("start", "stop")
     )

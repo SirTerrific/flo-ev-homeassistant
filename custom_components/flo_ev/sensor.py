@@ -11,7 +11,6 @@ from homeassistant.components.sensor import (
 from homeassistant.const import (
     UnitOfElectricCurrent, UnitOfElectricPotential, UnitOfEnergy, UnitOfPower, UnitOfTime,
 )
-from .const import DOMAIN
 from .entity import FloEntity
 
 CURRENCY = "CAD"  # shortcut: API_URL is the Canada endpoint only; read cost.currency if another region is added
@@ -78,7 +77,7 @@ SENSORS: tuple[FloSensorDescription, ...] = (
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    coordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     async_add_entities(FloSensor(coordinator, uid, desc) for uid in coordinator.data for desc in SENSORS)
 
 
