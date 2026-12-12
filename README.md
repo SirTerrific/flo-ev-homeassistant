@@ -66,11 +66,15 @@ Les capteurs de session n'ont pas de valeur (`unknown`) quand aucune session n'e
 
 ## Développement
 
+Python 3.14 :
+
 ```
-python -m unittest discover tests
+pip install -r requirements_test.txt
+pytest --cov
+mypy
 ```
 
-Les tests couvrent le renouvellement du jeton (sondage et bouton en même temps), la lecture des données, **Restrict access** et la connexion. La CI GitHub lance aussi hassfest et la validation HACS. La documentation technique générée est dans [`openwiki/`](openwiki/quickstart.md).
+Les tests tournent dans un vrai Home Assistant de test (`pytest-homeassistant-custom-component`). Ils couvrent la connexion PingOne, le renouvellement du jeton (sondage et bouton en même temps), la lecture des données, les capteurs, les boutons, **Restrict access**, la configuration et la réauthentification. La CI exige au moins 95 % de couverture, vérifie les types avec `mypy` et lance aussi hassfest et la validation HACS. La documentation technique générée est dans [`openwiki/`](openwiki/quickstart.md).
 
 ## Soutenir
 

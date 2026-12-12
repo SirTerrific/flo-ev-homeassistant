@@ -5,12 +5,13 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
+from .coordinator import FloCoordinator
 
 
-class FloEntity(CoordinatorEntity):
+class FloEntity(CoordinatorEntity[FloCoordinator]):
     _attr_has_entity_name = True
 
-    def __init__(self, coordinator, uid: str, key: str) -> None:
+    def __init__(self, coordinator: FloCoordinator, uid: str, key: str) -> None:
         super().__init__(coordinator)
         self._uid = uid
         self._attr_unique_id = f"{uid}_{key}"

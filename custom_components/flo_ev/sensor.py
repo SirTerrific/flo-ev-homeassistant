@@ -90,10 +90,7 @@ class FloSensor(FloEntity, SensorEntity):
 
     @property
     def native_value(self):
-        data = self.coordinator.data.get(self._uid)
-        if data is None:
-            return None
         try:
-            return self.entity_description.value(data)
+            return self.entity_description.value(self.coordinator.data[self._uid])
         except (KeyError, TypeError):
             return None

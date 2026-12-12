@@ -105,11 +105,12 @@ class FloApi:
         self._access_token = tok["access_token"]
         # Field names and lifetime only, never the tokens themselves.
         _LOGGER.debug("token response: expires_in=%s fields=%s", tok.get("expires_in"), sorted(tok))
-        new = tok.get("refresh_token", self.refresh_token)
-        changed = new != self.refresh_token
+        new = tok.get("refresh_token")
+        if not new or new == self.refresh_token:
+            return
         self.refresh_token = new
         # Save at once: a restart before the next successful poll must not lose it.
-        if changed and self._on_new_refresh_token:
+        if self._on_new_refresh_token:
             self._on_new_refresh_token(new)
 
     async def _renew(self, stale: str | None) -> None:
