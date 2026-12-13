@@ -5,7 +5,6 @@ import pytest
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
-from homeassistant.helpers import entity_registry as er
 
 from custom_components.flo_ev.api import FloError
 from custom_components.flo_ev.const import DOMAIN
@@ -75,14 +74,6 @@ def no_wait():
 
 async def _call(hass, domain, service, entity_id):
     await hass.services.async_call(domain, service, {"entity_id": entity_id}, blocking=True)
-
-
-async def test_old_buttons_are_removed(hass, entry, api):
-    reg = er.async_get(hass)
-    reg.async_get_or_create("button", DOMAIN, "U1_start_charging", config_entry=entry)
-    assert await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
-    assert reg.async_get_entity_id("button", DOMAIN, "U1_start_charging") is None
 
 
 async def test_restrict_access_switch(hass, api, loaded, no_wait):

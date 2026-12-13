@@ -4,7 +4,7 @@ title: "API FLO et authentification"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T22:09:23.283Z
+    at: 2026-12-13T01:06:08.119Z
 sources:
   - id: openwiki-source-547055bf5b1bd43e3090d7a8
     resource: repo://custom_components/flo_ev/api.py

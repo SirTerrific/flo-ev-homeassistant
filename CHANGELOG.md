@@ -11,6 +11,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 ### Modifié
 - Ampérage maximal de la borne lu à un seul endroit (`max_amps`).
 
+### Retiré
+- Nettoyage des anciennes entités bouton au démarrage (`_remove_old_buttons`) : aucune installation ne les a encore.
+
 ## [0.4.0] - 2026-12-12
 
 ### Retiré

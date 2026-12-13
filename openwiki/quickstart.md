@@ -4,7 +4,7 @@ title: "Démarrage rapide"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T23:35:38.307Z
+    at: 2026-12-13T01:06:08.119Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -34,7 +34,7 @@ Intégration Home Assistant non officielle pour les bornes de recharge à domici
 | Fichier | Rôle |
 |---|---|
 | `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.4.0`, codeowner `@SirTerrific`, `after_dependencies: recorder`, liens documentation et suivi des problèmes |
-| `__init__.py` | Création du client et du coordinateur, chargement des plateformes `sensor`, `switch` et `number`, suppression des anciennes entités `button`, import de l'historique au démarrage puis toutes les 6 heures |
+| `__init__.py` | Création du client et du coordinateur, chargement des plateformes `sensor`, `switch` et `number`, import de l'historique au démarrage puis toutes les 6 heures |
 | `coordinator.py` | `FloCoordinator` : sondage toutes les 60 s, événements de session, alerte hors ligne |
 | `diagnostics.py` | Diagnostics téléchargeables, données sensibles masquées |
 | `api.py` | Client de l'API FLO et gestion des jetons (voir [API et authentification](api-auth.md)) |

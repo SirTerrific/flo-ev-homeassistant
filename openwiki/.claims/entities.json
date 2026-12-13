@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9647011c9147d98f5de4d19a300be1ef2c5c3ec0c4d37dd29d23bdc6e47ccacd",
+  "pageVersion": "sha256:385ff44a46e761def8da5736ef71361a3c838af1bac4d9317d13e3529618e2f9",
   "claims": [
     {
       "id": "claim_2d279db70de4405bb24e6a628c08c7dc",
@@ -110,7 +110,7 @@
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/__init__.py",
-          "version": "repo-file-v1:sha256:c7cb018b3dbefa809164f0fc96146466b406bfed0069976704bd607efdba9a13"
+          "version": "repo-file-v1:sha256:1310ffa41757565c51084b252387da4d767953faa57b5fc49248c3ce8db307e0"
         }
       ]
     },
@@ -125,20 +125,6 @@
       ]
     },
     {
-      "id": "claim_23d3f8f676444365abc50c5db801fa85",
-      "statement": "Au démarrage, _remove_old_buttons supprime du registre toutes les entités button de l'entrée ; l'interrupteur charging remplace les boutons Start/Stop.",
-      "evidence": [
-        {
-          "resource": "repo://custom_components/flo_ev/__init__.py",
-          "version": "repo-file-v1:sha256:c7cb018b3dbefa809164f0fc96146466b406bfed0069976704bd607efdba9a13"
-        },
-        {
-          "resource": "repo://tests/test_entities.py",
-          "version": "repo-file-v1:sha256:e9f00b24479cf944f62b9b2d48715fe870cf2195c2782ee482f3c50751ba267b"
-        }
-      ]
-    },
-    {
       "id": "claim_f9071a1c166c4e06b6c2eb2f655c9a55",
       "statement": "L'interrupteur charging est allumé si sessionState vaut Charging quand une session existe, sinon si evse.status vaut Charging.",
       "evidence": [
@@ -148,13 +134,23 @@
         },
         {
           "resource": "repo://tests/test_entities.py",
-          "version": "repo-file-v1:sha256:e9f00b24479cf944f62b9b2d48715fe870cf2195c2782ee482f3c50751ba267b"
+          "version": "repo-file-v1:sha256:50c6fd35593b3723742b4b1e07ef42fe4e59a91d3afb20164de05699209a04eb"
+        }
+      ]
+    },
+    {
+      "id": "claim_90bcc5c5a4324b0bab8f05e8203a1fd1",
+      "statement": "Les boutons Start/Stop ont été retirés ; l'interrupteur charging envoie les mêmes commandes et affiche l'état.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/switch.py",
+          "version": "repo-file-v1:sha256:e7dddb4f493c434ba66fb22a4e181982eaf2e75631669b107dafafe9d971a864"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T23:35:38.307Z"
+    "at": "2026-12-13T01:06:08.119Z"
   }
 }

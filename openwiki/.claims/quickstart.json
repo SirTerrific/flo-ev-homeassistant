@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0196685f29d11faf80f5a74b59e655fc44c4cd940ecba3d8ff253d86fbc674f9",
+  "pageVersion": "sha256:04d14fd152752723d8d170d8d0818526f0e59893ef68a666879532ee369327d6",
   "claims": [
     {
       "id": "claim_2ecd683c35144d5da027b14874427f38",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/__init__.py",
-          "version": "repo-file-v1:sha256:c7cb018b3dbefa809164f0fc96146466b406bfed0069976704bd607efdba9a13"
+          "version": "repo-file-v1:sha256:1310ffa41757565c51084b252387da4d767953faa57b5fc49248c3ce8db307e0"
         },
         {
           "resource": "repo://custom_components/flo_ev/const.py",
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://custom_components/flo_ev/__init__.py",
-          "version": "repo-file-v1:sha256:c7cb018b3dbefa809164f0fc96146466b406bfed0069976704bd607efdba9a13"
+          "version": "repo-file-v1:sha256:1310ffa41757565c51084b252387da4d767953faa57b5fc49248c3ce8db307e0"
         }
       ]
     },
@@ -83,6 +83,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T23:35:38.307Z"
+    "at": "2026-12-13T01:06:08.119Z"
   }
 }

@@ -4,7 +4,7 @@ title: "Capteurs, interrupteurs, événements et diagnostics"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T23:35:38.307Z
+    at: 2026-12-13T01:06:08.119Z
 sources:
   - id: openwiki-source-05cdc120437e55c3d02916ec
     resource: repo://custom_components/flo_ev/__init__.py
@@ -89,7 +89,7 @@ Comme tout est recalculé à chaque import, rien n'est compté deux fois. Une `F
 
 ## Anciens boutons
 
-Les boutons « Start charging » et « Stop charging » ont été retirés : l'interrupteur `charging` envoie les mêmes commandes et affiche l'état. Au démarrage, `_remove_old_buttons` (`__init__.py`) supprime du registre toute entité `button` de l'entrée, pour qu'il ne reste pas d'entité indisponible.
+Les boutons « Start charging » et « Stop charging » ont été retirés : l'interrupteur `charging` envoie les mêmes commandes et affiche l'état.
 
 ## Événements de session
 

@@ -7,7 +7,6 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_track_time_interval
 
@@ -28,7 +27,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = FloCoordinator(hass, entry, api)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
-    _remove_old_buttons(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     if "recorder" in hass.config.components:
@@ -38,14 +36,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         entry.async_create_background_task(hass, _import(), "flo_ev history import")
         entry.async_on_unload(async_track_time_interval(hass, _import, HISTORY_INTERVAL))
     return True
-
-
-def _remove_old_buttons(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """The Charging switch replaced the Start / Stop buttons; drop their old entities."""
-    reg = er.async_get(hass)
-    for ent in er.async_entries_for_config_entry(reg, entry.entry_id):
-        if ent.domain == "button":
-            reg.async_remove(ent.entity_id)
 
 
 async def _async_import_history(hass: HomeAssistant, coordinator: FloCoordinator) -> None:
