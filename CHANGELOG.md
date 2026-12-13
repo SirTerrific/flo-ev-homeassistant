@@ -2,7 +2,7 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [0.4.1] - 2026-12-12
 
 ### Corrigé
 - L'interrupteur **Charging** restait allumé après la fin de la charge quand le statut brut de la borne restait sur « Charging ». Il suit maintenant le statut de la session, comme le capteur **Status**.
@@ -104,6 +104,7 @@ Première version.
 - Les coûts sont des capteurs monétaires en CAD.
 - La session HTTP de connexion est fermée après usage.
 
+[0.4.1]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.4.1
 [0.4.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.4.0
 [0.3.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.3.0
 [0.2.5]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.2.5
