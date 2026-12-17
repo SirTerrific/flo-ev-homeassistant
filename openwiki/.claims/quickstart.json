@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:04d14fd152752723d8d170d8d0818526f0e59893ef68a666879532ee369327d6",
+  "pageVersion": "sha256:c083fe7c9e46816d46415e8ba28936d7cb484fd20cc4402de5c6e3bc41adfddd",
   "claims": [
     {
       "id": "claim_2ecd683c35144d5da027b14874427f38",
@@ -23,16 +23,6 @@
         {
           "resource": "repo://custom_components/flo_ev/__init__.py",
           "version": "repo-file-v1:sha256:1310ffa41757565c51084b252387da4d767953faa57b5fc49248c3ce8db307e0"
-        }
-      ]
-    },
-    {
-      "id": "claim_a7f75e7e457f404db5c87deba619e861",
-      "statement": "L'intégration est de type cloud_polling, avec le domaine flo_ev, un config_flow, after_dependencies recorder, la version 0.4.0 et un codeowner @SirTerrific.",
-      "evidence": [
-        {
-          "resource": "repo://custom_components/flo_ev/manifest.json",
-          "version": "repo-file-v1:sha256:1ffaf3c5809ebf580789c2a12847839e3063c099f581f91b020d42da0f615249"
         }
       ]
     },
@@ -79,10 +69,34 @@
           "version": "repo-file-v1:sha256:d3a8022b78522fa79bd8994f6d71b4ba142feb4910361a5bd631fe6561e16478"
         }
       ]
+    },
+    {
+      "id": "claim_30315db24eeb435db82f91ad04e8d455",
+      "statement": "L'intégration est de type cloud_polling, avec le domaine flo_ev, un config_flow, after_dependencies recorder, la version 0.4.1 et un codeowner @SirTerrific.",
+      "evidence": [
+        {
+          "resource": "repo://custom_components/flo_ev/manifest.json",
+          "version": "repo-file-v1:sha256:8ff3d917483b268000cd7f90bf508aa5d48d85148ef7868bbff6c90b7528dfb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_9727c8b09fad49afaeea71524ae23553",
+      "statement": "La présentation existe en anglais (README.md) et en français (README.fr.md).",
+      "evidence": [
+        {
+          "resource": "repo://README.fr.md",
+          "version": "repo-file-v1:sha256:3bd35dfe901bb46b2a77985170c55bae3c44e99ec476c96034d1ca42cdc14ede"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:5309e011c75c7d8fb0e26b6a55f1a3837ebcc0f829fea0bb913a7391fba671c9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-13T01:06:08.119Z"
+    "at": "2026-12-17T20:58:24.795Z"
   }
 }

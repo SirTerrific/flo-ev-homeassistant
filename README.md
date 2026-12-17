@@ -4,12 +4,14 @@
 
 <p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
 
-[![CI](https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml/badge.svg)](https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/SirTerrific/flo-ev-homeassistant)](https://github.com/SirTerrific/flo-ev-homeassistant/releases/latest)
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
-[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.11%2B-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![License: MIT](https://img.shields.io/github/license/SirTerrific/flo-ev-homeassistant)](LICENSE)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
+<p align="center">
+  <a href="https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml"><img src="https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/SirTerrific/flo-ev-homeassistant/releases/latest"><img src="https://img.shields.io/github/v/release/SirTerrific/flo-ev-homeassistant" alt="Release"></a>
+  <a href="https://hacs.xyz/docs/faq/custom_repositories/"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+  <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2025.11%2B-18BCF2?logo=homeassistant&logoColor=white" alt="Home Assistant"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/SirTerrific/flo-ev-homeassistant" alt="License: MIT"></a>
+  <a href="https://ko-fi.com/sirterrific"><img src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
+</p>
 
 **Unofficial** Home Assistant integration for [FLO](https://www.flo.com/) home EV chargers (Canada). It shows the state of the charger and of the current session. It can start or stop charging, set the current limit and the schedule, turn "Restrict access" on or off, and import the charging history into the Energy dashboard.
 

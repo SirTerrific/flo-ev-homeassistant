@@ -4,7 +4,7 @@ title: "Démarrage rapide"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T01:06:08.119Z
+    at: 2026-12-17T20:58:24.795Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -18,11 +18,15 @@ sources:
     resource: repo://hacs.json
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
+  - id: openwiki-source-9cbf560ea4f097c9d2df5690
+    resource: repo://README.fr.md
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
   - id: openwiki-source-11519246eac934485315b3cb
     resource: repo://tests/test_api.py
   - id: openwiki-source-86e0f2249ed113d912cd6add
     resource: repo://tests/test_history.py
-generated: { by: "claude-code", at: "2026-12-12T22:09:23.283Z" }
+generated: { by: "claude-code", at: "2026-12-17T20:58:24.795Z" }
 ---
 
 # Démarrage rapide
@@ -33,7 +37,7 @@ Intégration Home Assistant non officielle pour les bornes de recharge à domici
 
 | Fichier | Rôle |
 |---|---|
-| `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.4.0`, codeowner `@SirTerrific`, `after_dependencies: recorder`, liens documentation et suivi des problèmes |
+| `custom_components/flo_ev/manifest.json` | Métadonnées : domaine `flo_ev`, `config_flow`, version `0.4.1`, codeowner `@SirTerrific`, `after_dependencies: recorder`, liens documentation et suivi des problèmes |
 | `__init__.py` | Création du client et du coordinateur, chargement des plateformes `sensor`, `switch` et `number`, import de l'historique au démarrage puis toutes les 6 heures |
 | `coordinator.py` | `FloCoordinator` : sondage toutes les 60 s, événements de session, alerte hors ligne |
 | `diagnostics.py` | Diagnostics téléchargeables, données sensibles masquées |
@@ -50,7 +54,7 @@ Intégration Home Assistant non officielle pour les bornes de recharge à domici
 | `.github/workflows/ci.yml` | CI : pytest avec couverture minimale de 95 %, `mypy`, hassfest et validation HACS à chaque push sur `main` et pull request |
 | `hacs.json` | Métadonnées HACS (Home Assistant 2025.11.0 minimum : `unit_class` des statistiques) |
 | `LICENSE` | Licence MIT |
-| `README.md`, `CHANGELOG.md`, `docs/` | Présentation, historique des versions et captures d'écran (sans données personnelles) |
+| `README.md`, `README.fr.md`, `CHANGELOG.md`, `docs/` | Présentation en anglais et en français, historique des versions (en anglais) et captures d'écran (sans données personnelles) |
 
 ## Installation
 
@@ -72,7 +76,7 @@ pytest --cov
 mypy
 ```
 
-Les tests tournent dans un Home Assistant de test (`pytest-homeassistant-custom-component`) avec un `FloApi` simulé qui renvoie une copie fraîche des données à chaque sondage. Ils couvrent la connexion PingOne et ses erreurs, un seul renouvellement de jeton quand un sondage et une commande arrivent ensemble, `fetch_all` avec un appel facultatif en échec, le config flow et la réauthentification, les capteurs, interrupteurs, la limite de courant, la suppression des anciens boutons, les événements de session, l'alerte hors ligne, le masquage des diagnostics et les noms en français. La couverture doit rester d'au moins 95 %.
+Les tests tournent dans un Home Assistant de test (`pytest-homeassistant-custom-component`) avec un `FloApi` simulé qui renvoie une copie fraîche des données à chaque sondage. Ils couvrent la connexion PingOne et ses erreurs, un seul renouvellement de jeton quand un sondage et une commande arrivent ensemble, `fetch_all` avec un appel facultatif en échec, le config flow et la réauthentification, les capteurs, interrupteurs, la limite de courant, les événements de session, l'alerte hors ligne, le masquage des diagnostics et les noms en français. La couverture doit rester d'au moins 95 %.
 
 ## Limites
 
