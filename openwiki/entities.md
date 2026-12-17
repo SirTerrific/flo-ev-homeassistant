@@ -4,7 +4,7 @@ title: "Capteurs, interrupteurs, événements et diagnostics"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T01:06:08.119Z
+    at: 2026-12-17T21:05:26.469Z
 sources:
   - id: openwiki-source-05cdc120437e55c3d02916ec
     resource: repo://custom_components/flo_ev/__init__.py
