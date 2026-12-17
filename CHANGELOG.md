@@ -1,108 +1,108 @@
 # Changelog
 
-Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les versions suivent [SemVer](https://semver.org/lang/fr/).
+Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
 ## [0.4.1] - 2026-12-12
 
-### Corrigé
-- L'interrupteur **Charging** restait allumé après la fin de la charge quand le statut brut de la borne restait sur « Charging ». Il suit maintenant le statut de la session, comme le capteur **Status**.
-- Version minimale de Home Assistant corrigée à 2025.11 (`hacs.json`, README) : l'import de l'historique utilise le champ `unit_class` des statistiques, absent avant.
+### Fixed
+- The **Charging** switch stayed on after charging ended when the raw charger state stayed on "Charging". It now follows the session state, like the **Status** sensor.
+- Minimum Home Assistant version corrected to 2025.11 (`hacs.json`, README): the history import uses the statistics `unit_class` field, which did not exist before.
 
-### Modifié
-- Ampérage maximal de la borne lu à un seul endroit (`max_amps`).
+### Changed
+- Charger maximum amperage read in a single place (`max_amps`).
 
-### Retiré
-- Nettoyage des anciennes entités bouton au démarrage (`_remove_old_buttons`) : aucune installation ne les a encore.
+### Removed
+- Cleanup of the old button entities at startup (`_remove_old_buttons`): no installation has them yet.
 
 ## [0.4.0] - 2026-12-12
 
-### Retiré
-- Boutons **Start charging** et **Stop charging** : l'interrupteur **Charging** fait la même chose et affiche l'état. Leurs anciennes entités sont supprimées au démarrage.
+### Removed
+- **Start charging** and **Stop charging** buttons: the **Charging** switch does the same and shows the state. Their old entities are removed at startup.
 
 ## [0.3.0] - 2026-12-12
 
-### Ajouté
-- Nombre **Current limit** : règle le courant des plages de charge de la planification (6 A jusqu'au maximum de la borne).
-- Interrupteurs **Charging schedule** (planification de l'app FLO) et **Charging** (démarre ou arrête la charge).
-- Import de l'historique de charge dans les statistiques à long terme (énergie et coût), au démarrage puis toutes les 6 heures, pour le tableau Énergie. Méthode reprise de sirunderground/ha-flo-ev (MIT).
-- Événements `flo_ev_session_started` et `flo_ev_session_ended`.
-- Alerte de réparation quand une borne reste hors ligne plus de 3 heures.
-- Diagnostics téléchargeables, avec jeton, e-mail, identifiants, numéro de série, code d'appairage et Wi-Fi masqués.
-- Traduction française (configuration, entités, alerte).
-- Tests Home Assistant (`pytest-homeassistant-custom-component`), `mypy` et couverture minimale de 95 % dans la CI.
+### Added
+- **Current limit** number: sets the current of the schedule's charging periods (6 A up to the charger maximum).
+- **Charging schedule** (FLO app schedule) and **Charging** (start or stop charging) switches.
+- Import of the charging history into long-term statistics (energy and cost), at startup and then every 6 hours, for the Energy dashboard. Method from sirunderground/ha-flo-ev (MIT).
+- `flo_ev_session_started` and `flo_ev_session_ended` events.
+- Repair alert when a charger stays offline for more than 3 hours.
+- Downloadable diagnostics, with token, email, IDs, serial number, pairing code and Wi-Fi redacted.
+- French translation (config, entities, alert).
+- Home Assistant tests (`pytest-homeassistant-custom-component`), `mypy` and a 95% minimum coverage in CI.
 
-### Modifié
-- Noms des entités traduits (`translation_key`). Les identifiants des entités existantes ne changent pas.
-- Classe `FloCoordinator` dédiée.
-- Un refresh token vide renvoyé par FLO n'écrase plus le jeton enregistré.
+### Changed
+- Translated entity names (`translation_key`). Existing entity IDs do not change.
+- Dedicated `FloCoordinator` class.
+- An empty refresh token returned by FLO no longer overwrites the stored token.
 
 ## [0.2.5] - 2026-12-12
 
-### Corrigé
-- Réauthentification : l'e-mail vient de l'identifiant unique de l'entrée, plus de son titre. Avant, renommer l'entrée faisait échouer la réauthentification.
+### Fixed
+- Reauthentication: the email comes from the entry's unique ID, not its title. Before, renaming the entry broke reauthentication.
 
-### Modifié
-- Le coordinateur est stocké dans `entry.runtime_data` au lieu de `hass.data`.
+### Changed
+- The coordinator is stored in `entry.runtime_data` instead of `hass.data`.
 
 ## [0.2.4] - 2026-12-07
 
-### Modifié
-- Icône nette : `brand/icon.png` (256 px) et `brand/icon@2x.png` (512 px) réduites depuis l'icône 512 px du paquet de l'app, au lieu d'un agrandissement de 192 px.
-- README : badges (CI, release, HACS, Home Assistant, licence, Ko-fi) et section « Soutenir ».
-- Bouton *Sponsor* GitHub vers Ko-fi (`.github/FUNDING.yml`).
+### Changed
+- Sharp icon: `brand/icon.png` (256 px) and `brand/icon@2x.png` (512 px) scaled down from the app package's 512 px icon, instead of upscaling a 192 px one.
+- README: badges (CI, release, HACS, Home Assistant, license, Ko-fi) and "Support" section.
+- GitHub *Sponsor* button to Ko-fi (`.github/FUNDING.yml`).
 
 ## [0.2.3] - 2026-12-07
 
-### Corrigé
-- **Restrict access** : la configuration de la borne est relue juste avant l'envoi. Avant, un réglage modifié dans l'app FLO depuis le dernier sondage (jusqu'à 60 s) pouvait être annulé.
-- Une réponse PingOne inattendue (flux modifié, MFA) donne « cannot_connect » au lieu d'une erreur inconnue.
+### Fixed
+- **Restrict access**: the charger configuration is read again just before sending. Before, a setting changed in the FLO app since the last poll (up to 60 s) could be reverted.
+- An unexpected PingOne response (changed flow, MFA) gives "cannot_connect" instead of an unknown error.
 
-### Modifié
-- Classe d'entité commune (`entity.py`) pour les capteurs, boutons et interrupteur.
-- Licence MIT.
-- Icône `brand/icon.png` en 256×256 (taille exigée par hassfest).
-- Tests de `fetch_all`, de **Restrict access** et de la connexion ; la CI lance aussi hassfest et la validation HACS.
+### Changed
+- Shared entity class (`entity.py`) for sensors, buttons and switch.
+- MIT license.
+- `brand/icon.png` icon at 256×256 (size required by hassfest).
+- Tests for `fetch_all`, **Restrict access** and sign-in; CI also runs hassfest and HACS validation.
 
 ## [0.2.2] - 2026-12-07
 
-### Corrigé
-- Le flux de connexion fermait une session aiohttp partagée avec Home Assistant (avertissement dans les logs, erreurs « Session is closed » pour d'autres composants). Il utilise maintenant sa propre session.
+### Fixed
+- The sign-in flow closed an aiohttp session shared with Home Assistant (warning in the logs, "Session is closed" errors for other components). It now uses its own session.
 
 ## [0.2.1] - 2026-12-06
 
-### Ajouté
-- Compatibilité HACS (`hacs.json`) : installation comme dépôt personnalisé.
-- CI GitHub Actions : compilation du code et tests unitaires à chaque push et pull request.
+### Added
+- HACS support (`hacs.json`): install as a custom repository.
+- GitHub Actions CI: code compilation and unit tests on every push and pull request.
 
 ## [0.2.0] - 2026-12-06
 
-### Ajouté
-- Capteur **Reward program** : indique si le compte est inscrit au programme FLO Reward (`enrolled` / `not enrolled`), lu dans le profil utilisateur.
-- Interrupteur **Restrict access** : active ou désactive la restriction d'accès de la borne, comme dans l'app FLO. Il renvoie la configuration complète de la borne avec seulement ce réglage modifié.
-- Log de debug de la durée du jeton d'accès (3600 s), sans jamais écrire les jetons.
+### Added
+- **Reward program** sensor: shows whether the account is enrolled in the FLO Reward program (`enrolled` / `not enrolled`), read from the user profile.
+- **Restrict access** switch: turns the charger access restriction on or off, like in the FLO app. It sends back the full charger configuration with only this setting changed.
+- Debug log of the access token lifetime (3600 s), never writing the tokens.
 
-### Testé
-- Interrupteur essayé sur une vraie borne (coupé puis remis à l'état d'origine).
-- Bouton « Start charging » essayé sur une vraie borne : la session démarre ; la voiture n'a pas tiré de courant (déjà chargée).
+### Tested
+- Switch tried on a real charger (turned off, then restored to its original state).
+- "Start charging" button tried on a real charger: the session starts; the car drew no current (already charged).
 
 ## [0.1.0] - 2026-12-06
 
-Première version.
+First release.
 
-### Ajouté
-- Connexion au compte FLO (PKCE via PingOne Canada) avec réauthentification guidée.
-- Capteurs : statut, connexion, puissance, courant, courant offert, tension, énergie, coût et durée de la session, énergie et coût sur 31 jours.
-- Boutons pour démarrer et arrêter la charge.
-- Icône FLO de l'intégration.
-- Test unitaire du renouvellement de jeton.
-- Documentation générée dans `openwiki/`, README et captures d'écran.
+### Added
+- FLO account sign-in (PKCE through PingOne Canada) with guided reauthentication.
+- Sensors: status, connection, power, current, offered current, voltage, session energy, cost and duration, energy and cost over 31 days.
+- Buttons to start and stop charging.
+- FLO integration icon.
+- Unit test for token renewal.
+- Generated documentation in `openwiki/`, README and screenshots.
 
-### Corrigé
-- Un seul renouvellement de jeton à la fois : un sondage et un appui de bouton simultanés ne font plus rejeter le refresh token.
-- Le statut vient de l'état de la session, car l'état brut de la borne peut rester sur « Charging » après la fin de la charge.
-- Les réponses non JSON (page HTML 502, maintenance) deviennent une erreur propre au lieu d'un plantage.
-- Les coûts sont des capteurs monétaires en CAD.
-- La session HTTP de connexion est fermée après usage.
+### Fixed
+- Only one token renewal at a time: a poll and a button press at the same moment no longer get the refresh token rejected.
+- The status comes from the session state, because the raw charger state can stay on "Charging" after charging ends.
+- Non-JSON responses (HTML 502 page, maintenance) become a clean error instead of a crash.
+- Costs are monetary sensors in CAD.
+- The sign-in HTTP session is closed after use.
 
 [0.4.1]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.4.1
 [0.4.0]: https://github.com/SirTerrific/flo-ev-homeassistant/releases/tag/v0.4.0

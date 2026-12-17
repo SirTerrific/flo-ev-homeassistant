@@ -1,93 +1,95 @@
 <p align="center"><img src="custom_components/flo_ev/brand/icon.png" alt="FLO" width="96"></p>
 
-<h1 align="center">FLO EV Charging pour Home Assistant</h1>
+<h1 align="center">FLO EV Charging for Home Assistant</h1>
+
+<p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
 
 [![CI](https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml/badge.svg)](https://github.com/SirTerrific/flo-ev-homeassistant/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/SirTerrific/flo-ev-homeassistant)](https://github.com/SirTerrific/flo-ev-homeassistant/releases/latest)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.11%2B-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![License: MIT](https://img.shields.io/github/license/SirTerrific/flo-ev-homeassistant)](LICENSE)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
 
-Intégration Home Assistant **non officielle** pour les bornes de recharge à domicile [FLO](https://www.flo.com/) (Canada). Elle affiche l'état de la borne et de la session en cours, Elle peut démarrer ou arrêter la charge, régler la limite de courant et la planification, activer ou couper « Restrict access », et importer l'historique de charge dans le tableau Énergie.
+**Unofficial** Home Assistant integration for [FLO](https://www.flo.com/) home EV chargers (Canada). It shows the state of the charger and of the current session. It can start or stop charging, set the current limit and the schedule, turn "Restrict access" on or off, and import the charging history into the Energy dashboard.
 
-Elle n'est ni éditée ni approuvée par FLO. Elle utilise l'API de l'application mobile, que FLO peut modifier sans préavis.
+It is not published or endorsed by FLO. It uses the mobile app API, which FLO can change without notice.
 
-![Intégration FLO EV Charging](docs/integration.jpg)
+![FLO EV Charging integration](docs/integration.jpg)
 
-## Fonctionnalités
+## Features
 
-- Connexion avec le compte FLO (e-mail et mot de passe). Le mot de passe sert une seule fois ; seul un refresh token est conservé.
-- Une entrée d'appareil par borne.
-- Capteurs : statut, connexion, puissance, courant, courant offert, tension, énergie, coût et durée de la session, énergie et coût des 31 derniers jours.
-- Interrupteurs **Restrict access**, **Charging schedule** et **Charging** (mêmes réglages que dans l'app FLO).
-- Limite de courant réglable (**Current limit**, 6 A jusqu'au maximum de la borne).
-- Import de tout l'historique de charge dans les statistiques de Home Assistant, au démarrage puis toutes les 6 heures, utilisable dans le tableau **Énergie**.
-- Mise à jour toutes les 60 secondes (`cloud_polling`).
-- Réauthentification guidée si le jeton est refusé.
-- Événements `flo_ev_session_started` et `flo_ev_session_ended` pour les automatisations (voir plus bas).
-- Alerte dans **Paramètres → Réparations** quand une borne reste hors ligne plus de 3 heures. Elle disparaît quand la borne revient en ligne.
-- Diagnostics téléchargeables depuis la page de l'intégration. Le jeton, l'e-mail, les identifiants, le numéro de série, le code d'appairage et le nom du Wi-Fi sont masqués.
-- Interface en anglais et en français.
+- Sign in with your FLO account (email and password). The password is used once; only a refresh token is kept.
+- One device per charger.
+- Sensors: status, connection, power, current, offered current, voltage, session energy, cost and duration, energy and cost over the last 31 days.
+- **Restrict access**, **Charging schedule** and **Charging** switches (same settings as in the FLO app).
+- Adjustable current limit (**Current limit**, 6 A up to the charger maximum).
+- Imports the full charging history into Home Assistant statistics, at startup and then every 6 hours, for the **Energy** dashboard.
+- Updates every 60 seconds (`cloud_polling`).
+- Guided reauthentication if the token is rejected.
+- `flo_ev_session_started` and `flo_ev_session_ended` events for automations (see below).
+- Alert in **Settings → Repairs** when a charger stays offline for more than 3 hours. It clears when the charger comes back online.
+- Diagnostics download from the integration page. The token, email, IDs, serial number, pairing code and Wi-Fi name are redacted.
+- English and French interface.
 
-![Appareil FLO](docs/device.jpg)
+![FLO device](docs/device.jpg)
 
 ## Installation
 
-**Via HACS** : HACS → Intégrations → menu ⋮ → *Dépôts personnalisés* → ajouter `https://github.com/SirTerrific/flo-ev-homeassistant` (catégorie *Integration*), installer, puis redémarrer Home Assistant.
+**With HACS**: HACS → Integrations → ⋮ menu → *Custom repositories* → add `https://github.com/SirTerrific/flo-ev-homeassistant` (category *Integration*), install, then restart Home Assistant.
 
-**Manuelle** :
+**Manual**:
 
-1. Copier le dossier `custom_components/flo_ev` dans `config/custom_components/` de Home Assistant (ou télécharger `flo_ev.zip` depuis la [dernière release](../../releases/latest) et le décompresser dans `config/custom_components/flo_ev`).
-2. Redémarrer Home Assistant.
-3. **Paramètres → Appareils et services → Ajouter une intégration → FLO EV Charging**, puis saisir l'e-mail et le mot de passe du compte FLO.
+1. Copy the `custom_components/flo_ev` folder into Home Assistant's `config/custom_components/` (or download `flo_ev.zip` from the [latest release](../../releases/latest) and unzip it into `config/custom_components/flo_ev`).
+2. Restart Home Assistant.
+3. **Settings → Devices & services → Add integration → FLO EV Charging**, then enter your FLO account email and password.
 
-## Entités
+## Entities
 
-| Entité | Contenu | Unité |
+| Entity | Content | Unit |
 |---|---|---|
-| Status | État de la session (`sessionState`), sinon état de la borne | |
-| EVSE status (raw) | État brut de la borne (désactivé par défaut) | |
-| Connection | État de connexion de la borne | |
-| Power | Ampérage × tension | W |
-| Current / Current offered | Courant mesuré / offert | A |
-| Voltage | Tension | V |
-| Session energy | Énergie de la session | kWh |
-| Session cost | Coût estimé de la session | CAD |
-| Session duration | Durée de la session | min |
-| Energy last 31 days / Cost last 31 days | Cumul sur 31 jours | kWh / CAD |
-| Reward program | Inscription au programme FLO Reward (compte, pas la borne) | enrolled / not enrolled |
-| Restrict access (interrupteur) | Réserve la borne à son propriétaire | |
-| Charging schedule (interrupteur) | Active la planification de charge réglée dans l'app FLO | |
-| Charging (interrupteur) | Allumé pendant une charge ; l'allumer ou l'éteindre démarre ou arrête la charge | |
-| Current limit (nombre) | Courant des plages de charge de la planification | A |
+| Status | Session state (`sessionState`), otherwise charger state | |
+| EVSE status (raw) | Raw charger state (disabled by default) | |
+| Connection | Charger connection state | |
+| Power | Current × voltage | W |
+| Current / Current offered | Measured / offered current | A |
+| Voltage | Voltage | V |
+| Session energy | Session energy | kWh |
+| Session cost | Estimated session cost | CAD |
+| Session duration | Session duration | min |
+| Energy last 31 days / Cost last 31 days | 31-day total | kWh / CAD |
+| Reward program | Enrollment in the FLO Reward program (account, not charger) | enrolled / not enrolled |
+| Restrict access (switch) | Reserves the charger for its owner | |
+| Charging schedule (switch) | Turns on the charging schedule set in the FLO app | |
+| Charging (switch) | On while charging; turning it on or off starts or stops charging | |
+| Current limit (number) | Current of the schedule's charging periods | A |
 
-Les capteurs de session n'ont pas de valeur (`unknown`) quand aucune session n'est en cours.
+Session sensors have no value (`unknown`) when no session is in progress.
 
-**Limite de courant et planification** : FLO applique la limite de courant par la planification. Elle n'agit donc que si **Charging schedule** est allumé. Attention : allumer la planification limite aussi la charge aux plages horaires réglées dans l'app FLO. Les plages en pause (0 A) ne sont jamais modifiées.
+**Current limit and schedule**: FLO applies the current limit through the schedule, so it only works when **Charging schedule** is on. Note: turning on the schedule also limits charging to the time periods set in the FLO app. Paused periods (0 A) are never changed.
 
-## Historique dans le tableau Énergie
+## History in the Energy dashboard
 
-L'intégration crée deux statistiques par borne : `<borne> energy` (kWh) et `<borne> cost` (CAD). Pour les utiliser : **Paramètres → Tableaux de bord → Énergie → Consommation individuelle des appareils → Ajouter un appareil**, puis choisir `<borne> energy`.
+The integration creates two statistics per charger: `<charger> energy` (kWh) and `<charger> cost` (CAD). To use them: **Settings → Dashboards → Energy → Individual devices → Add device**, then pick `<charger> energy`.
 
-FLO ne donne que le début, la fin et l'énergie de chaque session. L'énergie est donc placée dès le début de la session, à la puissance maximale de la borne (ampérage maximal × 240 V). Tout l'historique est recalculé à chaque import, donc rien n'est compté deux fois. L'import demande que l'intégration `recorder` soit active (elle l'est par défaut). La méthode est reprise de [sirunderground/ha-flo-ev](https://github.com/sirunderground/ha-flo-ev) (licence MIT).
+FLO only gives the start, end and energy of each session. The energy is therefore placed from the start of the session at the charger's maximum power (max amps × 240 V). The whole history is recomputed on each import, so nothing is counted twice. The import needs the `recorder` integration (on by default). The method comes from [sirunderground/ha-flo-ev](https://github.com/sirunderground/ha-flo-ev) (MIT license).
 
-## Limites
+## Limitations
 
-- Home Assistant **2025.11** ou plus récent (format des statistiques utilisé par l'import de l'historique).
-- Région **Canada** seulement (URL et identifiant client de la production canadienne).
-- La borne donne deux statuts. Le statut brut (celui de la prise) peut rester sur « Charging » après la fin de la charge. Le capteur **Status** et l'interrupteur **Charging** utilisent donc le statut de la session, mis à jour en direct, et le statut brut seulement s'il n'y a pas de session.
-- Le jeton d'accès dure 1 heure et se renouvelle tout seul. Une réauthentification (mot de passe seulement) n'est demandée que si le jeton de renouvellement est refusé, par exemple après un long arrêt de Home Assistant.
-- Le démarrage et l'arrêt dépendent de l'API : la borne peut mettre quelques secondes à réagir.
+- Home Assistant **2025.11** or later (statistics format used by the history import).
+- **Canada** region only (Canadian production URL and client ID).
+- The charger reports two states. The raw state (from the plug) can stay on "Charging" after charging ends. The **Status** sensor and the **Charging** switch therefore use the live session state, and the raw state only when there is no session.
+- The access token lasts 1 hour and renews itself. Reauthentication (password only) is asked only if the refresh token is rejected, for example after Home Assistant was off for a long time.
+- Start and stop go through the API: the charger can take a few seconds to react.
 
-## Événements
+## Events
 
-| Événement | Quand | Données |
+| Event | When | Data |
 |---|---|---|
-| `flo_ev_session_started` | Une session de charge apparaît | `station_uid`, `name` |
-| `flo_ev_session_ended` | La session disparaît | `station_uid`, `name`, `energy_kwh`, `cost` (dernières valeurs lues) |
+| `flo_ev_session_started` | A charging session appears | `station_uid`, `name` |
+| `flo_ev_session_ended` | The session disappears | `station_uid`, `name`, `energy_kwh`, `cost` (last values read) |
 
-Les événements suivent le sondage de 60 secondes. Aucun événement n'est envoyé pour une session déjà en cours au démarrage de Home Assistant.
+Events follow the 60-second polling. No event is sent for a session already in progress when Home Assistant starts.
 
 ```yaml
 trigger:
@@ -96,12 +98,12 @@ trigger:
 action:
   - action: notify.notify
     data:
-      message: "Charge terminée : {{ trigger.event.data.energy_kwh }} kWh, {{ trigger.event.data.cost }} $"
+      message: "Charging done: {{ trigger.event.data.energy_kwh }} kWh, ${{ trigger.event.data.cost }}"
 ```
 
-## Développement
+## Development
 
-Python 3.14 :
+Python 3.14:
 
 ```
 pip install -r requirements_test.txt
@@ -109,12 +111,12 @@ pytest --cov
 mypy
 ```
 
-Les tests tournent dans un vrai Home Assistant de test (`pytest-homeassistant-custom-component`). Ils couvrent la connexion PingOne, le renouvellement du jeton (sondage et commande en même temps), la lecture des données, les capteurs, les interrupteurs, **Restrict access**, la configuration et la réauthentification. La CI exige au moins 95 % de couverture, vérifie les types avec `mypy` et lance aussi hassfest et la validation HACS. La documentation technique générée est dans [`openwiki/`](openwiki/quickstart.md).
+Tests run in a real test Home Assistant (`pytest-homeassistant-custom-component`). They cover the PingOne sign-in, token renewal (poll and command at the same time), data fetching, sensors, switches, **Restrict access**, config flow and reauthentication. CI requires at least 95% coverage, type-checks with `mypy`, and also runs hassfest and HACS validation. Generated technical docs are in [`openwiki/`](openwiki/quickstart.md).
 
-## Soutenir
+## Support
 
-Si l'intégration vous est utile, vous pouvez m'offrir un café sur [Ko-fi](https://ko-fi.com/sirterrific).
+If you find this integration useful, you can buy me a coffee on [Ko-fi](https://ko-fi.com/sirterrific).
 
-## Historique
+## Changelog
 
-Voir [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md).
